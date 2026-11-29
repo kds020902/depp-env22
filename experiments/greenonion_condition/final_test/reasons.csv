@@ -1,0 +1,23 @@
+image_id,reason
+GO_TEST_SPOILED_215,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_216,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_219,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_NORMAL_220,user cleanup 2026-11-29: hand in the photo or green onions in a container
+GO_TEST_SPOILED_221,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_NORMAL_222,user cleanup 2026-11-29: hand in the photo or green onions in a container
+GO_TEST_SPOILED_223,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_224,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_227,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_229,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_231,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_237,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_240,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_242,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_243,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_245,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_249,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_252,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_253,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_SPOILED_255,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
+GO_TEST_NORMAL_259,user cleanup 2026-11-29: hand in the photo or green onions in a container
+GO_TEST_SPOILED_260,user cleanup 2026-11-29: same criteria as train/dev (not clearly spoiled green onion)
