@@ -1,0 +1,218 @@
+{
+ "TV-13": {
+  "per_species": {
+   "cucumber": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 26,
+    "kind_and_condition_right": 25,
+    "turned_away": 0,
+    "held_back": 5,
+    "shown": 25,
+    "shown_right": 24
+   },
+   "potato": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 28,
+    "kind_and_condition_right": 26,
+    "turned_away": 1,
+    "held_back": 6,
+    "shown": 23,
+    "shown_right": 22
+   },
+   "tomato": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 26,
+    "kind_and_condition_right": 23,
+    "turned_away": 4,
+    "held_back": 8,
+    "shown": 18,
+    "shown_right": 18
+   },
+   "bellpepper": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 30,
+    "kind_and_condition_right": 30,
+    "turned_away": 0,
+    "held_back": 4,
+    "shown": 26,
+    "shown_right": 26
+   },
+   "carrot": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 30,
+    "kind_and_condition_right": 29,
+    "turned_away": 0,
+    "held_back": 4,
+    "shown": 26,
+    "shown_right": 26
+   },
+   "onion": {
+    "fresh/rotten": [
+     19,
+     11
+    ],
+    "kind_right": 27,
+    "kind_and_condition_right": 27,
+    "turned_away": 1,
+    "held_back": 8,
+    "shown": 21,
+    "shown_right": 20
+   },
+   "sweetpotato": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 25,
+    "kind_and_condition_right": 23,
+    "turned_away": 2,
+    "held_back": 10,
+    "shown": 18,
+    "shown_right": 15
+   },
+   "greenonion": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 20,
+    "kind_and_condition_right": 10,
+    "turned_away": 3,
+    "held_back": 8,
+    "shown": 19,
+    "shown_right": 9
+   }
+  },
+  "total": {
+   "kind_right": 212,
+   "kind_and_condition_right": 193,
+   "turned_away": 11,
+   "held_back": 53,
+   "shown": 176,
+   "shown_right": 160
+  }
+ },
+ "TV-14": {
+  "per_species": {
+   "cucumber": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 26,
+    "kind_and_condition_right": 25,
+    "turned_away": 0,
+    "held_back": 5,
+    "shown": 25,
+    "shown_right": 24
+   },
+   "potato": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 28,
+    "kind_and_condition_right": 26,
+    "turned_away": 1,
+    "held_back": 6,
+    "shown": 23,
+    "shown_right": 22
+   },
+   "tomato": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 26,
+    "kind_and_condition_right": 23,
+    "turned_away": 4,
+    "held_back": 8,
+    "shown": 18,
+    "shown_right": 18
+   },
+   "bellpepper": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 30,
+    "kind_and_condition_right": 30,
+    "turned_away": 0,
+    "held_back": 4,
+    "shown": 26,
+    "shown_right": 26
+   },
+   "carrot": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 30,
+    "kind_and_condition_right": 29,
+    "turned_away": 0,
+    "held_back": 4,
+    "shown": 26,
+    "shown_right": 26
+   },
+   "onion": {
+    "fresh/rotten": [
+     19,
+     11
+    ],
+    "kind_right": 27,
+    "kind_and_condition_right": 27,
+    "turned_away": 1,
+    "held_back": 9,
+    "shown": 20,
+    "shown_right": 19
+   },
+   "sweetpotato": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 25,
+    "kind_and_condition_right": 23,
+    "turned_away": 2,
+    "held_back": 9,
+    "shown": 19,
+    "shown_right": 16
+   },
+   "greenonion": {
+    "fresh/rotten": [
+     15,
+     15
+    ],
+    "kind_right": 25,
+    "kind_and_condition_right": 24,
+    "turned_away": 2,
+    "held_back": 17,
+    "shown": 11,
+    "shown_right": 11
+   }
+  },
+  "total": {
+   "kind_right": 217,
+   "kind_and_condition_right": 207,
+   "turned_away": 10,
+   "held_back": 62,
+   "shown": 168,
+   "shown_right": 162
+  }
+ }
+}
