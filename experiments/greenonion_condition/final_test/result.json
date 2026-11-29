@@ -1,0 +1,72 @@
+{
+ "n_photos": 35,
+ "n_sources": 24,
+ "TV-13": {
+  "spoiled": {
+   "n": 18,
+   "turned_away": 0,
+   "held_back": 5,
+   "recognised": 11,
+   "condition_right": 0,
+   "shown_condition_right": 0
+  },
+  "fresh": {
+   "n": 17,
+   "turned_away": 0,
+   "held_back": 1,
+   "recognised": 17,
+   "condition_right": 17,
+   "shown_condition_right": 16
+  }
+ },
+ "C": {
+  "spoiled": {
+   "n": 18,
+   "turned_away": 0,
+   "held_back": 15,
+   "recognised": 14,
+   "condition_right": 12,
+   "shown_condition_right": 2
+  },
+  "fresh": {
+   "n": 17,
+   "turned_away": 0,
+   "held_back": 11,
+   "recognised": 17,
+   "condition_right": 15,
+   "shown_condition_right": 6
+  }
+ },
+ "F1": {
+  "rate": 0.8571428571428571,
+  "ci95": [
+   0.601,
+   0.96
+  ],
+  "pass": true
+ },
+ "F2": {
+  "rate": 0.8823529411764706,
+  "ci95": [
+   0.657,
+   0.967
+  ],
+  "pass": true
+ },
+ "F3": {
+  "TV-13": 11,
+  "C": 14,
+  "pass": true
+ },
+ "shown_rate": {
+  "spoiled": {
+   "TV-13": 0.0,
+   "C": 0.1111111111111111
+  },
+  "fresh": {
+   "TV-13": 0.9411764705882353,
+   "C": 0.35294117647058826
+  }
+ },
+ "candidate_qualifies": true
+}
