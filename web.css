@@ -1,19 +1,22 @@
 :root {
     --demo-paper: #f4f2e9;
     --demo-white: #fffefa;
-    --demo-ink: #223429;
-    --demo-muted: #59665b;
-    --demo-line: #dce1d4;
+    --demo-ink: #1d2e24;
+    --demo-muted: #48564b;
+    --demo-line: #d4dbcc;
     --demo-forest: #203e32;
     --demo-accent: #23543e;
 }
 
 body,
+body.dark,
 gradio-app {
     background: var(--demo-paper) !important;
+    color: var(--demo-ink);
 }
 
-.gradio-container {
+.gradio-container,
+.dark .gradio-container {
     --body-background-fill: var(--demo-paper);
     --body-text-color: var(--demo-ink);
     --body-text-color-subdued: var(--demo-muted);
@@ -22,6 +25,8 @@ gradio-app {
     --border-color-primary: var(--demo-line);
     --color-accent: var(--demo-accent);
     --block-background-fill: var(--demo-white);
+    --block-label-text-color: var(--demo-ink);
+    --block-title-text-color: var(--demo-ink);
     --input-background-fill: var(--demo-white);
     width: 100% !important;
     max-width: 1060px !important;
@@ -58,39 +63,45 @@ gradio-app {
     margin: 0 0 12px;
 }
 
-.demo-intro p {
-    color: #e2eadb;
-    font-size: clamp(.95rem, 1.8vw, 1.12rem);
+#demo-top .demo-intro p {
+    color: #f3f7ee;
+    font-size: clamp(1rem, 1.8vw, 1.125rem);
     line-height: 1.65;
     margin: 0;
 }
 
-.demo-scope {
-    border-left: 1px solid #c2d3bd59;
+#demo-top .demo-scope {
+    border-left: 1px solid rgba(243, 247, 238, 0.35);
     padding-left: 28px;
 }
 
-.demo-scope p {
-    color: #e2eadb;
-    font-size: .85rem;
-    font-weight: 680;
-    margin: 0 0 11px;
+#demo-top .demo-scope p {
+    color: #f3f7ee;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin: 0 0 12px;
 }
 
-.demo-scope ul {
+#demo-top .demo-scope ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     list-style: none;
     margin: 0;
     padding: 0;
-    column-gap: 10px;
-    row-gap: 7px;
+    gap: 8px;
 }
 
-.demo-scope li {
+#demo-top .demo-scope li {
     color: #fffdf2;
-    font-size: .88rem;
-    line-height: 1.6;
+    background: rgba(255, 253, 242, 0.13);
+    border: 1px solid rgba(255, 253, 242, 0.32);
+    border-radius: 999px;
+    padding: 5px 10px;
+    text-align: center;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.4;
     white-space: nowrap;
 }
 
@@ -161,7 +172,7 @@ gradio-app {
 
 #analyse-photo:disabled {
     background: #e6eae2;
-    color: #59675d;
+    color: var(--demo-muted);
 }
 
 #analyse-photo:focus-visible,
@@ -253,6 +264,7 @@ gradio-app {
 
 #food-note p {
     margin: 0;
+    color: #5e4e30;
     font-size: .89rem;
     line-height: 1.6;
 }
@@ -260,7 +272,8 @@ gradio-app {
 @media (max-width: 690px) {
     .gradio-container { padding-top: 16px !important; }
     .demo-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; border-radius: 18px; }
-    .demo-scope { border-left: 0; border-top: 1px solid #c2d3bd59; padding: 15px 0 0; }
+    #demo-top .demo-scope { border-left: 0; border-top: 1px solid rgba(243, 247, 238, 0.35); padding: 15px 0 0; }
+    #demo-top .demo-scope ul { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
     #demo-workspace { flex-direction: column; gap: 12px; }
     #upload-panel, #result-panel { min-width: 0 !important; width: 100%; border-radius: 16px; }
     #photo-verdict { min-height: 114px; }
