@@ -1,0 +1,38 @@
+{
+ "TV-13": {
+  "greenonion_fresh": {
+   "n": 15,
+   "kind_right": 12,
+   "kind_and_condition_right": 12,
+   "turned_away": 0,
+   "held_back": 5,
+   "shown_right": 10
+  },
+  "greenonion_rotten": {
+   "n": 15,
+   "kind_right": 8,
+   "kind_and_condition_right": 0,
+   "turned_away": 0,
+   "held_back": 5,
+   "shown_right": 0
+  }
+ },
+ "trial3 candidate": {
+  "greenonion_fresh": {
+   "n": 15,
+   "kind_right": 14,
+   "kind_and_condition_right": 13,
+   "turned_away": 0,
+   "held_back": 8,
+   "shown_right": 7
+  },
+  "greenonion_rotten": {
+   "n": 15,
+   "kind_right": 11,
+   "kind_and_condition_right": 9,
+   "turned_away": 0,
+   "held_back": 13,
+   "shown_right": 1
+  }
+ }
+}
