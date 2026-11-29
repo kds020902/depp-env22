@@ -91,7 +91,9 @@ def test_the_space_installs_the_versions_the_recorded_results_were_made_with():
 
 
 def test_unexpected_error_unlocks_photo_and_button():
-    """A failed run (also a failed ZeroGPU call) must not leave the page locked: a failure handler re-enables both."""
+    """A failed run (also a failed ZeroGPU call) must not leave the page locked: a failure handler re-enables both.
+    Builds the real page, so it needs Gradio; the CI job installs no Gradio and skips it (it runs locally / in the Space env)."""
+    pytest.importorskip("gradio")
     import app
 
     class Broken:
