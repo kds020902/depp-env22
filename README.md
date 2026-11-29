@@ -1,9 +1,10 @@
-# 채소 종류·신선도 분류 (현재 버전 TV-13)
+# 채소 종류·신선도 분류 (현재 버전 TV-14)
 
-사진 한 장을 보고 채소 8종(오이·감자·토마토·피망·당근, 양파·고구마·대파)의 종류와 정상/상함을 답한다. 학습하지 않은 것 같은 사진에는 "학습된 데이터가 아닙니다"라고 답한다. 채소 모델(EfficientNet-B0)과 CLIP 분류기 두 개를 함께 쓰고, 대파는 종류만 본다.
+사진 한 장을 보고 채소 8종(오이·감자·토마토·피망·당근, 양파·고구마·대파)의 종류와 정상/상함을 답한다. 학습하지 않은 것 같은 사진에는 "학습된 데이터가 아닙니다"라고 답한다. 채소 모델(EfficientNet-B0)과 CLIP 분류기 두 개를 함께 쓴다. 대파 상태는 TV-14부터 판정하지만 예비 검증 단계다.
 
 ## 한눈에 보는 성적 (TV-12의 점수, TV-13은 아래 설명)
 
+- **TV-14 (2026-11-29) = TV-13 + 대파 상태 판정.** 첫 단계(채소 모델·첫 CLIP 분류기·감자 재확인)는 TV-13과 같고, 두 번째 CLIP 분류기를 사용자가 모은 대파 130장(상함 68·정상 62)을 더해 다시 학습했다. 개발 969장 869→871장(대파 뺀 7종 855→854, 상한 고구마 18→17). 처음 보는 대파 35장에서 대파로 알아본 상한 대파의 86%(12/14), 정상의 88%(15/17)를 맞혔지만 확신이 낮아 대부분 판단 보류가 된다(보류 없이 맞힌 답 8/35). [최종 시험](experiments/greenonion_condition/final_test/REPORT.md)
 - **TV-13 (2026-11-24) = TV-12 + 감자 재확인.** 가중치는 TV-12와 같다. "상한 감자"라는 답만 CLIP 분류기에 한 번 더 묻고, CLIP이 정상 쪽을 더 그럴듯하게 보면 "정상 감자"로 바꾼다([potato_check](experiments/potato_check/README.md)).
     - 블라인드 시험지 T9(89장, 한 번 채점): 흙 묻은 정상 감자 12 → 18/30장, 상한 감자 30 → 30/30장, 전체 59 → 65장([T9 기록](results/t9_test/README.md)).
     - 바뀐 답은 대부분 확률이 0.9 미만이라 화면에는 판단 보류로 보인다. "상한 감자"라고 확정해서 틀리던 사진이 줄어든 것이 주된 변화다.
@@ -281,7 +282,7 @@ python src/predict.py --model model.pth --input my_photos --output results.csv
 처음 실행하면 CLIP(약 600MB)을 내려받는다. CLIP은 시스템의 일부라서 꼭 필요하다. 사진 1장에 CPU로 약 0.3초 걸린다.
 
 `my_photos` 폴더에 JPG·PNG 사진을 넣는다. 화면에는 사진마다 `bellpepper_rotten (피망 비정상, probability 99.8%)`처럼 나오고, 여덟 채소가 아닌 것 같은 사진은 `학습된 데이터가 아닙니다`라고 나온다. 결과 CSV의 열은 다음과 같다.
-- `predicted_class`: 예측이다. `cucumber`=오이, `potato`=감자, `tomato`=토마토, `bellpepper`=피망, `carrot`=당근, `onion`=양파, `sweetpotato`=고구마, `greenonion`=대파이고, `fresh`=정상, `rotten`=비정상이다. 대파는 `condition=not_judged`(상태 판정 안 함)이다. 양파·고구마·대파에는 히트맵이 없다.
+- `predicted_class`: 예측이다. `cucumber`=오이, `potato`=감자, `tomato`=토마토, `bellpepper`=피망, `carrot`=당근, `onion`=양파, `sweetpotato`=고구마, `greenonion`=대파이고, `fresh`=정상, `rotten`=비정상이다. TV-13까지 대파는 `condition=not_judged`(상태 판정 안 함)였고, TV-14부터 `fresh`/`rotten`으로 답한다(예비 검증). 양파·고구마·대파에는 히트맵이 없다.
 - `known`, `message`: 학습하지 않은 사진으로 보면 `known=no`, `message=학습된 데이터가 아닙니다`, `predicted_class=unknown`이다.
 - `probability`: 예측한 클래스의 보정된 확률(0~1)이다. `prob_*` 열은 16개 클래스 각각의 확률이다. 양파·고구마·대파로 답한 사진은 두 번째 CLIP 분류기의 확률이고, 나머지는 첫 단계(채소 모델 + CLIP 분류기)의 확률이다(양파·고구마·대파 칸은 0).
 - `species_probability`, `condition_probability`: 채소 종류만, 정상/비정상만 따로 본 확률이다(클래스 확률을 더한 값).

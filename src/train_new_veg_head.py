@@ -24,7 +24,7 @@ import torch
 
 from calibration import fit_temperature
 from decision import first_stage, new_vegetable_decision, new_vegetable_logits
-from labels import CLASS_NAMES, UNTRAINED_CLASSES
+from labels import CLASS_NAMES, NO_CONDITION_SPECIES, UNTRAINED_CLASSES
 
 TAU_GRID = (0.5, 0.7, 0.8, 0.9, 0.95)
 OLD_DEV = ("valid", "odev", "o160", "asian37", "lvis")
@@ -63,7 +63,7 @@ def main():
     head = {
         "clip": dict(checkpoint["clip_head"]["clip"]), "class_names": list(CLASS_NAMES), "first_new_species": 5,
         "coef": torch.tensor(coef, dtype=torch.float32), "intercept": torch.tensor(intercept, dtype=torch.float32),
-        "other_name": "not one of the eight vegetables", "untrained_classes": sorted(UNTRAINED_CLASSES | set(args.untrained)), "no_condition_species": ["greenonion"],
+        "other_name": "not one of the eight vegetables", "untrained_classes": sorted(UNTRAINED_CLASSES | set(args.untrained)), "no_condition_species": sorted(NO_CONDITION_SPECIES),
         "alpha": float(args.alpha), "temperature": 1.0, "switch_probability": 1.0, "unknown_threshold": 0.0,
     }
     if args.logit_scale != 100.0:

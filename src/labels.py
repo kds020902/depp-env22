@@ -8,10 +8,11 @@ CLASS_NAMES = [
     "onion_fresh", "onion_rotten", "sweetpotato_fresh", "sweetpotato_rotten", "greenonion_fresh", "greenonion_rotten",
 ]
 SPECIES_NAMES = ["cucumber", "potato", "tomato", "bellpepper", "carrot", "onion", "sweetpotato", "greenonion"]
-# No public photos of rotten green onions were found: the slot keeps class ids aligned but has no training photos,
-# so green onions are recognised by kind only and their condition is not judged.
-UNTRAINED_CLASSES = {"greenonion_rotten"}
-NO_CONDITION_SPECIES = {"greenonion"}
+# TV-14 (2026-11-29): green onion condition is judged, trained on 68 spoiled + 62 fresh green onion photos collected
+# by the user (experiments/greenonion_condition). Preliminary: checked on 35 unseen photos only (final_test/REPORT.md).
+# Until TV-13 greenonion_rotten had no training photos and green onions were recognised by kind only.
+UNTRAINED_CLASSES: set[str] = set()
+NO_CONDITION_SPECIES: set[str] = set()
 CONDITION_NAMES = ["fresh", "rotten"]
 UNKNOWN_MESSAGE = "학습된 데이터가 아닙니다"
 KOREAN = {"cucumber": "오이", "potato": "감자", "tomato": "토마토", "bellpepper": "피망", "carrot": "당근",

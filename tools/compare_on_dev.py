@@ -1,4 +1,4 @@
-"""Compare the baseline (model.pth = TV-13) with candidate checkpoints on the same development photos.
+"""Compare the baseline (model.pth = TV-14) with candidate checkpoints on the same development photos.
 
     python tools/compare_on_dev.py OUT.json [NAME=candidate.pth ...]
 
@@ -43,7 +43,7 @@ LABELLED = {"valid": "Valid 300", "odev": "internet 221", "o160": "field 160", "
             "newval": "new-vegetable Valid 89"}
 UNLABELLED = {"fruit374": ("fruit 374", True), "coco400": ("everyday things 400", True), "lvis": ("real-scene vegetable crops 192", False)}
 AWAY = "turned_away"
-BASELINE = "TV-13"   # the version of model.pth (TV-12 until 2026-11-24; its record is results/baseline/tv12_dev.json)
+BASELINE = "TV-14"   # the version of model.pth (TV-13 until 2026-11-29, TV-12 until 2026-11-24; records in results/baseline/)
 SPECIES_ONLY = ("greenonion",)   # the system does not judge the condition of green onions
 
 

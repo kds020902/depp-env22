@@ -55,9 +55,10 @@ def test_a_turned_away_photo_shows_no_class_probabilities_and_no_heat_map():
     assert app.answer(Fake(r), PHOTO) == (f"## {app.UNKNOWN_MESSAGE}\n고양이로 보입니다.", {}, None)
 
 
-def test_green_onion_has_one_bar_because_its_condition_is_not_judged():
-    bars = app.shown_probabilities(result(14, 0.6))
-    assert bars["대파 상태 판정 안 함"] == pytest.approx(0.6 + 0.4 / 15)
+def test_green_onion_has_a_fresh_and_a_spoiled_bar_since_tv14_judges_its_condition():
+    bars = app.shown_probabilities(result(15, 0.6))
+    assert list(bars)[0] == "대파 비정상" and bars["대파 비정상"] == pytest.approx(0.6)
+    assert "대파 상태 판정 안 함" not in bars
 
 
 def test_no_file_a_file_that_is_no_photo_and_an_oversized_photo_do_not_reach_the_model(tmp_path, monkeypatch):
@@ -106,48 +107,28 @@ def test_unexpected_error_unlocks_photo_and_button():
     assert message.startswith("### 판정하지 못했어요")
 
 
-def test_greenonion_hint_never_says_fresh_and_marks_experimental():
-    """Experimental green onion condition: only 'sign to check' or 'held', always labelled as not validated."""
+def test_green_onion_answers_carry_one_preliminary_note_and_no_old_hint(monkeypatch):
+    """TV-14: a green onion answer (shown or held) gets the preliminary-check note once; the old fresh-photo hint
+    ("이상 징후 후보", experimental) is gone; other vegetables and turned-away photos get no note (Codex review)."""
     import numpy as np
-    import app
-
-    hint = np.load(app.GREENONION_HINT)
-    spoiled = hint["spoiled"].mean(0)
-    fresh = hint["fresh"].mean(0)
-    unit = lambda v: v / np.linalg.norm(v)  # noqa: E731
-    near_spoiled = app.greenonion_hint(unit(spoiled - fresh))
-    near_fresh = app.greenonion_hint(unit(fresh - spoiled))
-    assert "이상 징후 후보" in near_spoiled
-    assert "판단 보류" in near_fresh
-    for text in (near_spoiled, near_fresh):
-        assert "실험 기능" in text and "정상" not in text
-
-
-def test_greenonion_hint_only_for_confident_green_onion_answers(monkeypatch, tmp_path):
-    """No condition guess for a held answer, a turned-away photo or another vegetable (Codex review)."""
-    import numpy as np
-    import app
     from labels import SPECIES_NAMES
 
-    green = SPECIES_NAMES.index("greenonion") * 2
-    calls = []
+    rotten = SPECIES_NAMES.index("greenonion") * 2 + 1
     monkeypatch.setattr(app, "check_size", lambda path: None)
     monkeypatch.setattr(app, "open_image", lambda path: object())
-    monkeypatch.setattr(app, "greenonion_hint", lambda f: calls.append(1) or "\n\nHINT")
-
-    class Clip:
-        def image_features(self, photos):
-            import torch
-            return torch.zeros(1, 512)
 
     def system(**r):
-        base = {"index": green, "unknown": False, "held": False, "probability": 0.95, "probabilities": np.zeros(16),
+        base = {"index": rotten, "unknown": False, "held": False, "probability": 0.95, "probabilities": np.zeros(16),
                 "message": "", "rot_map": None, "scale": 1.0}
         base.update(r)
-        return type("S", (), {"clip": Clip(), "classify": lambda self, photo, hold: base})()
+        return type("S", (), {"classify": lambda self, photo, hold: base})()
 
-    assert app.answer(system(), "p.jpg")[0].endswith("HINT")
-    assert not app.answer(system(held=True, message="판단 보류: 가장 가까운 답"), "p.jpg")[0].endswith("HINT")
-    assert not app.answer(system(unknown=True, message="학습된 데이터가 아닙니다 (x)"), "p.jpg")[0].endswith("HINT")
-    assert not app.answer(system(index=0), "p.jpg")[0].endswith("HINT")
-    assert len(calls) == 1
+    shown = app.answer(system(), "p.jpg")[0]
+    held = app.answer(system(held=True, probability=0.86, message="판단 보류: 가장 가까운 답은 대파 비정상(확률 86%)입니다."), "p.jpg")[0]
+    assert shown.startswith("## 대파 비정상\n확률 95%")
+    for text in (shown, held):
+        assert text.count(app.GREENONION_NOTE) == 1 and "예비 검증" in text and "35장" in text
+        assert "이상 징후 후보" not in text and "실험 기능" not in text
+    assert app.GREENONION_NOTE not in app.answer(system(unknown=True, message="학습된 데이터가 아닙니다 (x)"), "p.jpg")[0]
+    assert app.GREENONION_NOTE not in app.answer(system(index=0), "p.jpg")[0]
+    assert not hasattr(app, "greenonion_hint") and "greenonion_hint.npz" not in build_space.FILES
