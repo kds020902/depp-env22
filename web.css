@@ -269,6 +269,12 @@ gradio-app {
     line-height: 1.6;
 }
 
+/* 691-900px: the scope column would be ~200px, too narrow for four nowrap pills (Codex review), so it goes under the intro */
+@media (min-width: 691px) and (max-width: 900px) {
+    .demo-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    #demo-top .demo-scope { border-left: 0; border-top: 1px solid rgba(243, 247, 238, 0.35); padding: 15px 0 0; }
+}
+
 @media (max-width: 690px) {
     .gradio-container { padding-top: 16px !important; }
     .demo-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; border-radius: 18px; }
