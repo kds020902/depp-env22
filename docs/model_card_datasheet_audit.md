@@ -15,7 +15,7 @@
 | **5. Evaluation Data** | ✅ 우수 | 학습 동일 출처(Test 300), 개발 자료(969장), 블라인드 시험지(T3/T8/T9)를 구분하고 재사용 여부를 명시함. |
 | **6. Training Data** | ⚠️ 부분 충족 | 5종 1,860장 및 CLIP 추가 학습 출처는 `dataset/README.md`, `data_sources.md`에 상세 기록. **보완:** TV-14에 추가된 **대파 130장(상한 68·정상 62)** 출처·라이선스 요약이 `data_sources.md`에 빠져 있음. |
 | **7. Quantitative Analyses** | ✅ 우수 | 채소별·출처별 편차(Valid 96.3% vs 웹 84.0%)와 취약 구간(상한 고구마, 대파 높은 보류율)을 숨기지 않고 공개함. |
-| **8. Ethical Considerations** | ⚠️ 부분 충족 | 식품 안전 면책과 업로드 임시 파일 10분 삭제(`delete_cache=(600, 600)`)는 명시됨. **보완:** 웹 수집 사진의 비상업 연구 한계·저작권 안내와 업로드 이미지 EXIF 메타데이터 처리 방침을 한곳에 정리하면 좋음. |
+| **8. Ethical Considerations** | ⚠️ 부분 충족 | 식품 안전 면책과 업로드 임시 파일의 주기적 정리(`delete_cache=(600, 600)`: 600초마다 600초 지난 파일, 정확한 삭제 시점 보장 아님)는 명시됨. **보완:** 웹 수집 사진의 비상업 연구 한계·저작권 안내와 업로드 이미지 EXIF 메타데이터 처리 방침을 한곳에 정리하면 좋음. |
 | **9. Caveats & Recommendations** | ✅ 우수 | `app.py` 한계 안내, `docs/deploy.md`, `README.md`에 한계와 촬영 권고가 일관되게 적혀 있음. (단 `docs/deploy.md` 48행의 "ZeroGPU 미확인" 옛 문구 갱신 필요.) |
 
 ---
