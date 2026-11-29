@@ -80,9 +80,17 @@ def shown_probabilities(r: dict, top: int = 5) -> dict[str, float]:
     return dict(sorted(shares.items(), key=lambda item: -item[1])[:top])
 
 
+ACCEPTED_FORMATS = {"JPEG", "PNG"}   # what the page says it takes (Codex review: GIF and others were decoded too)
+READ_FAILED = "사진 파일을 읽지 못했습니다. JPG나 PNG 사진을 올려 주세요."
+JUDGE_FAILED = "사진은 읽었지만 판정 중에 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요."
+
+
 def check_size(path: str | Path) -> None:
+    """Refuses a file that is not a JPG/PNG photo or is too large, from its header only."""
     from PIL import Image
     with Image.open(path) as image:      # reads the header only
+        if image.format not in ACCEPTED_FORMATS:
+            raise ValueError(READ_FAILED)
         if image.width * image.height > MAX_PIXELS:
             raise ValueError(f"사진이 너무 큽니다({image.width}×{image.height}). 더 작은 사진을 올려 주세요.")
 
@@ -91,13 +99,16 @@ def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_B
     """(headline, probabilities, heat map or None) for one uploaded file."""
     if not path:
         return "사진을 올려 주세요.", {}, None
-    try:
+    try:                                 # the file: not a photo, another format, too large
         check_size(path)
         photo = open_image(path)
-        r = system.classify(photo, hold_back_below)
-    except (OSError, ValueError, RuntimeError) as error:
-        detail = str(error) if isinstance(error, ValueError) and "사진이 너무 큽니다" in str(error) else "사진 파일을 읽지 못했습니다. JPG나 PNG 사진을 올려 주세요."
+    except (OSError, ValueError) as error:
+        detail = str(error) if isinstance(error, ValueError) and "사진이 너무 큽니다" in str(error) else READ_FAILED
         return f"## 판정하지 못했습니다\n{detail}", {}, None
+    try:                                 # the model: the photo was read, judging it failed (Codex review)
+        r = system.classify(photo, hold_back_below)
+    except (OSError, ValueError, RuntimeError):
+        return f"## 판정하지 못했습니다\n{JUDGE_FAILED}", {}, None
     heat = None
     if r["rot_map"] is not None:
         from networks import rot_map_overlay

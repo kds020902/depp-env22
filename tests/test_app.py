@@ -122,3 +122,23 @@ def test_green_onion_answers_carry_no_extra_note_and_no_old_hint(monkeypatch):
     assert app.answer(fake, "p.jpg")[0] == "## 대파 비정상\n확률 95%"
     assert not hasattr(app, "GREENONION_NOTE") and not hasattr(app, "greenonion_hint")
     assert "greenonion_hint.npz" not in build_space.FILES
+
+
+def test_a_gif_is_refused_like_other_files_the_page_does_not_take(tmp_path):
+    """The page says JPG or PNG: a GIF is refused before the model (Codex review)."""
+    from PIL import Image
+    gif = tmp_path / "a.gif"
+    Image.new("RGB", (8, 8)).save(gif)
+    fake = Fake(result())
+    head = app.answer(fake, gif)[0]
+    assert head.startswith("## 판정하지 못했습니다") and app.READ_FAILED in head and fake.seen == []
+
+
+def test_a_model_error_is_not_reported_as_an_unreadable_photo():
+    """The photo was read but judging failed: the message says so, not 'could not read the file' (Codex review)."""
+    class Broken:
+        def classify(self, photo, hold_back_below):
+            raise RuntimeError("out of memory")
+
+    head = app.answer(Broken(), PHOTO)[0]
+    assert app.JUDGE_FAILED in head and app.READ_FAILED not in head

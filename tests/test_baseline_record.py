@@ -42,7 +42,8 @@ def test_tally_counts_each_kind_of_outcome():
     labels = ["potato_rotten", "potato_rotten", "potato_fresh", "greenonion_fresh", "sweetpotato_rotten"]
     answers = ["potato_rotten", "potato_fresh", "turned_away", "greenonion_rotten", "potato_rotten"]
     held = [False, False, False, True, False]
-    assert tally(labels, answers, held) == {"n": 5, "right": 2, "right_with_condition": 1, "rotten_n": 3, "rotten_called_fresh": 1, "rotten_called_fresh_same_kind": 1,
+    assert tally(labels, answers, held) == {"n": 5, "right": 2, "right_with_condition": 1, "rotten_n": 3, "rotten_called_fresh": 1,
+                                            "rotten_called_fresh_with_greenonion": 1, "rotten_called_fresh_same_kind": 1,
                                             "rotten_called_fresh_shown": 1, "turned_away": 1, "held_back": 1, "shown": 3, "shown_right": 1}
     assert right("greenonion_fresh", "greenonion_rotten") and not right("potato_fresh", "potato_rotten")
 
@@ -53,6 +54,7 @@ def test_rotten_called_fresh_counts_other_vegetables_too():
     answers = ["potato_fresh", "potato_fresh", "greenonion_fresh", "carrot_fresh"]   # a green onion answer claims no condition
     t = tally(labels, answers, [False, False, False, True])
     assert (t["rotten_called_fresh"], t["rotten_called_fresh_same_kind"], t["rotten_called_fresh_shown"]) == (3, 1, 2)
+    assert t["rotten_called_fresh_with_greenonion"] == 4   # TV-14: "fresh green onion" claims a condition
 
 
 def test_stored_inputs_are_refused_when_the_candidate_was_not_made_with_them():
