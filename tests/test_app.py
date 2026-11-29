@@ -104,7 +104,7 @@ def test_unexpected_error_unlocks_photo_and_button():
     assert len(failure) == 1
     photo, button, message, *_ = failure[0].fn("photo.jpg")
     assert photo["interactive"] is True and button["interactive"] is True
-    assert message.startswith("### 판정하지 못했어요")
+    assert message["value"].startswith("### 판정하지 못했어요") and message["elem_classes"] == ["verdict-other"]
 
 
 def test_green_onion_answers_carry_no_extra_note_and_no_old_hint(monkeypatch):
@@ -142,3 +142,19 @@ def test_a_model_error_is_not_reported_as_an_unreadable_photo():
 
     head = app.answer(Broken(), PHOTO)[0]
     assert app.JUDGE_FAILED in head and app.READ_FAILED not in head
+
+
+def test_result_card_colour_follows_the_answer():
+    """Nielsen #1/#4: fresh, rotten, held and other answers get their own card colour (class on #photo-verdict)."""
+    assert app.verdict_state("## 감자 정상\n확률 99%") == "verdict-fresh"
+    assert app.verdict_state("## 대파 비정상\n확률 95%") == "verdict-rotten"
+    assert app.verdict_state("## 판단 보류\n가장 가까운 답은 감자 비정상") == "verdict-held"
+    assert app.verdict_state(f"## {app.UNKNOWN_MESSAGE}\n고양이") == "verdict-other"
+    assert app.verdict_state("## 판정하지 못했습니다\nx") == "verdict-other"
+    css = (REPO / "web.css").read_text(encoding="utf-8")
+    assert all(f"#photo-verdict.{c}" in css for c in ("verdict-fresh", "verdict-rotten", "verdict-held", "verdict-other"))
+
+
+def test_the_space_folder_has_the_example_photos(tmp_path):
+    copied = build_space.build(tmp_path / "space")
+    assert all(e in copied for e in app.EXAMPLES)

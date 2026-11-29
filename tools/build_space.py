@@ -17,6 +17,9 @@ REPO = Path(__file__).resolve().parents[1]
 SRC = ("calibration.py", "clip_model.py", "decision.py", "images.py", "labels.py", "networks.py", "predict.py", "report.py")
 FILES = {"app.py": "app.py", "web.css": "web.css", "model.pth": "model.pth", 
          "space/README.md": "README.md",
+         "dataset/test/P_fresh/cucumber_fresh_0017.jpg": "examples/cucumber_fresh.jpg",
+         "dataset/test/N_rotten/cucumber_rotten_0142.jpg": "examples/cucumber_rotten.jpg",
+         "dataset/test/N_rotten/tomato_rotten_0514.jpg": "examples/tomato_rotten.jpg",
          "space/requirements.txt": "requirements.txt", **{f"src/{name}": f"src/{name}" for name in SRC}}
 
 

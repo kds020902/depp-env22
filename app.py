@@ -52,7 +52,7 @@ NOTES = f"""
 - 인터넷 사진으로 학습한 학생 프로젝트입니다. 직접 찍은 사진에서는 정확도가 다를 수 있습니다.
 - 썩은 고구마를 정상으로, 흙 묻은 정상 감자를 상했다고 답하는 경우가 있습니다.
 - 먹어도 되는지를 판단해 주지 않습니다. 상태는 직접 확인하세요.
-- 올린 사진은 판정에만 씁니다. 서버의 임시 파일은 주기적으로 정리합니다(10분마다, 10분 넘은 파일).
+- 업로드한 사진은 따로 저장하지 않습니다.
 """
 
 
@@ -116,6 +116,21 @@ def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_B
     return headline(r), shown_probabilities(r), heat
 
 
+EXAMPLES = ["examples/cucumber_fresh.jpg", "examples/cucumber_rotten.jpg", "examples/tomato_rotten.jpg"]   # CC0 test photos
+
+
+def verdict_state(message: str) -> str:
+    """CSS class for the result card: fresh / rotten / held / other, read from the headline answer() wrote."""
+    head = message.split("\n", 1)[0]
+    if head.startswith("## 판단 보류"):
+        return "verdict-held"
+    if head.endswith(" 비정상"):
+        return "verdict-rotten"
+    if head.endswith(" 정상"):
+        return "verdict-fresh"
+    return "verdict-other"
+
+
 def on_zero_gpu(fn):
     """A ZeroGPU Space (free accounts can host up to 2) runs the functions marked @spaces.GPU. The model stays on the CPU,
     so the answer is the same as predict.py. Where the `spaces` package is absent (this PC, CPU Spaces) fn is unchanged."""
@@ -134,23 +149,24 @@ def build(system):
                 gr.update(value={}, visible=False), gr.update(value=None, visible=False))
 
     def photo_changed(path):
-        return gr.update(interactive=bool(path)), READY if path else EMPTY, *clear_details()
+        return gr.update(interactive=bool(path)), gr.update(value=READY if path else EMPTY, elem_classes=[]), *clear_details()
 
     def start():
-        return gr.update(interactive=False), gr.update(interactive=False), WORKING, *clear_details()
+        return gr.update(interactive=False), gr.update(interactive=False), gr.update(value=WORKING, elem_classes=[]), *clear_details()
 
     def run(path):
         message, probabilities, overlay = answer(system, path)
-        return (gr.update(interactive=True), gr.update(interactive=bool(path)), message,
+        return (gr.update(interactive=True), gr.update(interactive=bool(path)),
+                gr.update(value=message, elem_classes=[verdict_state(message)]),
                 gr.update(value=NO_DETAILS, visible=not probabilities),
                 gr.update(value=probabilities, visible=bool(probabilities)),
                 gr.update(value=overlay, visible=overlay is not None))
 
     def recover(path):
         """An unexpected error (also a failed ZeroGPU call) must not leave the photo input and the button locked."""
-        return gr.update(interactive=True), gr.update(interactive=bool(path)), FAILED, *clear_details()
+        return gr.update(interactive=True), gr.update(interactive=bool(path)), gr.update(value=FAILED, elem_classes=["verdict-other"]), *clear_details()
 
-    with gr.Blocks(title=TITLE, delete_cache=(600, 600)) as page:   # uploads are temporary files: removed after 10 minutes
+    with gr.Blocks(title=TITLE, delete_cache=(600, 600)) as page:   # uploads are temporary files, cleaned up periodically
         gr.HTML(HERO, elem_id="demo-top")
         with gr.Row(elem_id="demo-workspace", equal_height=True):
             with gr.Column(elem_id="upload-panel", min_width=300):
@@ -159,6 +175,9 @@ def build(system):
                                  sources=["upload", "clipboard", "webcam"], elem_id="photo-input")
                 gr.Markdown("JPG 또는 PNG · 최대 20MB", elem_id="file-hint")
                 button = gr.Button("판정하기", variant="primary", interactive=False, elem_id="analyse-photo")
+                examples = [str(HERE / e) for e in EXAMPLES if (HERE / e).exists()]
+                if examples:
+                    gr.Examples(examples, inputs=photo, label="예시 사진으로 해 보기", elem_id="photo-examples")
             with gr.Column(elem_id="result-panel", min_width=300):
                 gr.Markdown("## 판정 결과")
                 verdict = gr.Markdown(EMPTY, elem_id="photo-verdict")

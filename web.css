@@ -201,6 +201,12 @@ gradio-app {
     margin: 0 0 8px;
 }
 
+/* result card colour by state (Nielsen #1/#4: the state is visible at a glance; text stays dark for contrast) */
+#photo-verdict.verdict-fresh  { background: #e7f4ea; border-color: #8fc79d; border-left: 6px solid #2f7d46; }
+#photo-verdict.verdict-rotten { background: #fdeee6; border-color: #eab096; border-left: 6px solid #b9471a; }
+#photo-verdict.verdict-held   { background: #fdf6dd; border-color: #e3cf86; border-left: 6px solid #a17800; }
+#photo-verdict.verdict-other  { background: #f0f0ec; border-color: #cfd0c8; border-left: 6px solid #6b6f66; }
+
 #photo-verdict p:last-child {
     margin-bottom: 0;
 }
