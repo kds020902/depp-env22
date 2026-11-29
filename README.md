@@ -27,7 +27,7 @@
 - 평가: 8종×30장 내부 참고 평가([eight_by_30](experiments/eight_by_30/README.md)), ML Test Score·확률 보정([docs/ml_test_score.md](docs/ml_test_score.md)), Model Card·Datasheet·사용성 점검([docs/model_card_datasheet_audit.md](docs/model_card_datasheet_audit.md)).
 
 - **결정 (2026-11-29, Claude·Codex·Antigravity 만장일치, 사용자가 판단을 맡김): 모델 튜닝은 TV-14에서 멈춘다.** 판단 보류 기준 0.9 유지. 같은 개발 자료를 여러 번 봐서 더 조정하면 점수 맞추기가 될 위험이 크고, 남은 약점(상한 고구마 68%, 대파 판단 보류)은 새 사진이 있어야 풀린다. **다시 시작할 조건:** 처음 보는 독립 사진(특히 직접 찍은 부엌 사진의 고구마·대파) 확보.
-- **"상함→정상" 오류는 합격선 없이 수와 분모를 공개한다**(5% 합격선 제안은 채택하지 않음: 분모 설정에 따라 위험한 오류가 희석될 수 있다는 Codex 의견). TV-14 개발 자료: 상한 사진 중 판단 보류·거름 없이 답을 보여 준 299장 가운데 8장을 "정상"으로 표시.
+- **관측값(합격선 아님):** 개발 자료에서 판단 보류·거름 없이 답한 상한 사진 299장 중 8장을 "정상"으로 오판했다(2.7%). 개발 결과를 본 뒤의 수치이며 식용 안전성을 검증한 값이 아니다.
 
 ### 그 전 상태 (2026-11-24): TV-13
 - 2026-11-22~24: 상한 고구마 글 설명 바꾸기([sweetpotato_prompts](experiments/sweetpotato_prompts/README.md))와 학습 사진 추가([sweetpotato_photos](experiments/sweetpotato_photos/README.md))는 반영하지 않았다. 감자 재확인([potato_check](experiments/potato_check/README.md))은 T9에서 미리 정한 조건을 모두 충족해 사용자가 채택했다.
