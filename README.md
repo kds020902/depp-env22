@@ -22,7 +22,11 @@
 - 양파·고구마·대파: 새 채소 시험지 198장에서 종류를 89%(176장) 맞힌다.
 - 자세한 표: [results/scorecard](results/scorecard/README.md). 데이터 출처: [data_sources.md](data_sources.md). 실험 목록: [experiments/README.md](experiments/README.md).
 
-### 현재 상태 (2026-11-24): TV-13
+### 현재 상태 (2026-11-29): TV-14
+- TV-13에 대파 상태 판정을 더했다(사용자가 모은 대파 130장으로 두 번째 CLIP 분류기 재학습). 처음 보는 대파 35장의 최종 시험에서 미리 정한 관문 F1~F3을 통과했지만 확신이 낮아 판단 보류가 많다([final_test](experiments/greenonion_condition/final_test/REPORT.md)). 개발 969장의 기존 7종은 855→854장(상한 고구마 18→17).
+- 평가: 8종×30장 내부 참고 평가([eight_by_30](experiments/eight_by_30/README.md)), ML Test Score·확률 보정([docs/ml_test_score.md](docs/ml_test_score.md)), Model Card·Datasheet·사용성 점검([docs/model_card_datasheet_audit.md](docs/model_card_datasheet_audit.md)).
+
+### 그 전 상태 (2026-11-24): TV-13
 - 2026-11-22~24: 상한 고구마 글 설명 바꾸기([sweetpotato_prompts](experiments/sweetpotato_prompts/README.md))와 학습 사진 추가([sweetpotato_photos](experiments/sweetpotato_photos/README.md))는 반영하지 않았다. 감자 재확인([potato_check](experiments/potato_check/README.md))은 T9에서 미리 정한 조건을 모두 충족해 사용자가 채택했다.
 - **남은 약점 (T9에서 확인):** 상한 고구마 29장 중 12장을 "정상"으로 답한다(11장은 "정상 고구마"). 흙 묻은 정상 감자 30장 중 9장은 여전히 "상한 감자"다.
 - T3~T9는 모두 본 시험지다. 다음 후보에는 새 블라인드 사진이 필요하다.
@@ -84,7 +88,8 @@
 | TV-10 | 11.01 | `971190e` | 상한 고구마·대파 개선, CLIP 글 설명 섞기 (후보 V7) | 288 / 285 | 200 / 190 |
 | TV-11 | 11.01 | `f18a159` | 작고 반투명한 가짜 워터마크로 다시 학습 (후보 WC, [watermark](experiments/watermark/README.md)) | 287 / 284 | 199 / 189 |
 | TV-12 | 11.01 | `9ebb286` | CLIP 글 설명으로 거르기 보강 (후보 ZS8, [zero_shot_reject](experiments/zero_shot_reject/README.md), [T3](results/t3_test/README.md)) | 287 / 285 | 199 / 188 |
-| **TV-13** | 11.24 | `807e7d8` | "상한 감자" 답만 CLIP 분류기에 다시 묻기 (후보 PC1, [potato_check](experiments/potato_check/README.md), [T9](results/t9_test/README.md)). 가중치는 TV-12와 같음 | 다시 재지 않음 | 다시 재지 않음 |
+| TV-13 | 11.24 | `807e7d8` | "상한 감자" 답만 CLIP 분류기에 다시 묻기 (후보 PC1, [potato_check](experiments/potato_check/README.md), [T9](results/t9_test/README.md)). 가중치는 TV-12와 같음 | 다시 재지 않음 | 다시 재지 않음 |
+| **TV-14** | 11.29 | `tv14-greenonion-condition` | 대파 상태 판정: 두 번째 CLIP 분류기를 대파 130장(상함 68·정상 62)으로 다시 학습, 상한 행 가중치 (3차 후보, [greenonion_condition](experiments/greenonion_condition/README.md)). 첫 단계 가중치는 TV-13과 같음 | 다시 재지 않음 | 다시 재지 않음 |
 
 - TV-9부터는 8종 시스템의 결과다. 새 채소 시험지 1~4(198장)에서 TV-10 ~ TV-12는 176장(89%)의 종류를 맞힌다.
 - TV-12는 시험지 T3(247장)에서 다섯 채소 109/137을 맞게 남기고, 다섯 채소가 아닌 사진 48/70을 거른다(TV-11은 108, 41).
