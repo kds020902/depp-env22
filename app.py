@@ -46,7 +46,6 @@ NOTES = f"""
 **읽는 법**
 - 확률이 {100 * HOLD_BACK_BELOW:g}% 미만이면 답을 확정하지 않고 **판단 보류**로 가장 가까운 답만 알려 줍니다.
 - **{UNKNOWN_MESSAGE}** 는 위 여덟 채소의 사진이 아닌 것 같다는 뜻입니다.
-- 대파의 상태는 예비 검증 단계입니다. 처음 보는 사진 35장으로만 확인했고, 확신이 낮아 **판단 보류**가 자주 나옵니다.
 - 빨간 부분은 모델이 상했다고 본 곳입니다(7×7칸 단위의 대략적인 위치). 오이 · 감자 · 토마토 · 피망 · 당근에만 나옵니다.
 
 **한계**
@@ -88,10 +87,6 @@ def check_size(path: str | Path) -> None:
             raise ValueError(f"사진이 너무 큽니다({image.width}×{image.height}). 더 작은 사진을 올려 주세요.")
 
 
-GREENONION_NOTE = ("\n\n<sub>대파 상태는 예비 검증 단계예요. 처음 보는 사진 35장으로만 확인했고, "
-                   "확신이 낮아 판단 보류가 자주 나와요.</sub>")
-
-
 def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_BELOW):
     """(headline, probabilities, heat map or None) for one uploaded file."""
     if not path:
@@ -107,11 +102,7 @@ def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_B
     if r["rot_map"] is not None:
         from networks import rot_map_overlay
         heat = rot_map_overlay(photo, r["rot_map"], r["scale"], side_by_side=False)
-    text = headline(r)
-    # TV-14 judges green onion condition itself; its answers (shown or held) carry a note that this is preliminary
-    if not r["unknown"] and SPECIES_NAMES[r["index"] // 2] == "greenonion":
-        text += GREENONION_NOTE
-    return text, shown_probabilities(r), heat
+    return headline(r), shown_probabilities(r), heat
 
 
 def on_zero_gpu(fn):

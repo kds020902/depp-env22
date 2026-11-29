@@ -107,28 +107,18 @@ def test_unexpected_error_unlocks_photo_and_button():
     assert message.startswith("### 판정하지 못했어요")
 
 
-def test_green_onion_answers_carry_one_preliminary_note_and_no_old_hint(monkeypatch):
-    """TV-14: a green onion answer (shown or held) gets the preliminary-check note once; the old fresh-photo hint
-    ("이상 징후 후보", experimental) is gone; other vegetables and turned-away photos get no note (Codex review)."""
+def test_green_onion_answers_carry_no_extra_note_and_no_old_hint(monkeypatch):
+    """A green onion answer is the headline only (the user removed the preliminary-check note); the old
+    fresh-photo hint is gone too."""
     import numpy as np
     from labels import SPECIES_NAMES
 
     rotten = SPECIES_NAMES.index("greenonion") * 2 + 1
     monkeypatch.setattr(app, "check_size", lambda path: None)
     monkeypatch.setattr(app, "open_image", lambda path: object())
-
-    def system(**r):
-        base = {"index": rotten, "unknown": False, "held": False, "probability": 0.95, "probabilities": np.zeros(16),
-                "message": "", "rot_map": None, "scale": 1.0}
-        base.update(r)
-        return type("S", (), {"classify": lambda self, photo, hold: base})()
-
-    shown = app.answer(system(), "p.jpg")[0]
-    held = app.answer(system(held=True, probability=0.86, message="판단 보류: 가장 가까운 답은 대파 비정상(확률 86%)입니다."), "p.jpg")[0]
-    assert shown.startswith("## 대파 비정상\n확률 95%")
-    for text in (shown, held):
-        assert text.count(app.GREENONION_NOTE) == 1 and "예비 검증" in text and "35장" in text
-        assert "이상 징후 후보" not in text and "실험 기능" not in text
-    assert app.GREENONION_NOTE not in app.answer(system(unknown=True, message="학습된 데이터가 아닙니다 (x)"), "p.jpg")[0]
-    assert app.GREENONION_NOTE not in app.answer(system(index=0), "p.jpg")[0]
-    assert not hasattr(app, "greenonion_hint") and "greenonion_hint.npz" not in build_space.FILES
+    base = {"index": rotten, "unknown": False, "held": False, "probability": 0.95, "probabilities": np.zeros(16),
+            "message": "", "rot_map": None, "scale": 1.0}
+    fake = type("S", (), {"classify": lambda self, photo, hold: base})()
+    assert app.answer(fake, "p.jpg")[0] == "## 대파 비정상\n확률 95%"
+    assert not hasattr(app, "GREENONION_NOTE") and not hasattr(app, "greenonion_hint")
+    assert "greenonion_hint.npz" not in build_space.FILES
