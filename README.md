@@ -413,3 +413,7 @@ depp-env22/
 - [Fresh and Rotten Classification](https://www.kaggle.com/datasets/swoyam2609/fresh-and-stale-classification) (CDLA-Permissive 1.0)
 - [PyTorch 전이학습 공식 안내](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html)
 - [torchvision 사전학습 모델 목록](https://docs.pytorch.org/vision/stable/models.html)
+
+## 라이선스
+
+코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 사진·데이터셋·사전 학습 가중치(CLIP, EfficientNet)는 각 원저작자의 라이선스를 따른다([data_sources.md](data_sources.md), [dataset/README.md](dataset/README.md)).
