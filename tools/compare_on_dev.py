@@ -12,7 +12,8 @@ No blind test set (T3-T9) is read. Because b is stored, a candidate must keep mo
 a candidate with a retrained vegetable model has to be compared on photos (experiments/root_and_tomato/evaluate.py).
 
 Per set and class (tally()):
-- right: the answer is the class; for green onions the kind is enough (the system does not judge their condition);
+- right: the answer is the class; for green onions the kind is enough (comparable with TV-9..TV-13, which did not judge it);
+  right_with_condition: the answer is the class, green onions included (TV-14 judges their condition);
 - rotten_called_fresh: a rotten photo answered "fresh" of any vegetable, as results/scorecard counts it;
   rotten_called_fresh_same_kind: of the same vegetable only; rotten_called_fresh_shown: those among the shown answers.
   A green onion answer claims no condition, so it is a wrong kind, never a "fresh" answer;
@@ -44,7 +45,8 @@ LABELLED = {"valid": "Valid 300", "odev": "internet 221", "o160": "field 160", "
 UNLABELLED = {"fruit374": ("fruit 374", True), "coco400": ("everyday things 400", True), "lvis": ("real-scene vegetable crops 192", False)}
 AWAY = "turned_away"
 BASELINE = "TV-14"   # the version of model.pth (TV-13 until 2026-11-29, TV-12 until 2026-11-24; records in results/baseline/)
-SPECIES_ONLY = ("greenonion",)   # the system does not judge the condition of green onions
+SPECIES_ONLY = ("greenonion",)   # "right" counts green onions by kind (as for TV-9..TV-13, which did not judge their condition);
+                                 # "right_with_condition" also needs the green onion condition (TV-14 judges it)
 
 
 def development_sets() -> dict[str, tuple[torch.Tensor, torch.Tensor, list[str] | None]]:
@@ -82,6 +84,7 @@ def tally(labels: list[str], answers: list[str], held: list[bool]) -> dict:
     shown = [i for i in range(n) if answers[i] != AWAY and not held[i]]
     rotten = [i for i in range(n) if labels[i].endswith("_rotten")]
     return {"n": n, "right": sum(right(y, a) for y, a in zip(labels, answers)),
+            "right_with_condition": sum(y == a for y, a in zip(labels, answers)),
             "rotten_n": len(rotten), "rotten_called_fresh": sum(says_fresh(answers[i]) for i in rotten),
             "rotten_called_fresh_same_kind": sum(answers[i] == labels[i].replace("_rotten", "_fresh") for i in rotten),
             "rotten_called_fresh_shown": sum(says_fresh(answers[i]) for i in rotten if not held[i]),

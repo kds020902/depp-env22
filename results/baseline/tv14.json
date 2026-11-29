@@ -122,7 +122,7 @@
   "packages": "requirements.txt (exact versions)"
  },
  "commits": {
-  "model.pth": "807e7d877528b48c04dfccc55a6edad5579d368b",
+  "model.pth": "63a7bf92d710dfa2a08b0a5e0068a6aea8739bf2",
   "dataset/manifest.csv": "4806be132c3fcf58f340f89f939d37d48733f90a",
   "src/decision.py": "f0efe4c8faab132cdd07aada35e7bd4433f3c706"
  },
@@ -132,6 +132,7 @@
   "all_labelled": {
    "n": 969,
    "right": 871,
+   "right_with_condition": 870,
    "rotten_n": 385,
    "rotten_called_fresh": 17,
    "rotten_called_fresh_same_kind": 17,

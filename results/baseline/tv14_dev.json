@@ -11,6 +11,7 @@
    "Valid 300": {
     "n": 300,
     "right": 289,
+    "right_with_condition": 289,
     "rotten_n": 150,
     "rotten_called_fresh": 1,
     "rotten_called_fresh_same_kind": 1,
@@ -23,6 +24,7 @@
      "cucumber_fresh": {
       "n": 30,
       "right": 27,
+      "right_with_condition": 27,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -35,6 +37,7 @@
      "cucumber_rotten": {
       "n": 30,
       "right": 29,
+      "right_with_condition": 29,
       "rotten_n": 30,
       "rotten_called_fresh": 1,
       "rotten_called_fresh_same_kind": 1,
@@ -47,6 +50,7 @@
      "potato_fresh": {
       "n": 30,
       "right": 27,
+      "right_with_condition": 27,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -59,6 +63,7 @@
      "potato_rotten": {
       "n": 30,
       "right": 30,
+      "right_with_condition": 30,
       "rotten_n": 30,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -71,6 +76,7 @@
      "tomato_fresh": {
       "n": 30,
       "right": 28,
+      "right_with_condition": 28,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -83,6 +89,7 @@
      "tomato_rotten": {
       "n": 30,
       "right": 29,
+      "right_with_condition": 29,
       "rotten_n": 30,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -95,6 +102,7 @@
      "bellpepper_fresh": {
       "n": 30,
       "right": 29,
+      "right_with_condition": 29,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -107,6 +115,7 @@
      "bellpepper_rotten": {
       "n": 30,
       "right": 30,
+      "right_with_condition": 30,
       "rotten_n": 30,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -119,6 +128,7 @@
      "carrot_fresh": {
       "n": 30,
       "right": 30,
+      "right_with_condition": 30,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -131,6 +141,7 @@
      "carrot_rotten": {
       "n": 30,
       "right": 30,
+      "right_with_condition": 30,
       "rotten_n": 30,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -447,6 +458,7 @@
    "internet 221": {
     "n": 221,
     "right": 191,
+    "right_with_condition": 191,
     "rotten_n": 94,
     "rotten_called_fresh": 12,
     "rotten_called_fresh_same_kind": 12,
@@ -459,6 +471,7 @@
      "cucumber_fresh": {
       "n": 12,
       "right": 10,
+      "right_with_condition": 10,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -471,6 +484,7 @@
      "cucumber_rotten": {
       "n": 2,
       "right": 2,
+      "right_with_condition": 2,
       "rotten_n": 2,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -483,6 +497,7 @@
      "potato_fresh": {
       "n": 16,
       "right": 14,
+      "right_with_condition": 14,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -495,6 +510,7 @@
      "potato_rotten": {
       "n": 42,
       "right": 35,
+      "right_with_condition": 35,
       "rotten_n": 42,
       "rotten_called_fresh": 4,
       "rotten_called_fresh_same_kind": 4,
@@ -507,6 +523,7 @@
      "tomato_fresh": {
       "n": 49,
       "right": 47,
+      "right_with_condition": 47,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -519,6 +536,7 @@
      "tomato_rotten": {
       "n": 45,
       "right": 30,
+      "right_with_condition": 30,
       "rotten_n": 45,
       "rotten_called_fresh": 8,
       "rotten_called_fresh_same_kind": 8,
@@ -531,6 +549,7 @@
      "bellpepper_fresh": {
       "n": 22,
       "right": 22,
+      "right_with_condition": 22,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -543,6 +562,7 @@
      "bellpepper_rotten": {
       "n": 2,
       "right": 2,
+      "right_with_condition": 2,
       "rotten_n": 2,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -555,6 +575,7 @@
      "carrot_fresh": {
       "n": 28,
       "right": 26,
+      "right_with_condition": 26,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -567,6 +588,7 @@
      "carrot_rotten": {
       "n": 3,
       "right": 3,
+      "right_with_condition": 3,
       "rotten_n": 3,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -804,6 +826,7 @@
    "field 160": {
     "n": 160,
     "right": 146,
+    "right_with_condition": 146,
     "rotten_n": 62,
     "rotten_called_fresh": 1,
     "rotten_called_fresh_same_kind": 1,
@@ -816,6 +839,7 @@
      "cucumber_fresh": {
       "n": 20,
       "right": 19,
+      "right_with_condition": 19,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -828,6 +852,7 @@
      "cucumber_rotten": {
       "n": 10,
       "right": 2,
+      "right_with_condition": 2,
       "rotten_n": 10,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -840,6 +865,7 @@
      "potato_fresh": {
       "n": 20,
       "right": 19,
+      "right_with_condition": 19,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -852,6 +878,7 @@
      "potato_rotten": {
       "n": 12,
       "right": 12,
+      "right_with_condition": 12,
       "rotten_n": 12,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -864,6 +891,7 @@
      "tomato_fresh": {
       "n": 20,
       "right": 17,
+      "right_with_condition": 17,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -876,6 +904,7 @@
      "tomato_rotten": {
       "n": 20,
       "right": 20,
+      "right_with_condition": 20,
       "rotten_n": 20,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -888,6 +917,7 @@
      "bellpepper_fresh": {
       "n": 18,
       "right": 18,
+      "right_with_condition": 18,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -900,6 +930,7 @@
      "bellpepper_rotten": {
       "n": 10,
       "right": 10,
+      "right_with_condition": 10,
       "rotten_n": 10,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -912,6 +943,7 @@
      "carrot_fresh": {
       "n": 20,
       "right": 20,
+      "right_with_condition": 20,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -924,6 +956,7 @@
      "carrot_rotten": {
       "n": 10,
       "right": 9,
+      "right_with_condition": 9,
       "rotten_n": 10,
       "rotten_called_fresh": 1,
       "rotten_called_fresh_same_kind": 1,
@@ -1100,6 +1133,7 @@
    "Asian cucumbers 37": {
     "n": 37,
     "right": 33,
+    "right_with_condition": 33,
     "rotten_n": 0,
     "rotten_called_fresh": 0,
     "rotten_called_fresh_same_kind": 0,
@@ -1112,6 +1146,7 @@
      "cucumber_fresh": {
       "n": 37,
       "right": 33,
+      "right_with_condition": 33,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -1165,6 +1200,7 @@
    "new-vegetable Valid 89": {
     "n": 89,
     "right": 76,
+    "right_with_condition": 75,
     "rotten_n": 14,
     "rotten_called_fresh": 2,
     "rotten_called_fresh_same_kind": 2,
@@ -1177,6 +1213,7 @@
      "onion_fresh": {
       "n": 29,
       "right": 26,
+      "right_with_condition": 26,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -1189,6 +1226,7 @@
      "onion_rotten": {
       "n": 5,
       "right": 5,
+      "right_with_condition": 5,
       "rotten_n": 5,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -1201,6 +1239,7 @@
      "sweetpotato_fresh": {
       "n": 26,
       "right": 22,
+      "right_with_condition": 22,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -1213,6 +1252,7 @@
      "sweetpotato_rotten": {
       "n": 9,
       "right": 6,
+      "right_with_condition": 6,
       "rotten_n": 9,
       "rotten_called_fresh": 2,
       "rotten_called_fresh_same_kind": 2,
@@ -1225,6 +1265,7 @@
      "greenonion_fresh": {
       "n": 20,
       "right": 17,
+      "right_with_condition": 16,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2314,6 +2355,7 @@
    "potato / sweet potato web 162": {
     "n": 162,
     "right": 136,
+    "right_with_condition": 136,
     "rotten_n": 65,
     "rotten_called_fresh": 1,
     "rotten_called_fresh_same_kind": 1,
@@ -2326,6 +2368,7 @@
      "potato_fresh": {
       "n": 60,
       "right": 47,
+      "right_with_condition": 47,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2338,6 +2381,7 @@
      "potato_rotten": {
       "n": 49,
       "right": 49,
+      "right_with_condition": 49,
       "rotten_n": 49,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2350,6 +2394,7 @@
      "sweetpotato_fresh": {
       "n": 37,
       "right": 29,
+      "right_with_condition": 29,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2362,6 +2407,7 @@
      "sweetpotato_rotten": {
       "n": 16,
       "right": 11,
+      "right_with_condition": 11,
       "rotten_n": 16,
       "rotten_called_fresh": 1,
       "rotten_called_fresh_same_kind": 1,
@@ -2540,6 +2586,7 @@
    "_all_labelled": {
     "n": 969,
     "right": 871,
+    "right_with_condition": 870,
     "rotten_n": 385,
     "rotten_called_fresh": 17,
     "rotten_called_fresh_same_kind": 17,
@@ -2552,6 +2599,7 @@
      "cucumber_fresh": {
       "n": 99,
       "right": 89,
+      "right_with_condition": 89,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2564,6 +2612,7 @@
      "cucumber_rotten": {
       "n": 42,
       "right": 33,
+      "right_with_condition": 33,
       "rotten_n": 42,
       "rotten_called_fresh": 1,
       "rotten_called_fresh_same_kind": 1,
@@ -2576,6 +2625,7 @@
      "potato_fresh": {
       "n": 126,
       "right": 107,
+      "right_with_condition": 107,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2588,6 +2638,7 @@
      "potato_rotten": {
       "n": 133,
       "right": 126,
+      "right_with_condition": 126,
       "rotten_n": 133,
       "rotten_called_fresh": 4,
       "rotten_called_fresh_same_kind": 4,
@@ -2600,6 +2651,7 @@
      "tomato_fresh": {
       "n": 99,
       "right": 92,
+      "right_with_condition": 92,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2612,6 +2664,7 @@
      "tomato_rotten": {
       "n": 95,
       "right": 79,
+      "right_with_condition": 79,
       "rotten_n": 95,
       "rotten_called_fresh": 8,
       "rotten_called_fresh_same_kind": 8,
@@ -2624,6 +2677,7 @@
      "bellpepper_fresh": {
       "n": 70,
       "right": 69,
+      "right_with_condition": 69,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2636,6 +2690,7 @@
      "bellpepper_rotten": {
       "n": 42,
       "right": 42,
+      "right_with_condition": 42,
       "rotten_n": 42,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2648,6 +2703,7 @@
      "carrot_fresh": {
       "n": 78,
       "right": 76,
+      "right_with_condition": 76,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2660,6 +2716,7 @@
      "carrot_rotten": {
       "n": 43,
       "right": 42,
+      "right_with_condition": 42,
       "rotten_n": 43,
       "rotten_called_fresh": 1,
       "rotten_called_fresh_same_kind": 1,
@@ -2672,6 +2729,7 @@
      "onion_fresh": {
       "n": 29,
       "right": 26,
+      "right_with_condition": 26,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2684,6 +2742,7 @@
      "onion_rotten": {
       "n": 5,
       "right": 5,
+      "right_with_condition": 5,
       "rotten_n": 5,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2696,6 +2755,7 @@
      "sweetpotato_fresh": {
       "n": 63,
       "right": 51,
+      "right_with_condition": 51,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,
@@ -2708,6 +2768,7 @@
      "sweetpotato_rotten": {
       "n": 25,
       "right": 17,
+      "right_with_condition": 17,
       "rotten_n": 25,
       "rotten_called_fresh": 3,
       "rotten_called_fresh_same_kind": 3,
@@ -2720,6 +2781,7 @@
      "greenonion_fresh": {
       "n": 20,
       "right": 17,
+      "right_with_condition": 16,
       "rotten_n": 0,
       "rotten_called_fresh": 0,
       "rotten_called_fresh_same_kind": 0,

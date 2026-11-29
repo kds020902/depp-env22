@@ -42,7 +42,7 @@ def test_tally_counts_each_kind_of_outcome():
     labels = ["potato_rotten", "potato_rotten", "potato_fresh", "greenonion_fresh", "sweetpotato_rotten"]
     answers = ["potato_rotten", "potato_fresh", "turned_away", "greenonion_rotten", "potato_rotten"]
     held = [False, False, False, True, False]
-    assert tally(labels, answers, held) == {"n": 5, "right": 2, "rotten_n": 3, "rotten_called_fresh": 1, "rotten_called_fresh_same_kind": 1,
+    assert tally(labels, answers, held) == {"n": 5, "right": 2, "right_with_condition": 1, "rotten_n": 3, "rotten_called_fresh": 1, "rotten_called_fresh_same_kind": 1,
                                             "rotten_called_fresh_shown": 1, "turned_away": 1, "held_back": 1, "shown": 3, "shown_right": 1}
     assert right("greenonion_fresh", "greenonion_rotten") and not right("potato_fresh", "potato_rotten")
 
