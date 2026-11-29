@@ -17,10 +17,12 @@
     "rotten_called_fresh_with_greenonion": 1,
     "rotten_called_fresh_same_kind": 1,
     "rotten_called_fresh_shown": 0,
+    "rotten_called_fresh_shown_with_greenonion": 0,
     "turned_away": 4,
     "held_back": 25,
     "shown": 271,
     "shown_right": 267,
+    "shown_right_with_condition": 267,
     "classes": {
      "cucumber_fresh": {
       "n": 30,
@@ -31,10 +33,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 3,
       "held_back": 0,
       "shown": 27,
-      "shown_right": 27
+      "shown_right": 27,
+      "shown_right_with_condition": 27
      },
      "cucumber_rotten": {
       "n": 30,
@@ -45,10 +49,12 @@
       "rotten_called_fresh_with_greenonion": 1,
       "rotten_called_fresh_same_kind": 1,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 4,
       "shown": 26,
-      "shown_right": 26
+      "shown_right": 26,
+      "shown_right_with_condition": 26
      },
      "potato_fresh": {
       "n": 30,
@@ -59,10 +65,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 5,
       "shown": 25,
-      "shown_right": 22
+      "shown_right": 22,
+      "shown_right_with_condition": 22
      },
      "potato_rotten": {
       "n": 30,
@@ -73,10 +81,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 29,
-      "shown_right": 29
+      "shown_right": 29,
+      "shown_right_with_condition": 29
      },
      "tomato_fresh": {
       "n": 30,
@@ -87,10 +97,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 2,
       "shown": 28,
-      "shown_right": 28
+      "shown_right": 28,
+      "shown_right_with_condition": 28
      },
      "tomato_rotten": {
       "n": 30,
@@ -101,10 +113,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 2,
       "shown": 27,
-      "shown_right": 27
+      "shown_right": 27,
+      "shown_right_with_condition": 27
      },
      "bellpepper_fresh": {
       "n": 30,
@@ -115,10 +129,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 3,
       "shown": 27,
-      "shown_right": 26
+      "shown_right": 26,
+      "shown_right_with_condition": 26
      },
      "bellpepper_rotten": {
       "n": 30,
@@ -129,10 +145,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 5,
       "shown": 25,
-      "shown_right": 25
+      "shown_right": 25,
+      "shown_right_with_condition": 25
      },
      "carrot_fresh": {
       "n": 30,
@@ -143,10 +161,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 0,
       "shown": 30,
-      "shown_right": 30
+      "shown_right": 30,
+      "shown_right_with_condition": 30
      },
      "carrot_rotten": {
       "n": 30,
@@ -157,10 +177,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 3,
       "shown": 27,
-      "shown_right": 27
+      "shown_right": 27,
+      "shown_right_with_condition": 27
      }
     },
     "answers": [
@@ -475,10 +497,12 @@
     "rotten_called_fresh_with_greenonion": 12,
     "rotten_called_fresh_same_kind": 12,
     "rotten_called_fresh_shown": 7,
+    "rotten_called_fresh_shown_with_greenonion": 7,
     "turned_away": 11,
     "held_back": 43,
     "shown": 167,
     "shown_right": 158,
+    "shown_right_with_condition": 158,
     "classes": {
      "cucumber_fresh": {
       "n": 12,
@@ -489,10 +513,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 2,
       "held_back": 0,
       "shown": 10,
-      "shown_right": 10
+      "shown_right": 10,
+      "shown_right_with_condition": 10
      },
      "cucumber_rotten": {
       "n": 2,
@@ -503,10 +529,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 1,
-      "shown_right": 1
+      "shown_right": 1,
+      "shown_right_with_condition": 1
      },
      "potato_fresh": {
       "n": 16,
@@ -517,10 +545,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 6,
       "shown": 10,
-      "shown_right": 9
+      "shown_right": 9,
+      "shown_right_with_condition": 9
      },
      "potato_rotten": {
       "n": 42,
@@ -531,10 +561,12 @@
       "rotten_called_fresh_with_greenonion": 4,
       "rotten_called_fresh_same_kind": 4,
       "rotten_called_fresh_shown": 1,
+      "rotten_called_fresh_shown_with_greenonion": 1,
       "turned_away": 3,
       "held_back": 5,
       "shown": 34,
-      "shown_right": 33
+      "shown_right": 33,
+      "shown_right_with_condition": 33
      },
      "tomato_fresh": {
       "n": 49,
@@ -545,10 +577,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 5,
       "shown": 43,
-      "shown_right": 43
+      "shown_right": 43,
+      "shown_right_with_condition": 43
      },
      "tomato_rotten": {
       "n": 45,
@@ -559,10 +593,12 @@
       "rotten_called_fresh_with_greenonion": 8,
       "rotten_called_fresh_same_kind": 8,
       "rotten_called_fresh_shown": 6,
+      "rotten_called_fresh_shown_with_greenonion": 6,
       "turned_away": 5,
       "held_back": 20,
       "shown": 20,
-      "shown_right": 14
+      "shown_right": 14,
+      "shown_right_with_condition": 14
      },
      "bellpepper_fresh": {
       "n": 22,
@@ -573,10 +609,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 3,
       "shown": 19,
-      "shown_right": 19
+      "shown_right": 19,
+      "shown_right_with_condition": 19
      },
      "bellpepper_rotten": {
       "n": 2,
@@ -587,10 +625,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 1,
-      "shown_right": 1
+      "shown_right": 1,
+      "shown_right_with_condition": 1
      },
      "carrot_fresh": {
       "n": 28,
@@ -601,10 +641,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 27,
-      "shown_right": 26
+      "shown_right": 26,
+      "shown_right_with_condition": 26
      },
      "carrot_rotten": {
       "n": 3,
@@ -615,10 +657,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 2,
-      "shown_right": 2
+      "shown_right": 2,
+      "shown_right_with_condition": 2
      }
     },
     "answers": [
@@ -854,10 +898,12 @@
     "rotten_called_fresh_with_greenonion": 1,
     "rotten_called_fresh_same_kind": 1,
     "rotten_called_fresh_shown": 0,
+    "rotten_called_fresh_shown_with_greenonion": 0,
     "turned_away": 1,
     "held_back": 29,
     "shown": 130,
     "shown_right": 127,
+    "shown_right_with_condition": 127,
     "classes": {
      "cucumber_fresh": {
       "n": 20,
@@ -868,10 +914,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 19,
-      "shown_right": 19
+      "shown_right": 19,
+      "shown_right_with_condition": 19
      },
      "cucumber_rotten": {
       "n": 10,
@@ -882,10 +930,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 7,
       "shown": 3,
-      "shown_right": 0
+      "shown_right": 0,
+      "shown_right_with_condition": 0
      },
      "potato_fresh": {
       "n": 20,
@@ -896,10 +946,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 2,
       "shown": 18,
-      "shown_right": 18
+      "shown_right": 18,
+      "shown_right_with_condition": 18
      },
      "potato_rotten": {
       "n": 12,
@@ -910,10 +962,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 11,
-      "shown_right": 11
+      "shown_right": 11,
+      "shown_right_with_condition": 11
      },
      "tomato_fresh": {
       "n": 20,
@@ -924,10 +978,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 7,
       "shown": 12,
-      "shown_right": 12
+      "shown_right": 12,
+      "shown_right_with_condition": 12
      },
      "tomato_rotten": {
       "n": 20,
@@ -938,10 +994,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 0,
       "shown": 20,
-      "shown_right": 20
+      "shown_right": 20,
+      "shown_right_with_condition": 20
      },
      "bellpepper_fresh": {
       "n": 18,
@@ -952,10 +1010,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 7,
       "shown": 11,
-      "shown_right": 11
+      "shown_right": 11,
+      "shown_right_with_condition": 11
      },
      "bellpepper_rotten": {
       "n": 10,
@@ -966,10 +1026,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 0,
       "shown": 10,
-      "shown_right": 10
+      "shown_right": 10,
+      "shown_right_with_condition": 10
      },
      "carrot_fresh": {
       "n": 20,
@@ -980,10 +1042,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 0,
       "shown": 20,
-      "shown_right": 20
+      "shown_right": 20,
+      "shown_right_with_condition": 20
      },
      "carrot_rotten": {
       "n": 10,
@@ -994,10 +1058,12 @@
       "rotten_called_fresh_with_greenonion": 1,
       "rotten_called_fresh_same_kind": 1,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 4,
       "shown": 6,
-      "shown_right": 6
+      "shown_right": 6,
+      "shown_right_with_condition": 6
      }
     },
     "answers": [
@@ -1172,10 +1238,12 @@
     "rotten_called_fresh_with_greenonion": 0,
     "rotten_called_fresh_same_kind": 0,
     "rotten_called_fresh_shown": 0,
+    "rotten_called_fresh_shown_with_greenonion": 0,
     "turned_away": 3,
     "held_back": 5,
     "shown": 29,
     "shown_right": 29,
+    "shown_right_with_condition": 29,
     "classes": {
      "cucumber_fresh": {
       "n": 37,
@@ -1186,10 +1254,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 3,
       "held_back": 5,
       "shown": 29,
-      "shown_right": 29
+      "shown_right": 29,
+      "shown_right_with_condition": 29
      }
     },
     "answers": [
@@ -1241,10 +1311,12 @@
     "rotten_called_fresh_with_greenonion": 2,
     "rotten_called_fresh_same_kind": 2,
     "rotten_called_fresh_shown": 1,
+    "rotten_called_fresh_shown_with_greenonion": 1,
     "turned_away": 5,
     "held_back": 22,
     "shown": 62,
     "shown_right": 58,
+    "shown_right_with_condition": 58,
     "classes": {
      "onion_fresh": {
       "n": 29,
@@ -1255,10 +1327,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 5,
       "shown": 23,
-      "shown_right": 21
+      "shown_right": 21,
+      "shown_right_with_condition": 21
      },
      "onion_rotten": {
       "n": 5,
@@ -1269,10 +1343,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 4,
-      "shown_right": 4
+      "shown_right": 4,
+      "shown_right_with_condition": 4
      },
      "sweetpotato_fresh": {
       "n": 26,
@@ -1283,10 +1359,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 4,
       "shown": 21,
-      "shown_right": 20
+      "shown_right": 20,
+      "shown_right_with_condition": 20
      },
      "sweetpotato_rotten": {
       "n": 9,
@@ -1297,10 +1375,12 @@
       "rotten_called_fresh_with_greenonion": 2,
       "rotten_called_fresh_same_kind": 2,
       "rotten_called_fresh_shown": 1,
+      "rotten_called_fresh_shown_with_greenonion": 1,
       "turned_away": 1,
       "held_back": 3,
       "shown": 5,
-      "shown_right": 4
+      "shown_right": 4,
+      "shown_right_with_condition": 4
      },
      "greenonion_fresh": {
       "n": 20,
@@ -1311,10 +1391,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 2,
       "held_back": 9,
       "shown": 9,
-      "shown_right": 9
+      "shown_right": 9,
+      "shown_right_with_condition": 9
      }
     },
     "answers": [
@@ -2402,10 +2484,12 @@
     "rotten_called_fresh_with_greenonion": 1,
     "rotten_called_fresh_same_kind": 1,
     "rotten_called_fresh_shown": 0,
+    "rotten_called_fresh_shown_with_greenonion": 0,
     "turned_away": 1,
     "held_back": 39,
     "shown": 122,
     "shown_right": 110,
+    "shown_right_with_condition": 110,
     "classes": {
      "potato_fresh": {
       "n": 60,
@@ -2416,10 +2500,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 16,
       "shown": 44,
-      "shown_right": 37
+      "shown_right": 37,
+      "shown_right_with_condition": 37
      },
      "potato_rotten": {
       "n": 49,
@@ -2430,10 +2516,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 11,
       "shown": 38,
-      "shown_right": 38
+      "shown_right": 38,
+      "shown_right_with_condition": 38
      },
      "sweetpotato_fresh": {
       "n": 37,
@@ -2444,10 +2532,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 6,
       "shown": 30,
-      "shown_right": 28
+      "shown_right": 28,
+      "shown_right_with_condition": 28
      },
      "sweetpotato_rotten": {
       "n": 16,
@@ -2458,10 +2548,12 @@
       "rotten_called_fresh_with_greenonion": 1,
       "rotten_called_fresh_same_kind": 1,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 6,
       "shown": 10,
-      "shown_right": 7
+      "shown_right": 7,
+      "shown_right_with_condition": 7
      }
     },
     "answers": [
@@ -2638,10 +2730,12 @@
     "rotten_called_fresh_with_greenonion": 17,
     "rotten_called_fresh_same_kind": 17,
     "rotten_called_fresh_shown": 8,
+    "rotten_called_fresh_shown_with_greenonion": 8,
     "turned_away": 25,
     "held_back": 163,
     "shown": 781,
     "shown_right": 749,
+    "shown_right_with_condition": 749,
     "classes": {
      "cucumber_fresh": {
       "n": 99,
@@ -2652,10 +2746,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 8,
       "held_back": 6,
       "shown": 85,
-      "shown_right": 85
+      "shown_right": 85,
+      "shown_right_with_condition": 85
      },
      "cucumber_rotten": {
       "n": 42,
@@ -2666,10 +2762,12 @@
       "rotten_called_fresh_with_greenonion": 1,
       "rotten_called_fresh_same_kind": 1,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 12,
       "shown": 30,
-      "shown_right": 27
+      "shown_right": 27,
+      "shown_right_with_condition": 27
      },
      "potato_fresh": {
       "n": 126,
@@ -2680,10 +2778,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 29,
       "shown": 97,
-      "shown_right": 86
+      "shown_right": 86,
+      "shown_right_with_condition": 86
      },
      "potato_rotten": {
       "n": 133,
@@ -2694,10 +2794,12 @@
       "rotten_called_fresh_with_greenonion": 4,
       "rotten_called_fresh_same_kind": 4,
       "rotten_called_fresh_shown": 1,
+      "rotten_called_fresh_shown_with_greenonion": 1,
       "turned_away": 3,
       "held_back": 18,
       "shown": 112,
-      "shown_right": 111
+      "shown_right": 111,
+      "shown_right_with_condition": 111
      },
      "tomato_fresh": {
       "n": 99,
@@ -2708,10 +2810,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 2,
       "held_back": 14,
       "shown": 83,
-      "shown_right": 83
+      "shown_right": 83,
+      "shown_right_with_condition": 83
      },
      "tomato_rotten": {
       "n": 95,
@@ -2722,10 +2826,12 @@
       "rotten_called_fresh_with_greenonion": 8,
       "rotten_called_fresh_same_kind": 8,
       "rotten_called_fresh_shown": 6,
+      "rotten_called_fresh_shown_with_greenonion": 6,
       "turned_away": 6,
       "held_back": 22,
       "shown": 67,
-      "shown_right": 61
+      "shown_right": 61,
+      "shown_right_with_condition": 61
      },
      "bellpepper_fresh": {
       "n": 70,
@@ -2736,10 +2842,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 13,
       "shown": 57,
-      "shown_right": 56
+      "shown_right": 56,
+      "shown_right_with_condition": 56
      },
      "bellpepper_rotten": {
       "n": 42,
@@ -2750,10 +2858,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 6,
       "shown": 36,
-      "shown_right": 36
+      "shown_right": 36,
+      "shown_right_with_condition": 36
      },
      "carrot_fresh": {
       "n": 78,
@@ -2764,10 +2874,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 77,
-      "shown_right": 76
+      "shown_right": 76,
+      "shown_right_with_condition": 76
      },
      "carrot_rotten": {
       "n": 43,
@@ -2778,10 +2890,12 @@
       "rotten_called_fresh_with_greenonion": 1,
       "rotten_called_fresh_same_kind": 1,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 8,
       "shown": 35,
-      "shown_right": 35
+      "shown_right": 35,
+      "shown_right_with_condition": 35
      },
      "onion_fresh": {
       "n": 29,
@@ -2792,10 +2906,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 1,
       "held_back": 5,
       "shown": 23,
-      "shown_right": 21
+      "shown_right": 21,
+      "shown_right_with_condition": 21
      },
      "onion_rotten": {
       "n": 5,
@@ -2806,10 +2922,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 0,
       "held_back": 1,
       "shown": 4,
-      "shown_right": 4
+      "shown_right": 4,
+      "shown_right_with_condition": 4
      },
      "sweetpotato_fresh": {
       "n": 63,
@@ -2820,10 +2938,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 2,
       "held_back": 10,
       "shown": 51,
-      "shown_right": 48
+      "shown_right": 48,
+      "shown_right_with_condition": 48
      },
      "sweetpotato_rotten": {
       "n": 25,
@@ -2834,10 +2954,12 @@
       "rotten_called_fresh_with_greenonion": 3,
       "rotten_called_fresh_same_kind": 3,
       "rotten_called_fresh_shown": 1,
+      "rotten_called_fresh_shown_with_greenonion": 1,
       "turned_away": 1,
       "held_back": 9,
       "shown": 15,
-      "shown_right": 11
+      "shown_right": 11,
+      "shown_right_with_condition": 11
      },
      "greenonion_fresh": {
       "n": 20,
@@ -2848,10 +2970,12 @@
       "rotten_called_fresh_with_greenonion": 0,
       "rotten_called_fresh_same_kind": 0,
       "rotten_called_fresh_shown": 0,
+      "rotten_called_fresh_shown_with_greenonion": 0,
       "turned_away": 2,
       "held_back": 9,
       "shown": 9,
-      "shown_right": 9
+      "shown_right": 9,
+      "shown_right_with_condition": 9
      }
     }
    }

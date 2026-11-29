@@ -44,7 +44,8 @@ def test_tally_counts_each_kind_of_outcome():
     held = [False, False, False, True, False]
     assert tally(labels, answers, held) == {"n": 5, "right": 2, "right_with_condition": 1, "rotten_n": 3, "rotten_called_fresh": 1,
                                             "rotten_called_fresh_with_greenonion": 1, "rotten_called_fresh_same_kind": 1,
-                                            "rotten_called_fresh_shown": 1, "turned_away": 1, "held_back": 1, "shown": 3, "shown_right": 1}
+                                            "rotten_called_fresh_shown": 1, "turned_away": 1, "held_back": 1, "shown": 3, "shown_right": 1,
+                                            "rotten_called_fresh_shown_with_greenonion": 1, "shown_right_with_condition": 1}
     assert right("greenonion_fresh", "greenonion_rotten") and not right("potato_fresh", "potato_rotten")
 
 
@@ -55,6 +56,15 @@ def test_rotten_called_fresh_counts_other_vegetables_too():
     t = tally(labels, answers, [False, False, False, True])
     assert (t["rotten_called_fresh"], t["rotten_called_fresh_same_kind"], t["rotten_called_fresh_shown"]) == (3, 1, 2)
     assert t["rotten_called_fresh_with_greenonion"] == 4   # TV-14: "fresh green onion" claims a condition
+    assert t["rotten_called_fresh_shown_with_greenonion"] == 3
+
+
+def test_a_spoiled_green_onion_shown_as_fresh_counts_under_the_tv14_metrics():
+    """Codex's case: under TV-14 a spoiled green onion shown as "fresh green onion" is a rotten-called-fresh error."""
+    t = tally(["greenonion_rotten"], ["greenonion_fresh"], [False])
+    assert (t["rotten_called_fresh"], t["rotten_called_fresh_same_kind"]) == (0, 1)          # TV-13-compatible
+    assert (t["rotten_called_fresh_with_greenonion"], t["rotten_called_fresh_shown_with_greenonion"]) == (1, 1)
+    assert (t["right"], t["right_with_condition"], t["shown_right"], t["shown_right_with_condition"]) == (1, 0, 1, 0)
 
 
 def test_stored_inputs_are_refused_when_the_candidate_was_not_made_with_them():

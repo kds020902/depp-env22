@@ -16,6 +16,7 @@ Per set and class (tally()):
   right_with_condition: the answer is the class, green onions included (TV-14 judges their condition);
   rotten_called_fresh_with_greenonion: as rotten_called_fresh, but a "fresh green onion" answer counts as calling the
   photo fresh (TV-14 claims a green onion condition; TV-9..TV-13 records keep rotten_called_fresh only);
+  rotten_called_fresh_shown_with_greenonion, shown_right_with_condition: the same for the shown answers;
 - rotten_called_fresh: a rotten photo answered "fresh" of any vegetable, as results/scorecard counts it;
   rotten_called_fresh_same_kind: of the same vegetable only; rotten_called_fresh_shown: those among the shown answers.
   A green onion answer claims no condition, so it is a wrong kind, never a "fresh" answer;
@@ -91,8 +92,10 @@ def tally(labels: list[str], answers: list[str], held: list[bool]) -> dict:
             "rotten_called_fresh_with_greenonion": sum(answers[i].endswith("_fresh") for i in rotten),
             "rotten_called_fresh_same_kind": sum(answers[i] == labels[i].replace("_rotten", "_fresh") for i in rotten),
             "rotten_called_fresh_shown": sum(says_fresh(answers[i]) for i in rotten if not held[i]),
+            "rotten_called_fresh_shown_with_greenonion": sum(answers[i].endswith("_fresh") for i in rotten if not held[i]),
             "turned_away": answers.count(AWAY), "held_back": sum(held),
-            "shown": len(shown), "shown_right": sum(right(labels[i], answers[i]) for i in shown)}
+            "shown": len(shown), "shown_right": sum(right(labels[i], answers[i]) for i in shown),
+            "shown_right_with_condition": sum(labels[i] == answers[i] for i in shown)}
 
 
 def evaluate(checkpoint: dict, sets: dict) -> dict:

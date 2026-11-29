@@ -138,10 +138,12 @@
    "rotten_called_fresh_with_greenonion": 17,
    "rotten_called_fresh_same_kind": 17,
    "rotten_called_fresh_shown": 8,
+   "rotten_called_fresh_shown_with_greenonion": 8,
    "turned_away": 25,
    "held_back": 163,
    "shown": 781,
-   "shown_right": 749
+   "shown_right": 749,
+   "shown_right_with_condition": 749
   }
  },
  "blind_tests_scored_once": {
