@@ -1,0 +1,204 @@
+{
+ "train_log": "saved D:\\AI\\depp-env22\\experiments\\potato_sweetpotato\\trial1\\work\\candidate.pth: not-eight threshold -3.1662, tau 0.8 {0.5: 8, 0.7: 1, 0.8: 0, 0.9: 0, 0.95: 0}, display temperature 0.7443",
+ "n_train": 32,
+ "n_test": 16,
+ "TV-14": {
+  "potato_fresh": {
+   "n": 9,
+   "right": 6,
+   "shown_right": 4,
+   "answers": [
+    "potato_fresh",
+    "potato_fresh",
+    "potato_rotten",
+    "potato_fresh",
+    "potato_fresh",
+    "potato_fresh",
+    "sweetpotato_fresh",
+    "potato_fresh",
+    "sweetpotato_fresh"
+   ]
+  },
+  "sweetpotato_fresh": {
+   "n": 7,
+   "right": 4,
+   "shown_right": 4,
+   "answers": [
+    "sweetpotato_fresh",
+    "potato_rotten",
+    "potato_fresh",
+    "potato_fresh",
+    "sweetpotato_fresh",
+    "sweetpotato_fresh",
+    "sweetpotato_fresh"
+   ]
+  },
+  "right": 10
+ },
+ "C": {
+  "potato_fresh": {
+   "n": 9,
+   "right": 6,
+   "shown_right": 4,
+   "answers": [
+    "potato_fresh",
+    "potato_fresh",
+    "potato_rotten",
+    "potato_fresh",
+    "potato_fresh",
+    "potato_fresh",
+    "sweetpotato_fresh",
+    "potato_fresh",
+    "sweetpotato_fresh"
+   ]
+  },
+  "sweetpotato_fresh": {
+   "n": 7,
+   "right": 4,
+   "shown_right": 4,
+   "answers": [
+    "sweetpotato_fresh",
+    "potato_rotten",
+    "potato_fresh",
+    "potato_fresh",
+    "sweetpotato_fresh",
+    "sweetpotato_fresh",
+    "sweetpotato_fresh"
+   ]
+  },
+  "right": 10
+ },
+ "per_photo": [
+  {
+   "file": "images_potato/029.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/030.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/031.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_rotten",
+   "C": "potato_rotten"
+  },
+  {
+   "file": "images_potato/034.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/039.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/058.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/059.jpg",
+   "label": "potato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_potato/065.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/066.jpg",
+   "label": "potato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/011.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/012.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_rotten",
+   "C": "potato_rotten"
+  },
+  {
+   "file": "images_sweetpotato/013.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/014.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/016.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/027.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/028.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  }
+ ],
+ "dev": {
+  "TV-14": {
+   "right_with_condition": 870,
+   "potato_fresh": 107,
+   "potato_rotten": 126,
+   "sweetpotato_fresh": 51,
+   "sweetpotato_rotten": 17
+  },
+  "C": {
+   "right_with_condition": 870,
+   "potato_fresh": 107,
+   "potato_rotten": 126,
+   "sweetpotato_fresh": 51,
+   "sweetpotato_rotten": 17
+  }
+ },
+ "P1": {
+  "TV-14": 10,
+  "C": 10,
+  "pass": false
+ },
+ "P2": {
+  "pass": true
+ },
+ "P3": {
+  "floor": {
+   "right_with_condition": 870,
+   "potato_fresh": 107,
+   "potato_rotten": 126,
+   "sweetpotato_fresh": 51,
+   "sweetpotato_rotten": 17
+  },
+  "pass": true
+ },
+ "candidate_qualifies": false
+}
