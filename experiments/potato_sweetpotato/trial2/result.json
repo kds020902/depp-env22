@@ -1,0 +1,376 @@
+{
+ "checker": {
+  "potato_rows": 544,
+  "sweetpotato_rows": 425
+ },
+ "t_grid_dev_species_right": {
+  "TV-14": 327,
+  "0.6": 291,
+  "0.7": 308,
+  "0.8": 326,
+  "0.9": 328,
+  "0.95": 327
+ },
+ "t": 0.9,
+ "dev": {
+  "TV-14": {
+   "right_with_condition": 870,
+   "potato_fresh": 107,
+   "potato_rotten": 126,
+   "sweetpotato_fresh": 51,
+   "sweetpotato_rotten": 17
+  },
+  "C": {
+   "right_with_condition": 871,
+   "potato_fresh": 107,
+   "potato_rotten": 126,
+   "sweetpotato_fresh": 51,
+   "sweetpotato_rotten": 18
+  }
+ },
+ "new48": {
+  "TV-14": {
+   "potato_fresh": 20,
+   "sweetpotato_fresh": 19,
+   "right": 39
+  },
+  "C": {
+   "potato_fresh": 20,
+   "sweetpotato_fresh": 19,
+   "right": 39
+  }
+ },
+ "new48_per_photo": [
+  {
+   "file": "images_potato/009.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/019.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/025.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/027.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/028.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/029.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/030.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/031.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_rotten",
+   "C": "potato_rotten"
+  },
+  {
+   "file": "images_potato/034.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/039.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/040.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/041.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/042.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/047.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/048.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/050.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_rotten",
+   "C": "potato_rotten"
+  },
+  {
+   "file": "images_potato/055.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/058.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/059.jpg",
+   "label": "potato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_potato/062.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/063.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/065.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_potato/066.jpg",
+   "label": "potato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_potato/077.jpg",
+   "label": "potato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/003.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/004.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/006.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/007.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/009.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/010.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/011.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/012.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_rotten",
+   "C": "potato_rotten"
+  },
+  {
+   "file": "images_sweetpotato/013.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/014.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/016.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/017.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/018.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/019.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/020.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/021.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/022.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/023.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/024.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/027.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/028.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/029.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "potato_fresh",
+   "C": "potato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/030.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  },
+  {
+   "file": "images_sweetpotato/031.jpg",
+   "label": "sweetpotato_fresh",
+   "TV-14": "sweetpotato_fresh",
+   "C": "sweetpotato_fresh"
+  }
+ ],
+ "purple_reference": {
+  "TV-14": [
+   "potato_rotten",
+   "turned_away",
+   "turned_away",
+   "turned_away",
+   "turned_away",
+   "potato_rotten",
+   "turned_away",
+   "sweetpotato_fresh",
+   "sweetpotato_rotten"
+  ],
+  "C": [
+   "potato_rotten",
+   "turned_away",
+   "turned_away",
+   "turned_away",
+   "turned_away",
+   "potato_rotten",
+   "turned_away",
+   "sweetpotato_fresh",
+   "sweetpotato_rotten"
+  ]
+ },
+ "S1": {
+  "TV-14": 39,
+  "C": 39,
+  "pass": false
+ },
+ "S2": {
+  "pass": true
+ },
+ "S3": {
+  "floor": {
+   "right_with_condition": 870,
+   "potato_fresh": 107,
+   "potato_rotten": 126,
+   "sweetpotato_fresh": 51,
+   "sweetpotato_rotten": 17
+  },
+  "pass": true
+ },
+ "candidate_qualifies": false
+}
