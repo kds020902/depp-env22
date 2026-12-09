@@ -279,7 +279,9 @@ Test는 학습 데이터와 같은 Kaggle 데이터에서 나눈 사진이다. �
 
 ## 내 사진으로 예측하기
 
-Python 3.11~3.12, PyTorch 2.8.0 CPU 환경에서 확인했다.
+### 바로 해 보기
+
+Python 3.11~3.12, PyTorch 2.8.0 CPU 환경에서 확인했다. 저장소 맨 위 폴더에서 실행한다.
 
 ```bash
 python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
@@ -287,24 +289,78 @@ python -m pip install -r requirements.txt
 python src/predict.py --model model.pth --input my_photos --output results.csv
 ```
 
-처음 실행하면 CLIP(약 600MB)을 내려받는다. CLIP은 시스템의 일부라서 꼭 필요하다. 사진 1장에 CPU로 약 0.3초 걸린다.
+1. `my_photos` 폴더를 만들고 JPG·PNG 사진을 넣는다. 하위 폴더 안의 사진까지 찾고, 폴더 대신 사진 한 장의 경로를 줘도 된다.
+2. 위 세 줄을 실행한다. 처음 실행하면 CLIP(약 600MB)을 내려받는다. CLIP은 시스템의 일부라서 꼭 필요하다. 사진 1장에 CPU로 약 0.3초 걸린다.
+3. 화면에 사진마다 한 줄씩 나온다.
+   - 채소로 판정한 사진: `bellpepper_rotten (피망 비정상, probability 99.8%)`
+   - 여덟 채소가 아닌 것 같은 사진: `학습된 데이터가 아닙니다`
 
-`my_photos` 폴더에 JPG·PNG 사진을 넣는다. 화면에는 사진마다 `bellpepper_rotten (피망 비정상, probability 99.8%)`처럼 나오고, 여덟 채소가 아닌 것 같은 사진은 `학습된 데이터가 아닙니다`라고 나온다. 결과 CSV의 열은 다음과 같다.
-- `predicted_class`: 예측이다. `cucumber`=오이, `potato`=감자, `tomato`=토마토, `bellpepper`=피망, `carrot`=당근, `onion`=양파, `sweetpotato`=고구마, `greenonion`=대파이고, `fresh`=정상, `rotten`=비정상이다. TV-13까지 대파는 `condition=not_judged`(상태 판정 안 함)였고, TV-14부터 `fresh`/`rotten`으로 답한다(예비 검증). 양파·고구마·대파에는 히트맵이 없다.
-- `known`, `message`: 학습하지 않은 사진으로 보면 `known=no`, `message=학습된 데이터가 아닙니다`, `predicted_class=unknown`이다.
-- `probability`: 예측한 클래스의 보정된 확률(0~1)이다. `prob_*` 열은 16개 클래스 각각의 확률이다. 양파·고구마·대파로 답한 사진은 두 번째 CLIP 분류기의 확률이고, 나머지는 첫 단계(채소 모델 + CLIP 분류기)의 확률이다(양파·고구마·대파 칸은 0).
-- `species_probability`, `condition_probability`: 채소 종류만, 정상/비정상만 따로 본 확률이다(클래스 확률을 더한 값).
-- `uncertain`: 확률이 0.5보다 낮으면 `yes`다. 기준은 `--uncertain-below`로 바꿀 수 있다.
-- `answer`, `held_back`: 사람에게 보여 주는 답이다. 확률이 90% 미만이면 `answer=판단 보류`, `held_back=yes`이고, `message`에 가장 가까운 답과 안내가 들어간다(정상/상함 사이에서 헷갈리면 "상했을 수 있으니 직접 확인하세요"). `predicted_class`에는 가장 가까운 답이 그대로 남는다. 기준은 `--hold-back-below`로 바꾸고, 0이면 항상 답한다. `retake`는 판단 보류이거나 거른 사진이면 `yes`다.
-- `--report 리포트.html`을 붙이면 결과를 한 장짜리 HTML 보고서로도 만든다. 사진이 파일 안에 들어 있어 인터넷 없이 열린다. 요약 숫자(누르면 그 사진만 보기), 채소별 표, 사진마다 판정·확률·상한 흔적·다시 찍기 안내와 "상한 곳 보기" 버튼이 있다. 확인이 필요한 사진(비정상, 다시 찍기, 거른 사진)이 먼저 나온다.
-- `rot_evidence`, `heatmap`: 모델이 상했다고 본 정도(1이면 Valid 비정상 사진의 중간 수준)와 히트맵 파일이다. `--heatmap 폴더`를 주면 사진마다 원본과, 상했다고 본 부분을 빨갛게 칠한 사진을 나란히 저장한다.
-    - 히트맵 파일 이름은 `사진이름_heatmap.jpg`다. 입력 폴더 안의 하위 폴더는 히트맵 폴더에도 그대로 만들어져서, 이름이 같은 사진끼리 덮어쓰지 않는다.
-    - `--heatmap` 폴더가 입력 폴더 안에 있어도 된다. 그 폴더는 사진을 찾을 때 건너뛰므로, 같은 명령을 다시 실행해도 히트맵이 입력 사진으로 섞이지 않는다. 입력 폴더 자체를 히트맵 폴더로 주면 멈춘다.
+   결과는 사진마다 한 줄씩 `results.csv`에 저장된다. 각 열의 뜻은 아래 [결과 CSV 읽는 법](#결과-csv-읽는-법)에 있다.
+
+사진 한 장을 브라우저에서 올려 보고 싶으면 웹 페이지를 띄운다. 판정은 `src/predict.py`와 같다. `gradio`는 `requirements.txt`에 없어서 따로 설치한다([docs/deploy.md](docs/deploy.md)).
+
+```bash
+python -m pip install -r requirements.txt gradio==6.32.0
+python app.py          # http://127.0.0.1:7860
+```
+
+### 옵션
+
+| 옵션 | 뜻 |
+|---|---|
+| `--input` | 사진 한 장 또는 사진 폴더(필수) |
+| `--model` | 가중치 파일(필수). 저장소의 `model.pth`를 준다 |
+| `--output` | 결과 CSV. 생략하면 `results.csv` |
+| `--report 리포트.html` | 결과를 한 장짜리 HTML 보고서로도 만든다(아래 설명) |
+| `--heatmap 폴더` | 사진마다 원본과, 상했다고 본 부분을 빨갛게 칠한 사진을 나란히 저장한다(아래 설명) |
+| `--hold-back-below` | 이 확률 미만이면 판단 보류로 답한다. 기본 0.9(90%), 0이면 항상 답한다 |
+| `--uncertain-below` | 이 확률보다 낮으면 `uncertain=yes`. 기본 0.5 |
+| `--device` | `cpu`(기본) 또는 `cuda` |
+| `--threads` | CPU 스레드 수. 기본 6 |
+
+### 결과 CSV 읽는 법
+
+먼저 볼 열은 `answer`다. 사람에게 보여 주는 답이 여기에 있다.
+
+| 열 | 뜻 |
+|---|---|
+| **먼저 볼 열** | |
+| `image` | 사진 경로 |
+| `answer`, `held_back` | 사람에게 보여 주는 답이다. 확률이 90% 미만이면 `answer=판단 보류`, `held_back=yes`이고, `message`에 가장 가까운 답과 안내가 들어간다(정상/상함 사이에서 헷갈리면 "상했을 수 있으니 직접 확인하세요"). 기준은 `--hold-back-below`로 바꾸고, 0이면 항상 답한다 |
+| `retake` | 판단 보류이거나 거른 사진이면 `yes`다 |
+| `predicted_class` | 예측이다(이름은 아래 표). 판단 보류여도 가장 가까운 답이 그대로 남는다 |
+| `species`, `condition` | `predicted_class`를 채소 종류와 상태로 나눈 것이다. 거른 사진은 비어 있다 |
+| `probability` | 예측한 클래스의 보정된 확률(0~1)이다 |
+| `uncertain` | 확률이 0.5보다 낮으면 `yes`다. 기준은 `--uncertain-below`로 바꿀 수 있다 |
+| **학습하지 않은 사진** | |
+| `known`, `message` | 학습하지 않은 사진으로 보면 `known=no`, `message=학습된 데이터가 아닙니다`, `predicted_class=unknown`이다 |
+| `closest_guess` | 거른 사진이 무엇과 가장 비슷한지(예: 사과) CLIP으로 알려 준다. `message`에도 "(사과로 보입니다.)"처럼 붙는다 |
+| `clip_unknown_score` | 학습하지 않은 사진을 가르는 점수다(CLIP 분류기의 "채소가 아님" 로그 오즈에 글 설명 유사도를 0.25배 더한 값). 기준(−0.32)을 넘으면 거른다 |
+| **확률 자세히** | |
+| `prob_*` | 16개 클래스 각각의 확률이다. 양파·고구마·대파로 답한 사진은 두 번째 CLIP 분류기의 확률이고, 나머지는 첫 단계(채소 모델 + CLIP 분류기)의 확률이다(양파·고구마·대파 칸은 0) |
+| `species_marginal_prediction`, `species_probability` | 채소 종류만 따로 본 예측과 확률이다(클래스 확률을 더한 값) |
+| `condition_marginal_prediction`, `condition_probability` | 정상/비정상만 따로 본 예측과 확률이다(클래스 확률을 더한 값) |
+| **상한 흔적과 오류** | |
+| `rot_evidence` | 모델이 상했다고 본 정도다. 1이면 Valid 비정상 사진의 중간 수준이다 |
+| `heatmap` | `--heatmap`을 주었을 때 저장한 히트맵 파일이다. `--heatmap`을 주지 않으면 비어 있다. 양파·고구마·대파에는 히트맵이 없다 |
+| `error` | 사진을 판정하지 못했을 때의 오류다 |
+
+클래스 이름은 `채소_상태` 모양이다(예: `bellpepper_rotten`). `cucumber`=오이, `potato`=감자, `tomato`=토마토, `bellpepper`=피망, `carrot`=당근, `onion`=양파, `sweetpotato`=고구마, `greenonion`=대파이고, `fresh`=정상, `rotten`=비정상이다. TV-13까지 대파는 `condition=not_judged`(상태 판정 안 함)였고, TV-14부터 `fresh`/`rotten`으로 답한다(예비 검증).
+
+### HTML 보고서와 히트맵
+
+- `--report 리포트.html`: 사진이 파일 안에 들어 있어 인터넷 없이 열린다. 요약 숫자(누르면 그 사진만 보기), 채소별 표, 사진마다 판정·확률·상한 흔적·다시 찍기 안내와 "상한 곳 보기" 버튼이 있다. 확인이 필요한 사진(비정상, 다시 찍기, 거른 사진)이 먼저 나온다.
+- `--heatmap 폴더`: 히트맵 파일 이름은 `사진이름_heatmap.jpg`다. 입력 폴더 안의 하위 폴더는 히트맵 폴더에도 그대로 만들어져서, 이름이 같은 사진끼리 덮어쓰지 않는다.
+- 히트맵 폴더가 입력 폴더 안에 있어도 된다. 그 폴더는 사진을 찾을 때 건너뛰므로, 같은 명령을 다시 실행해도 히트맵이 입력 사진으로 섞이지 않는다. 입력 폴더 자체를 히트맵 폴더로 주면 멈춘다.
+
+### 멈추거나 실패할 때
+
 - `--output`이나 `--report`가 입력 사진과 같은 파일이면 아무것도 쓰지 않고 멈춘다(사진을 덮어쓰지 않는다).
 - 사진을 한 장도 판정하지 못하면(모두 열 수 없는 파일 등) 종료 코드 1로 끝난다. CSV에는 사진마다 오류가 적힌다.
-- `closest_guess`: 거른 사진이 무엇과 가장 비슷한지(예: 사과) CLIP으로 알려 준다. `message`에도 "(사과로 보입니다.)"처럼 붙는다.
-- `clip_unknown_score`: 학습하지 않은 사진을 가르는 점수다(CLIP 분류기의 "채소가 아님" 로그 오즈에 글 설명 유사도를 0.25배 더한 값). 기준(−0.32)을 넘으면 거른다.
-- 보정 정보는 `model.pth` 안에 있다. 새로 학습하면 `train.py`가 Valid로 자동으로 계산해 넣는다. 보정 정보가 없는 예전 가중치는 `python src/calibrate.py --model 가중치.pth`로 붙인다. 이렇게 하면 기준은 Valid만으로 정해진다. 지금 `model.pth`처럼 실제 장면 채소 사진도 함께 쓰려면 `--extra-photos 사진폴더`를 더한다([방법](experiments/real_scene_threshold/README.md#다시-돌리기)).
+
+### 확률 보정 정보
+
+보정 정보는 `model.pth` 안에 있다. 새로 학습하면 `train.py`가 Valid로 자동으로 계산해 넣는다. 보정 정보가 없는 예전 가중치는 `python src/calibrate.py --model 가중치.pth`로 붙인다. 이렇게 하면 기준은 Valid만으로 정해진다. 지금 `model.pth`처럼 실제 장면 채소 사진도 함께 쓰려면 `--extra-photos 사진폴더`를 더한다([방법](experiments/real_scene_threshold/README.md#다시-돌리기)).
 
 ## 다시 학습하기
 
