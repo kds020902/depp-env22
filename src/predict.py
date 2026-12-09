@@ -143,6 +143,11 @@ class Classifier:
         if missing:
             raise SystemExit(f"{model_path.name} has no {' / '.join(missing)}: it is not the whole system yet. Add the CLIP heads "
                              "with src/train_clip_head.py and src/train_new_veg_head.py before predicting.")
+        from labels import check_trained_classes
+        try:
+            check_trained_classes(self.checkpoint["new_vegetable_head"])
+        except ValueError as error:
+            raise SystemExit(f"{model_path.name}: {error}") from None
         self.device = device
         self.transform = make_transform(input_size(self.checkpoint))
         self.calibrated = "calibration" in self.checkpoint

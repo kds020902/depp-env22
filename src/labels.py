@@ -23,3 +23,16 @@ KOREAN = {"cucumber": "오이", "potato": "감자", "tomato": "토마토", "bell
 def condition_of(index: int) -> str:
     """fresh / rotten for a class id; not_judged for a vegetable whose condition the model was not trained to judge."""
     return "not_judged" if SPECIES_NAMES[index // 2] in NO_CONDITION_SPECIES else CONDITION_NAMES[index % 2]
+
+
+def check_trained_classes(head: dict) -> None:
+    """Refuse a CLIP head whose untrained classes differ from UNTRAINED_CLASSES.
+
+    condition_of() reads NO_CONDITION_SPECIES from this file, not from the checkpoint. A TV-13 head (greenonion_rotten
+    untrained, intercept about -52) under TV-14 labels would therefore answer every green onion "fresh". The head's
+    untrained_classes is the authority: TV-14's model.pth still carries a stale no_condition_species = ["greenonion"]
+    from TV-13, which nothing reads."""
+    in_checkpoint = set(head.get("untrained_classes", []))
+    if in_checkpoint != UNTRAINED_CLASSES:
+        raise ValueError(f"the checkpoint leaves {sorted(in_checkpoint) or 'no class'} untrained but src/labels.py expects "
+                         f"{sorted(UNTRAINED_CLASSES) or 'no class'}: this model.pth belongs to another version of the code")
