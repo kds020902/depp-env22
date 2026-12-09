@@ -197,7 +197,7 @@ def build(system):
         with gr.Row(elem_id="demo-workspace", equal_height=True):
             with gr.Column(elem_id="upload-panel", min_width=300):
                 gr.Markdown("## 사진 올리기\n채소 하나만 밝은 곳에서 가까이 찍어 주세요.")
-                photo = gr.Image(type="filepath", label="채소 사진", show_label=False, height=280,
+                photo = gr.Image(type="filepath", image_mode=None, label="채소 사진", show_label=False, height=280,
                                  sources=["upload", "clipboard", "webcam"], elem_id="photo-input")
                 gr.Markdown("JPG 또는 PNG · 최대 20MB", elem_id="file-hint")
                 button = gr.Button("판정하기", variant="primary", interactive=False, elem_id="analyse-photo")

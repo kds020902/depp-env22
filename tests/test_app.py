@@ -180,3 +180,16 @@ def test_a_decompression_bomb_is_refused_as_too_large(monkeypatch):
 def test_the_space_folder_has_the_example_photos(tmp_path):
     copied = build_space.build(tmp_path / "space")
     assert all(e in copied for e in app.EXAMPLES)
+
+
+def test_an_uploaded_png_reaches_the_size_check_undecoded(tmp_path):
+    """MAX_PIXELS is checked from the file header before the photo is decoded in full; the page's image input must hand
+    the uploaded file itself to answer(), not a copy Gradio decoded and converted first (an RGBA or grey PNG was)."""
+    from gradio.data_classes import FileData
+    from PIL import Image
+    for mode in ("RGBA", "L", "RGB"):
+        png = tmp_path / f"{mode}.png"
+        Image.new(mode, (8, 8)).save(png)
+        page = app.build(Fake(result()))
+        photo = next(b for b in page.blocks.values() if getattr(b, "elem_id", None) == "photo-input")
+        assert photo.preprocess(FileData(path=str(png), orig_name=png.name)) == str(png), mode
