@@ -32,10 +32,10 @@ class Fake:
 
 
 def test_a_shown_answer_names_the_vegetable_its_condition_and_the_probability():
-    head, bars, heat = app.answer(Fake(result(rot_map=torch.ones(7, 7))), PHOTO)
-    assert head == "## 감자 정상\n확률 97%"
-    assert list(bars)[0] == "감자 정상" and len(bars) == 5
-    assert heat is not None and heat.mode == "RGB"
+    a = app.answer(Fake(result(rot_map=torch.ones(7, 7))), PHOTO)
+    assert a.text == "## 감자 정상\n확률 97%" and a.card is app.Card.FRESH
+    assert list(a.bars)[0] == "감자 정상" and len(a.bars) == 5
+    assert a.heat is not None and a.heat.mode == "RGB"
 
 
 def test_the_photo_is_opened_as_predict_py_opens_it_and_held_back_below_the_adopted_threshold():
@@ -46,13 +46,14 @@ def test_the_photo_is_opened_as_predict_py_opens_it_and_held_back_below_the_adop
 
 def test_a_held_back_answer_is_not_shown_as_an_answer():
     message = "판단 보류: 가장 가까운 답은 감자 비정상(확률 62%)입니다. 정상인지 상했는지 헷갈립니다."
-    head, bars, _ = app.answer(Fake(result(3, 0.62, held=True, message=message)), PHOTO)
-    assert head.startswith("## 판단 보류\n가장 가까운 답은 감자 비정상") and bars
+    a = app.answer(Fake(result(3, 0.62, held=True, message=message)), PHOTO)
+    assert a.text.startswith("## 판단 보류\n가장 가까운 답은 감자 비정상") and a.bars
+    assert a.card is app.Card.HELD   # the closest answer says 비정상, the card is still "held"
 
 
 def test_a_turned_away_photo_shows_no_class_probabilities_and_no_heat_map():
     r = result(unknown=True, message=f"{app.UNKNOWN_MESSAGE} (고양이로 보입니다.)", rot_map=None)
-    assert app.answer(Fake(r), PHOTO) == (f"## {app.UNKNOWN_MESSAGE}\n고양이로 보입니다.", {}, None)
+    assert app.answer(Fake(r), PHOTO) == app.Answer(f"## {app.UNKNOWN_MESSAGE}\n고양이로 보입니다.")
 
 
 def test_green_onion_has_a_fresh_and_a_spoiled_bar_since_tv14_judges_its_condition():
@@ -63,10 +64,10 @@ def test_green_onion_has_a_fresh_and_a_spoiled_bar_since_tv14_judges_its_conditi
 
 def test_no_file_a_file_that_is_no_photo_and_an_oversized_photo_do_not_reach_the_model(tmp_path, monkeypatch):
     fake = Fake(result())
-    assert app.answer(fake, None)[0] == "사진을 올려 주세요."
-    assert app.answer(fake, REPO / "README.md")[0].startswith("## 판정하지 못했습니다")
+    assert app.answer(fake, None) == app.Answer("사진을 올려 주세요.")
+    assert app.answer(fake, REPO / "README.md").text == f"{app.NOT_JUDGED}\n{app.READ_FAILED}"
     monkeypatch.setattr(app, "MAX_PIXELS", 100)
-    assert "너무 큽니다" in app.answer(fake, PHOTO)[0]
+    assert app.answer(fake, PHOTO).text == f"{app.NOT_JUDGED}\n사진이 너무 큽니다(1200×801). 더 작은 사진을 올려 주세요."
     assert fake.seen == []
 
 
@@ -115,12 +116,12 @@ def test_green_onion_answers_carry_no_extra_note_and_no_old_hint(monkeypatch):
     from labels import SPECIES_NAMES
 
     rotten = SPECIES_NAMES.index("greenonion") * 2 + 1
-    monkeypatch.setattr(app, "check_size", lambda path: None)
-    monkeypatch.setattr(app, "open_image", lambda path: object())
+    monkeypatch.setattr(app, "read_photo", lambda path: object())
     base = {"index": rotten, "unknown": False, "held": False, "probability": 0.95, "probabilities": np.zeros(16),
             "message": "", "rot_map": None, "scale": 1.0}
     fake = type("S", (), {"classify": lambda self, photo, hold: base})()
-    assert app.answer(fake, "p.jpg")[0] == "## 대파 비정상\n확률 95%"
+    a = app.answer(fake, "p.jpg")
+    assert a.text == "## 대파 비정상\n확률 95%" and a.card is app.Card.ROTTEN
     assert not hasattr(app, "GREENONION_NOTE") and not hasattr(app, "greenonion_hint")
     assert "greenonion_hint.npz" not in build_space.FILES
 
@@ -131,7 +132,7 @@ def test_a_gif_is_refused_like_other_files_the_page_does_not_take(tmp_path):
     gif = tmp_path / "a.gif"
     Image.new("RGB", (8, 8)).save(gif)
     fake = Fake(result())
-    head = app.answer(fake, gif)[0]
+    head = app.answer(fake, gif).text
     assert head.startswith("## 판정하지 못했습니다") and app.READ_FAILED in head and fake.seen == []
 
 
@@ -141,19 +142,39 @@ def test_a_model_error_is_not_reported_as_an_unreadable_photo():
         def classify(self, photo, hold_back_below):
             raise RuntimeError("out of memory")
 
-    head = app.answer(Broken(), PHOTO)[0]
+    head = app.answer(Broken(), PHOTO).text
     assert app.JUDGE_FAILED in head and app.READ_FAILED not in head
 
 
 def test_result_card_colour_follows_the_answer():
-    """Nielsen #1/#4: fresh, rotten, held and other answers get their own card colour (class on #photo-verdict)."""
-    assert app.verdict_state("## 감자 정상\n확률 99%") == "verdict-fresh"
-    assert app.verdict_state("## 대파 비정상\n확률 95%") == "verdict-rotten"
-    assert app.verdict_state("## 판단 보류\n가장 가까운 답은 감자 비정상") == "verdict-held"
-    assert app.verdict_state(f"## {app.UNKNOWN_MESSAGE}\n고양이") == "verdict-other"
-    assert app.verdict_state("## 판정하지 못했습니다\nx") == "verdict-other"
+    """Nielsen #1/#4: fresh, rotten, held and other answers get their own card colour (class on #photo-verdict). The colour
+    comes from the classifier's result, not from the wording of the headline."""
+    held = "판단 보류: 가장 가까운 답은 감자 비정상(확률 62%)입니다. 헷갈립니다."
+    assert app.answer(Fake(result(2, 0.99)), PHOTO).card is app.Card.FRESH
+    assert app.answer(Fake(result(15, 0.95)), PHOTO).card is app.Card.ROTTEN
+    assert app.answer(Fake(result(3, 0.62, held=True, message=held)), PHOTO).card is app.Card.HELD
+    assert app.answer(Fake(result(unknown=True, message=app.UNKNOWN_MESSAGE)), PHOTO).card is app.Card.OTHER
+    assert app.answer(Fake(result()), REPO / "README.md").card is app.Card.OTHER
     css = (REPO / "web.css").read_text(encoding="utf-8")
-    assert all(f"#photo-verdict.{c}" in css for c in ("verdict-fresh", "verdict-rotten", "verdict-held", "verdict-other"))
+    assert all(f"#photo-verdict.{card.value}" in css for card in app.Card)
+
+
+def test_a_multi_picture_phone_jpg_is_judged(tmp_path):
+    """Pillow names a .jpg with several pictures (phones: depth, HDR) "MPO"; it is a JPG and reaches the model."""
+    from PIL import Image
+    mpo = tmp_path / "phone.jpg"
+    Image.new("RGB", (64, 48), "green").save(mpo, format="MPO", save_all=True, append_images=[Image.new("RGB", (32, 24))])
+    assert Image.open(mpo).format == "MPO"
+    fake = Fake(result())
+    assert app.answer(fake, mpo).card is app.Card.FRESH and fake.seen == [("RGB", app.HOLD_BACK_BELOW)]
+
+
+def test_a_decompression_bomb_is_refused_as_too_large(monkeypatch):
+    """Pillow raises DecompressionBombError (not an OSError/ValueError) above its own limit: shown as too large, not a crash."""
+    from PIL import Image
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 10)
+    fake = Fake(result())
+    assert app.answer(fake, PHOTO).text == f"{app.NOT_JUDGED}\n사진이 너무 큽니다. 더 작은 사진을 올려 주세요." and fake.seen == []
 
 
 def test_the_space_folder_has_the_example_photos(tmp_path):

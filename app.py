@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import os
 import sys
+from dataclasses import dataclass, field
+from enum import Enum
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "src"))
@@ -60,16 +63,6 @@ def class_label(index: int) -> str:
     return f"{KOREAN[SPECIES_NAMES[index // 2]]} {KOREAN[condition_of(index)]}"
 
 
-def headline(r: dict) -> str:
-    """The answer a visitor reads first, from predict.Classifier.classify()'s result."""
-    if r["unknown"]:
-        return f"## {UNKNOWN_MESSAGE}\n{r['message'][len(UNKNOWN_MESSAGE):].strip(' ()')}"
-    if r["held"]:
-        title, _, advice = r["message"].partition(": ")
-        return f"## {title}\n{advice}"
-    return f"## {class_label(r['index'])}\n확률 {100 * r['probability']:.0f}%"
-
-
 def shown_probabilities(r: dict, top: int = 5) -> dict[str, float]:
     """Class probabilities for the bar list; none for a photo that was turned away. Each class has its own bar."""
     if r["unknown"]:
@@ -80,55 +73,88 @@ def shown_probabilities(r: dict, top: int = 5) -> dict[str, float]:
     return dict(sorted(shares.items(), key=lambda item: -item[1])[:top])
 
 
-ACCEPTED_FORMATS = {"JPEG", "PNG"}   # what the page says it takes (Codex review: GIF and others were decoded too)
+class Card(Enum):
+    """The colour of the result card. The value is the CSS class on #photo-verdict (web.css): the only list of them."""
+    FRESH = "verdict-fresh"
+    ROTTEN = "verdict-rotten"
+    HELD = "verdict-held"
+    OTHER = "verdict-other"      # turned away, refused, failed, nothing uploaded
+
+
+@dataclass(frozen=True)
+class Answer:
+    """What the page shows for one run. A message-only answer is Answer(text): no bars, no heat map, neutral card."""
+    text: str
+    bars: dict[str, float] = field(default_factory=dict)
+    heat: Any = None             # PIL image or None
+    card: Card = Card.OTHER
+
+
+class Refused(Exception):
+    """The uploaded file is not judged; str(error) is the sentence the visitor reads. Neither OSError nor ValueError,
+    so nothing else is mistaken for it."""
+
+
+ACCEPTED_FORMATS = {"JPEG", "MPO", "PNG"}   # what the page says it takes; Pillow names a multi-picture phone JPG "MPO"
+NOT_JUDGED = "## 판정하지 못했습니다"
 READ_FAILED = "사진 파일을 읽지 못했습니다. JPG나 PNG 사진을 올려 주세요."
 JUDGE_FAILED = "사진은 읽었지만 판정 중에 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요."
 
 
-def check_size(path: str | Path) -> None:
-    """Refuses a file that is not a JPG/PNG photo or is too large, from its header only."""
+def too_large(size: tuple[int, int] | None = None) -> str:
+    shown = f"({size[0]}×{size[1]})" if size else ""
+    return f"사진이 너무 큽니다{shown}. 더 작은 사진을 올려 주세요."
+
+
+def read_photo(path: str | Path):
+    """The photo as predict.py opens it (images.open_image), or Refused: a format the page does not take or too many
+    pixels (checked from the header, before decoding), or a file that is not a readable photo."""
     from PIL import Image
-    with Image.open(path) as image:      # reads the header only
-        if image.format not in ACCEPTED_FORMATS:
-            raise ValueError(READ_FAILED)
-        if image.width * image.height > MAX_PIXELS:
-            raise ValueError(f"사진이 너무 큽니다({image.width}×{image.height}). 더 작은 사진을 올려 주세요.")
+    try:
+        with Image.open(path) as image:      # reads the header only
+            if image.format not in ACCEPTED_FORMATS:
+                raise Refused(READ_FAILED)
+            if image.width * image.height > MAX_PIXELS:
+                raise Refused(too_large(image.size))
+        return open_image(path)
+    except Image.DecompressionBombError:     # Pillow refuses before giving the size; not an OSError/ValueError
+        raise Refused(too_large()) from None
+    except (OSError, ValueError):
+        raise Refused(READ_FAILED) from None
 
 
-def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_BELOW):
-    """(headline, probabilities, heat map or None) for one uploaded file."""
+def verdict(r: dict) -> tuple[str, Card]:
+    """Headline and card colour for predict.Classifier.classify()'s result, decided in the same branch."""
+    if r["unknown"]:
+        return f"## {UNKNOWN_MESSAGE}\n{r['message'][len(UNKNOWN_MESSAGE):].strip(' ()')}", Card.OTHER
+    if r["held"]:
+        title, _, advice = r["message"].partition(": ")
+        return f"## {title}\n{advice}", Card.HELD
+    card = {"fresh": Card.FRESH, "rotten": Card.ROTTEN}.get(condition_of(r["index"]), Card.OTHER)
+    return f"## {class_label(r['index'])}\n확률 {100 * r['probability']:.0f}%", card
+
+
+def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_BELOW) -> Answer:
+    """What the page shows for one uploaded file. Never raises for a bad file or a failing model."""
     if not path:
-        return "사진을 올려 주세요.", {}, None
-    try:                                 # the file: not a photo, another format, too large
-        check_size(path)
-        photo = open_image(path)
-    except (OSError, ValueError) as error:
-        detail = str(error) if isinstance(error, ValueError) and "사진이 너무 큽니다" in str(error) else READ_FAILED
-        return f"## 판정하지 못했습니다\n{detail}", {}, None
+        return Answer("사진을 올려 주세요.")
+    try:
+        photo = read_photo(path)
+    except Refused as refused:
+        return Answer(f"{NOT_JUDGED}\n{refused}")
     try:                                 # the model: the photo was read, judging it failed (Codex review)
         r = system.classify(photo, hold_back_below)
     except (OSError, ValueError, RuntimeError):
-        return f"## 판정하지 못했습니다\n{JUDGE_FAILED}", {}, None
+        return Answer(f"{NOT_JUDGED}\n{JUDGE_FAILED}")
     heat = None
     if r["rot_map"] is not None:
         from networks import rot_map_overlay
         heat = rot_map_overlay(photo, r["rot_map"], r["scale"], side_by_side=False)
-    return headline(r), shown_probabilities(r), heat
+    text, card = verdict(r)
+    return Answer(text, shown_probabilities(r), heat, card)
 
 
 EXAMPLES = ["examples/cucumber_fresh.jpg", "examples/cucumber_rotten.jpg", "examples/tomato_rotten.jpg"]   # CC0 test photos
-
-
-def verdict_state(message: str) -> str:
-    """CSS class for the result card: fresh / rotten / held / other, read from the headline answer() wrote."""
-    head = message.split("\n", 1)[0]
-    if head.startswith("## 판단 보류"):
-        return "verdict-held"
-    if head.endswith(" 비정상"):
-        return "verdict-rotten"
-    if head.endswith(" 정상"):
-        return "verdict-fresh"
-    return "verdict-other"
 
 
 def on_zero_gpu(fn):
@@ -155,16 +181,16 @@ def build(system):
         return gr.update(interactive=False), gr.update(interactive=False), gr.update(value=WORKING, elem_classes=[]), *clear_details()
 
     def run(path):
-        message, probabilities, overlay = answer(system, path)
+        a = answer(system, path)
         return (gr.update(interactive=True), gr.update(interactive=bool(path)),
-                gr.update(value=message, elem_classes=[verdict_state(message)]),
-                gr.update(value=NO_DETAILS, visible=not probabilities),
-                gr.update(value=probabilities, visible=bool(probabilities)),
-                gr.update(value=overlay, visible=overlay is not None))
+                gr.update(value=a.text, elem_classes=[a.card.value]),
+                gr.update(value=NO_DETAILS, visible=not a.bars),
+                gr.update(value=a.bars, visible=bool(a.bars)),
+                gr.update(value=a.heat, visible=a.heat is not None))
 
     def recover(path):
         """An unexpected error (also a failed ZeroGPU call) must not leave the photo input and the button locked."""
-        return gr.update(interactive=True), gr.update(interactive=bool(path)), gr.update(value=FAILED, elem_classes=["verdict-other"]), *clear_details()
+        return gr.update(interactive=True), gr.update(interactive=bool(path)), gr.update(value=FAILED, elem_classes=[Card.OTHER.value]), *clear_details()
 
     with gr.Blocks(title=TITLE, delete_cache=(600, 600)) as page:   # uploads are temporary files, cleaned up periodically
         gr.HTML(HERO, elem_id="demo-top")
