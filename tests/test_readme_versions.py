@@ -4,6 +4,8 @@ import re
 import subprocess
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[1]
 README = (REPO / "README.md").read_text(encoding="utf-8")
 
@@ -14,6 +16,12 @@ def table_versions():
     return dict(rows)
 
 
+def shallow() -> bool:
+    done = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+    return done.stdout.strip() == "true"
+
+
+@pytest.mark.skipif(shallow(), reason="needs the full history (CI checks out one commit)")
 def test_every_version_commit_resolves():
     unresolved = [
         f"{version} {ref}" for version, ref in table_versions().items()
