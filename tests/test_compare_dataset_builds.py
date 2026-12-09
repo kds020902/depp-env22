@@ -29,7 +29,10 @@ def build(folder: Path, photos: dict[str, bytes | None], extra_column: bool = Fa
 
 
 def run(a: Path, b: Path, *args: str) -> int:
-    return subprocess.run([sys.executable, str(TOOL), str(a), str(b), *args], capture_output=True).returncode
+    """Exit code of the tool; a crash (traceback) also exits 1, so it fails the test instead of passing as "builds differ"."""
+    done = subprocess.run([sys.executable, str(TOOL), str(a), str(b), *args], capture_output=True)
+    assert b"Traceback" not in done.stderr, done.stderr.decode(errors="replace")
+    return done.returncode
 
 
 PHOTOS = {"train/P_fresh/a.jpg": b"one", "test/P_fresh/b.jpg": b"two"}
