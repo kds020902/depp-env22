@@ -1,4 +1,4 @@
-"""TV-14 (model.pth on branch tv14-greenonion-condition) on 8 x 30 photos, green onion condition included.
+"""TV-14 (model.pth at commit 63a7bf9) on 8 x 30 photos, green onion condition included.
 
     python experiments/eight_by_30/run_tv14.py
 
