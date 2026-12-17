@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE / "src"))
 
 from decision import HOLD_BACK_BELOW  # noqa: E402
 from images import open_image  # noqa: E402
+from report import display_probability  # noqa: E402
 from labels import KOREAN, SPECIES_NAMES, UNKNOWN_MESSAGE, condition_of  # noqa: E402
 
 MODEL = HERE / "model.pth"
@@ -42,8 +43,7 @@ EMPTY = "### 아직 판정 전이에요..."
 READY = "### 사진을 준비했어요\n미리보기를 확인한 뒤 **판정하기**를 눌러 주세요."
 WORKING = "### 사진을 판정하고 있어요\n잠시만 기다려 주세요."
 FAILED = "### 판정하지 못했어요\n잠시 뒤 **판정하기**를 다시 눌러 주세요."
-PENDING_ROW = '<li><span>야채 판정을 해주세요</span><span class="result-placeholder-line"></span><span>N%</span></li>'
-PENDING_DETAILS = f'<ul class="result-placeholder-list" role="list">{PENDING_ROW * 4}</ul>'
+PENDING_DETAILS = '<p class="result-detail-message">판정 후 여기에 후보별 확률이 표시됩니다.</p>'
 NO_DETAILS = '<p class="result-detail-message">표시할 확률 정보가 없어요.</p>'
 NOTES = f"""
 **읽는 법**
@@ -55,7 +55,7 @@ NOTES = f"""
 - 인터넷 사진으로 학습한 학생 프로젝트입니다. 직접 찍은 사진에서는 정확도가 다를 수 있습니다.
 - 썩은 고구마를 정상으로, 흙 묻은 정상 감자를 상했다고 답하는 경우가 있습니다.
 - 먹어도 되는지를 판단해 주지 않습니다. 상태는 직접 확인하세요.
-- 업로드한 사진은 따로 저장하지 않습니다.
+- 업로드한 사진은 임시 파일로 저장되며 주기적으로 정리합니다.
 """
 
 
@@ -67,10 +67,8 @@ def shown_probabilities(r: dict, top: int = 5) -> dict[str, float]:
     """Class probabilities for the bar list; none for a photo that was turned away. Each class has its own bar."""
     if r["unknown"]:
         return {}
-    shares: dict[str, float] = {}
-    for index, p in enumerate(r["probabilities"].tolist()):
-        shares[class_label(index)] = shares.get(class_label(index), 0.0) + p
-    return dict(sorted(shares.items(), key=lambda item: -item[1])[:top])
+    ranked = sorted(enumerate(r["probabilities"].tolist()), key=lambda item: -item[1])
+    return {class_label(index): p for index, p in ranked[:top]}
 
 
 class Card(Enum):
@@ -91,8 +89,7 @@ class Answer:
 
 
 class Refused(Exception):
-    """The uploaded file is not judged; str(error) is the sentence the visitor reads. Neither OSError nor ValueError,
-    so nothing else is mistaken for it."""
+    """A rejected upload with a message suitable for display."""
 
 
 ACCEPTED_FORMATS = {"JPEG", "MPO", "PNG"}   # what the page says it takes; Pillow names a multi-picture phone JPG "MPO"
@@ -131,18 +128,18 @@ def verdict(r: dict) -> tuple[str, Card]:
         title, _, advice = r["message"].partition(": ")
         return f"## {title}\n{advice}", Card.HELD
     card = {"fresh": Card.FRESH, "rotten": Card.ROTTEN}.get(condition_of(r["index"]), Card.OTHER)
-    return f"## {class_label(r['index'])}\n확률 {100 * r['probability']:.0f}%", card
+    return f"## {class_label(r['index'])}\n확률 {display_probability(r['probability'])}", card
 
 
 def answer(system, path: str | Path | None, hold_back_below: float = HOLD_BACK_BELOW) -> Answer:
-    """What the page shows for one uploaded file. Never raises for a bad file or a failing model."""
+    """Keep upload errors distinct from inference failures."""
     if not path:
         return Answer("사진을 올려 주세요.")
     try:
         photo = read_photo(path)
     except Refused as refused:
         return Answer(f"{NOT_JUDGED}\n{refused}")
-    try:                                 # the model: the photo was read, judging it failed (Codex review)
+    try:
         r = system.classify(photo, hold_back_below)
     except (OSError, ValueError, RuntimeError):
         return Answer(f"{NOT_JUDGED}\n{JUDGE_FAILED}")

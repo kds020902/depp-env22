@@ -128,6 +128,6 @@ def test_committed_split_is_what_the_collected_list_gives():
     rows = list(csv.DictReader(open(HERE / "collected.csv", encoding="utf-8")))
     stored = json.load(open(HERE / "split.json", encoding="utf-8"))
     assert json.loads(json.dumps(record(rows))) == stored
-    one_more = rows + [{**rows[0], "path": "x/held.jpg", "status": "hold"}]          # Codex's case: a row that is only held back
+    one_more = rows + [{**rows[0], "path": "x/held.jpg", "status": "hold"}]          # A row that is only held back
     changed = record(one_more)
     assert changed != stored and changed["listed"] == stored["listed"] + 1 and changed["not_kept"]["hold"] == stored["not_kept"]["hold"] + 1

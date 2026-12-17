@@ -26,7 +26,9 @@ def image_data_uri(image: Image.Image, size: int = 360, quality: int = 80) -> st
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
-def _pct(value: float) -> str:
+def display_probability(value: float, held_below: float | None = None) -> str:
+    if held_below is not None and round(value * 100) >= held_below * 100:
+        return f"{100 * held_below:g}% 미만"
     return "99% 이상" if value >= 0.995 else "1% 미만" if value < 0.005 else f"{round(value * 100)}%"
 
 
@@ -39,11 +41,11 @@ def _card(entry: dict) -> str:
     held = bool(entry.get("held")) and verdict in ("fresh", "rotten", "not_judged")
     if held:
         head = ('<div class="verdict"><span class="chip held">판단 보류</span></div>'
-                f'<p class="prob">가장 가까운 답: <b>{e["species"]} {e["condition"]}</b> (확률 {_pct(entry["probability"])})</p>')
+                f'<p class="prob">가장 가까운 답: <b>{e["species"]} {e["condition"]}</b> (확률 {display_probability(entry["probability"], entry.get("held_below"))})</p>')
     elif verdict in ("fresh", "rotten", "not_judged"):
         head = (f'<div class="verdict"><span class="veg">{e["species"]}</span>'
                 f'<span class="chip {verdict}">{e["condition"]}</span></div>'
-                f'<p class="prob">이 판정의 확률 <b>{_pct(entry["probability"])}</b></p>')
+                f'<p class="prob">이 판정의 확률 <b>{display_probability(entry["probability"])}</b></p>')
     if verdict in ("fresh", "rotten", "not_judged"):
         rot = entry.get("rot")
         meter = "" if rot is None else (
@@ -55,7 +57,7 @@ def _card(entry: dict) -> str:
         body = ('<div class="verdict"><span class="chip unknown">학습된 데이터가 아닙니다</span></div>'
                 + (f'<p class="prob">가장 가까운 것: <b>{e["closest"]}</b></p>' if entry.get("closest") else ""))
     else:
-        body = f'<div class="verdict"><span class="chip unknown">열 수 없음</span></div><p class="prob">{e.get("error", "")}</p>'
+        body = f'<div class="verdict"><span class="chip unknown">처리 오류</span></div><p class="prob">{e.get("error", "")}</p>'
     notes = ""
     if held:
         notes += f'<p class="note warn">{e["advice"]}</p>'
@@ -88,7 +90,7 @@ def write_report(path: Path, entries: list[dict], meta: dict) -> None:
     ordered = sorted(entries, key=lambda e: (ATTENTION["held"] if e.get("held") else ATTENTION[e["verdict"]], e["name"]))
     cards = "\n".join(_card(e) for e in ordered)
     tiles = [("전체", len(entries), "all"), ("비정상", counts["rotten"], "rotten"), ("판단 보류", held, "held"),
-             ("학습된 데이터가 아닙니다", counts["unknown"] + counts["error"], "unknown"), ("정상", counts["fresh"], "fresh")]
+             ("대상 외", counts["unknown"], "unknown"), ("처리 오류", counts["error"], "error"), ("정상", counts["fresh"], "fresh")]
     tile_html = "".join(f'<button class="tile t-{k}" type="button" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">'
                         f'<span class="tile-n">{n}</span><span class="tile-l">{label}</span></button>' for label, n, k in tiles)
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in meta.get("notes", []))
@@ -96,7 +98,9 @@ def write_report(path: Path, entries: list[dict], meta: dict) -> None:
         generated=datetime.now().strftime("%Y-%m-%d %H:%M"), model=html.escape(meta.get("model", "")),
         source=html.escape(meta.get("source", "")), total=len(entries), tiles=tile_html,
         table=rows or '<tr><td colspan="4">판정된 채소가 없습니다</td></tr>', cards=cards, notes=notes)
-    Path(path).write_text(page, encoding="utf-8")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(page, encoding="utf-8")
 
 
 TEMPLATE = """<!doctype html>
@@ -106,6 +110,7 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>채소 판별 리포트</title>
 <style>
+[hidden] {{ display: none !important; }}
 /* Layout: an inspection log. Counts first (they double as filters), a small tally by vegetable, then one card per photo,
    photos that need a look first. Works offline: system fonts only, every image embedded. */
 :root {{
@@ -212,7 +217,8 @@ tr:last-child th, tr:last-child td {{ border-bottom: 0; }}
 (() => {{
   const cards = [...document.querySelectorAll(".card")], tiles = [...document.querySelectorAll(".tile")];
   const match = {{ all: () => true, rotten: (c) => c.dataset.verdict === "rotten" && c.dataset.held === "0", held: (c) => c.dataset.held === "1",
-    unknown: (c) => c.dataset.verdict === "unknown" || c.dataset.verdict === "error", fresh: (c) => c.dataset.verdict === "fresh" && c.dataset.held === "0" }};
+    unknown: (c) => c.dataset.verdict === "unknown", error: (c) => c.dataset.verdict === "error",
+    fresh: (c) => c.dataset.verdict === "fresh" && c.dataset.held === "0" }};
   tiles.forEach((t) => t.addEventListener("click", () => {{
     tiles.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
     let shown = 0;

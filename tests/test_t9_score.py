@@ -60,7 +60,7 @@ def test_potato_check_changes_only_confident_clip_fresh_potato_answers():
 
 
 def test_flipped_potato_answer_and_condition_summary_agree():
-    """Codex's case: the answer became fresh potato at 95.3% while predict.py's condition summary still said rotten 99%."""
+    """The answer became fresh potato at 95.3% while predict.py's condition summary still said rotten 99%."""
     import torch
     from decision import Answers, apply_potato_check
     from labels import CLASS_NAMES
@@ -110,7 +110,7 @@ def test_t9_has_not_been_scored_without_a_record():
 
 
 def test_a_run_that_finishes_between_the_first_look_and_the_marker_is_seen(tmp_path, monkeypatch):
-    """Codex's order: B has seen no result; A saves its result and removes its marker; B takes the marker. B must look
+    """B has seen no result; A saves its result and removes its marker; B takes the marker. B must look
     again, remove only its own marker and stop; A's result is untouched."""
     result, marker = tmp_path / "scores_once.json", tmp_path / "scores_once.running"
     real_open = score.os.open
@@ -173,7 +173,7 @@ def test_each_run_writes_through_its_own_temporary_file(tmp_path):
 
 
 def test_rehearsal_names_windows_would_read_as_reserved_are_refused_before_the_files_exist(tmp_path, monkeypatch):
-    """Codex's Windows case: with a dot or a space at the end, "scores_once.json." is written to scores_once.json there.
+    """On Windows, with a dot or a space at the end, "scores_once.json." is written to scores_once.json there.
     In a folder where none of the three reserved files exists, every spelling is refused with the usage text and nothing
     is created. (The repository's own folder holds scores_once.json since T9 was scored, so the "not yet there" case uses
     a temporary folder; the command itself is then run against the real folder.)"""

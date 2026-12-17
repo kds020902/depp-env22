@@ -87,8 +87,8 @@ def retrain():
                "intercept":torch.tensor(fitted.intercept_,dtype=torch.float32)}
             copied={**checkpoint,"clip_head":h}
             b,x,y=sets["Valid 300"]
-            def unknown(f):
-                return clip_unknown_score(clip_head_logits(f,copied),copied,f)
+            def unknown(f, trial_head=copied):
+                return clip_unknown_score(clip_head_logits(f, trial_head), trial_head, f)
             h["unknown_threshold"]=float(torch.quantile(torch.cat([unknown(x),unknown(sets["real-scene vegetable crops 192"][1])]),.95))
             h["temperature"]=fit_temperature(combined_logits(b,clip_head_logits(x,copied),copied),
                                               torch.tensor([CLASS_NAMES.index(name) for name in y]))

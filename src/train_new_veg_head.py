@@ -86,7 +86,7 @@ def main():
         count = 0
         for name in OLD_DEV:
             probabilities, unknown = first_stage_answer(checkpoint, data[f"dev_{name}_b"], data[f"dev_{name}_X"])
-            _, index, still_unknown, switched = new_vegetable_decision(probabilities, unknown, feats(name), trial)
+            _, _, _, switched = new_vegetable_decision(probabilities, unknown, feats(name), trial)
             count += int((~unknown & switched).sum())
         return count
     grid = {tau: moved(tau) for tau in TAU_GRID}

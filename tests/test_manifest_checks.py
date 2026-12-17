@@ -31,14 +31,14 @@ def small_dataset(tmp_path):
 
 
 def test_a_correct_manifest_is_read(small_dataset):
-    root, picked = small_dataset
+    root, _ = small_dataset
     splits = read_manifest(root / "manifest.csv", CLASS_NAMES[:10])
     assert {s: len(v) for s, v in splits.items()} == {"train": 10, "val": 10, "test": 10}
     assert {s: len(v) for s, v in read_manifest(REPO / "dataset/manifest.csv", CLASS_NAMES[:10]).items()} == {"train": 1260, "val": 300, "test": 300}
 
 
 def test_a_train_photo_copied_over_a_val_photo_is_refused(small_dataset):
-    """Codex's case: the file under a Val path is a Train photo while the CSV still lists the old hash."""
+    """The file under a Val path is a Train photo while the CSV still lists the old hash."""
     root, picked = small_dataset
     train = next(r for r in picked if r["split"] == "train")
     val = next(r for r in picked if r["split"] == "val" and r["class_name"] == train["class_name"])

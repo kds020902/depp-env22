@@ -15,19 +15,19 @@ from __future__ import annotations
 
 import argparse
 import csv
-import os
 import sys
 from collections import Counter
 from pathlib import Path
 
 import torch
+from PIL import Image
 
 from calibration import marginal_probabilities
 from decision import HOLD_BACK_BELOW, clip_head_logits, clip_unknown_score, decide, fresh_or_rotten_doubt, held_back
 from images import IMAGE_EXTENSIONS, make_transform, open_image
 from labels import CONDITION_NAMES, KOREAN, SPECIES_NAMES, UNKNOWN_MESSAGE, condition_of
 from networks import forward_with_rot_maps, input_size, load_model, resolve_device, rot_map_overlay
-from report import image_data_uri, write_report
+from report import display_probability, image_data_uri, write_report
 
 RETAKE_MESSAGE = "채소 하나만, 밝은 곳에서, 상한 부분이 보이게 가까이 다시 찍어 보세요."
 CHECK_ROT_MESSAGE = "정상인지 상했는지 헷갈립니다. 상했을 수 있으니 직접 확인하세요."
@@ -60,6 +60,9 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if args.threads < 1:
         parser.error("--threads must be positive")
+    for option in ("hold_back_below", "uncertain_below"):
+        if not 0 <= getattr(args, option) <= 1:
+            parser.error(f"--{option.replace('_', '-')} must be between 0 and 1")
     return args
 
 
@@ -77,22 +80,30 @@ def find_images(path: Path, skip: Path | None = None) -> list[Path]:
                   and (skip is None or skip not in p.resolve().parents))
 
 
-def same_file(a: Path, b: Path) -> bool:
-    """Two paths name one file: by the file system when both exist (relative / absolute spellings, links, letter case on
-    Windows and macOS disks), else by their resolved spelling."""
-    try:
-        return os.path.samefile(a, b)
-    except OSError:
-        return a.expanduser().resolve() == b.expanduser().resolve()
+def check_output_paths(photos: list[Path], args, heatmaps: dict[Path, Path]) -> None:
+    """Reserve inputs and outputs before loading the model. Hard links share a file ID."""
+    reserved = {}
 
+    def reserve(path, label, *, writing=False):
+        path = path.resolve()
+        try:
+            stat = path.stat()
+        except FileNotFoundError:
+            key = path
+        else:
+            key = (stat.st_dev, stat.st_ino) if stat.st_ino else path
+        if writing and key in reserved:
+            raise SystemExit(f"{label} {path} is {reserved[key]}. Choose another path. Nothing was written.")
+        reserved[key] = label
 
-def refuse_to_overwrite_input(photos: list[Path], args) -> None:
-    """Stop before anything is opened for writing when --output or --report is one of the input photos."""
-    for option, target in (("--output", args.output), ("--report", args.report)):
-        hit = next((p for p in photos if target is not None and same_file(p, target)), None)
-        if hit is not None:
-            raise SystemExit(f"{option} {target} is the input photo {hit}: writing it would destroy the photo. "
-                             f"Give {option} another file name; nothing was written.")
+    for photo in photos:
+        reserve(photo, "the input photo")
+    reserve(args.model, "--model")
+    reserve(args.output, "--output", writing=True)
+    if args.report:
+        reserve(args.report, "--report", writing=True)
+    for name in heatmaps.values():
+        reserve(args.heatmap / name, "--heatmap", writing=True)
 
 
 def refuse_heatmaps_among_photos(source: Path, args) -> None:
@@ -183,13 +194,14 @@ class Classifier:
             message = f"{UNKNOWN_MESSAGE} ({sentence})"
         elif held:
             doubt = CHECK_ROT_MESSAGE if bool(fresh_or_rotten_doubt(a)[0]) else "어떤 채소인지 확신이 낮습니다."
+            shown = display_probability(probability, hold_back_below)
             message = (f"{HELD}: 가장 가까운 답은 {KOREAN[SPECIES_NAMES[kind]]} {KOREAN[condition_of(index)]}"
-                       f"(확률 {100 * probability:.0f}%)입니다. {doubt} {RETAKE_MESSAGE}")
+                       f"(확률 {shown})입니다. {doubt} {RETAKE_MESSAGE}")
         return {
             "index": index, "unknown": unknown, "probability": probability, "probabilities": a.probabilities[0],
             "species_index": int(species_probs[0].argmax()), "species_probability": float(species_probs[0].max()),
             "condition_index": int(condition_probs[0].argmax()), "condition_probability": float(condition_probs[0].max()),
-            "held": held, "retake": unknown or held, "message": message, "closest": closest,
+            "held": held, "held_below": hold_back_below if held else None, "retake": unknown or held, "message": message, "closest": closest,
             "clip_unknown_score": float(clip_unknown_score(clip_head_logits(features, self.checkpoint), self.checkpoint, features)[0]),
             "rot_map": None if no_map else rot_map, "rot_evidence": None if no_map else float(rot_map.max()) / scale, "scale": scale,
         }
@@ -220,8 +232,9 @@ def console_line(path: Path, r: dict, names: list[str], uncertain_below: float, 
     index = r["index"]
     flag = " [uncertain]" if r["probability"] < uncertain_below else ""
     word = "probability" if calibrated else "uncalibrated score"
+    shown = display_probability(r["probability"]) if r["probability"] >= 0.995 else f"{100 * r['probability']:.1f}%"
     return (f"{path.name}: {names[index]} ({KOREAN[SPECIES_NAMES[index // 2]]} {KOREAN[condition_of(index)]}, "
-            f"{word} {100 * r['probability']:.1f}%){flag}")
+            f"{word} {shown}){flag}")
 
 
 def report_entry(path: Path, photo, r: dict) -> dict:
@@ -229,7 +242,8 @@ def report_entry(path: Path, photo, r: dict) -> dict:
     return {
         "name": path.name, "verdict": "unknown" if unknown else condition_of(index),
         "species": KOREAN[SPECIES_NAMES[index // 2]], "condition": KOREAN[condition_of(index)],
-        "probability": r["probability"], "held": r["held"], "advice": r["message"][len(HELD) + 2:] if r["held"] else "",
+        "probability": r["probability"], "held": r["held"], "held_below": r.get("held_below"),
+        "advice": r["message"][len(HELD) + 2:] if r["held"] else "",
         "closest": r["closest"],
         "hint": r["message"][len(UNKNOWN_MESSAGE):].strip(" ()") if unknown else "",
         "rot": None if r["rot_evidence"] is None else round(r["rot_evidence"], 3), "photo_uri": image_data_uri(photo),
@@ -260,20 +274,24 @@ def write_html(path: Path, entries: list[dict], system: Classifier, source: Path
 def main():
     args = parse_args()
     torch.set_num_threads(args.threads)
+    for option in ("output", "report", "heatmap", "model"):
+        path = getattr(args, option)
+        if path is not None:
+            setattr(args, option, path.expanduser())
     source = args.input.expanduser().resolve()
     refuse_heatmaps_among_photos(source, args)
     photos = find_images(source, skip=args.heatmap)
     if not photos:
         raise ValueError("No supported image files were found.")
-    refuse_to_overwrite_input(photos, args)      # before the model is loaded and before any file is opened for writing
-    system = Classifier(args.model.expanduser().resolve(), resolve_device(args.device))
+    heatmaps = heatmap_names(photos, source) if args.heatmap else {}
+    check_output_paths(photos, args, heatmaps)
+    system = Classifier(args.model.resolve(), resolve_device(args.device))
     if not system.calibrated:
         print("Note: this checkpoint has no calibration; run src/calibrate.py to get calibrated probabilities.", file=sys.stderr)
     names = system.class_names
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.heatmap:
         args.heatmap.mkdir(parents=True, exist_ok=True)
-    heatmaps = heatmap_names(photos, source) if args.heatmap else {}
     entries, success = [], 0
     with args.output.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS + [f"prob_{name}" for name in names])
@@ -291,7 +309,7 @@ def main():
                     entries.append(report_entry(path, photo, r))
                 print(console_line(path, r, names, args.uncertain_below, system.calibrated))
                 success += 1
-            except (OSError, ValueError, RuntimeError) as error:
+            except (OSError, ValueError, RuntimeError, Image.DecompressionBombError) as error:
                 row = {"image": str(path), "error": f"{type(error).__name__}: {error}"}
                 if args.report:
                     entries.append({"name": path.name, "verdict": "error", "error": row["error"]})

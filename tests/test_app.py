@@ -127,7 +127,7 @@ def test_green_onion_answers_carry_no_extra_note_and_no_old_hint(monkeypatch):
 
 
 def test_a_gif_is_refused_like_other_files_the_page_does_not_take(tmp_path):
-    """The page says JPG or PNG: a GIF is refused before the model (Codex review)."""
+    """The page says JPG or PNG: a GIF is refused before the model."""
     from PIL import Image
     gif = tmp_path / "a.gif"
     Image.new("RGB", (8, 8)).save(gif)
@@ -137,7 +137,7 @@ def test_a_gif_is_refused_like_other_files_the_page_does_not_take(tmp_path):
 
 
 def test_a_model_error_is_not_reported_as_an_unreadable_photo():
-    """The photo was read but judging failed: the message says so, not 'could not read the file' (Codex review)."""
+    """The photo was read but judging failed: the message says so, not 'could not read the file'."""
     class Broken:
         def classify(self, photo, hold_back_below):
             raise RuntimeError("out of memory")
@@ -193,3 +193,7 @@ def test_an_uploaded_png_reaches_the_size_check_undecoded(tmp_path):
         page = app.build(Fake(result()))
         photo = next(b for b in page.blocks.values() if getattr(b, "elem_id", None) == "photo-input")
         assert photo.preprocess(FileData(path=str(png), orig_name=png.name)) == str(png), mode
+
+
+def test_high_confidence_is_not_displayed_as_certainty():
+    assert "99% 이상" in app.answer(Fake(result(probability=0.999)), PHOTO).text

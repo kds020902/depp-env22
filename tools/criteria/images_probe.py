@@ -81,7 +81,7 @@ def probe(model):
         pre=model.model.register_forward_pre_hook(lambda module,args: tensors.append(args[0].detach().cpu().clone()))
         post=model.model.register_forward_hook(lambda module,args,out: outputs.append(out.detach().cpu().clone()))
         try:
-            original=model.classify(photo,.9)
+            model.classify(photo, .9)
         finally:
             pre.remove()
             post.remove()

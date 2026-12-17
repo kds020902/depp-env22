@@ -104,7 +104,11 @@ def main():
         if inner:   # Caltech-101: the photos are in a tar.gz inside the zip
             import tarfile
             tf = tarfile.open(fileobj=io.BytesIO(z.read(inner[0]))); members = {m.name: m for m in tf.getmembers() if m.isfile()}
-            read, names = (lambda n: tf.extractfile(members[n]).read()), list(members)
+            names = list(members)
+
+            def read(n, archive=tf, files=members):
+                with archive.extractfile(files[n]) as photo:
+                    return photo.read()
         else:
             read = z.read
         for i in todo:
@@ -120,6 +124,8 @@ def main():
             else:
                 dst.write_bytes(data)
             local[str(i)] = str(dst)
+        if inner:
+            tf.close()
         z.close(); zpath.unlink(); save()
         print("  found", sum(bool(local[str(i)]) for i in todo), "of", len(todo), flush=True)
     # Hugging Face Places365 sample: parquet rows

@@ -6,7 +6,6 @@ from collections import Counter
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 from radon.visitors import ComplexityVisitor
 

@@ -235,26 +235,6 @@ gradio-app {
     padding: 0;
 }
 
-.result-placeholder-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--demo-muted);
-    font-size: .9rem;
-}
-
-.result-placeholder-list li {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 8px 0;
-}
-
-.result-placeholder-line {
-    flex: 1 1 0;
-    border-bottom: 1px dashed var(--demo-line);
-}
-
 #result-placeholder .result-detail-message {
     margin: 0;
     font-size: .9rem;

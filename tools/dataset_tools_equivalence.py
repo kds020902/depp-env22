@@ -6,7 +6,7 @@
 120 cases (v2 assign_splits, v3 assign, v3 drop_old_duplicates): split of every photo and its order, duplicate groups,
 sessions, train quotas and the state of `random` afterwards must be equal. Exit code 0 only when all are.
 """
-import importlib.util, random, sys, types
+import importlib.util, random, sys
 import numpy as np
 
 def load(folder, name, alias):

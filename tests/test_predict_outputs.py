@@ -168,3 +168,57 @@ def test_heatmap_folder_inside_the_input_folder_is_not_read_as_input(tmp_path):
     assert all(_sha(p) == h for p, h in hashes.items())
     same = _run(["--input", str(folder), "--output", str(tmp_path / "no.csv"), "--heatmap", str(folder)])
     assert same.returncode != 0 and "is the input folder" in same.stderr and not (tmp_path / "no.csv").exists()
+
+
+@pytest.mark.parametrize("option,value", [
+    ("--hold-back-below", "nan"), ("--retake-below", "-0.1"), ("--uncertain-below", "1.1"),
+])
+def test_invalid_threshold_is_rejected(monkeypatch, option, value):
+    from predict import parse_args
+
+    monkeypatch.setattr(sys, "argv", ["predict.py", "--input", "in", "--model", "model.pth", option, value])
+    with pytest.raises(SystemExit) as error:
+        parse_args()
+    assert error.value.code == 2
+
+
+@pytest.mark.parametrize("collision", ["csv-report", "model", "heatmap", "photo"])
+def test_conflicting_outputs_preserve_files(tmp_path, monkeypatch, collision):
+    from predict import main
+
+    photo = tmp_path / "a.jpg"
+    model = tmp_path / "model.pth"
+    output = tmp_path / "out.csv"
+    heat = tmp_path / "a_heatmap.jpg"
+    for path in (photo, model, output, heat):
+        path.write_bytes(b"original")
+    report = {"csv-report": output, "model": model, "heatmap": heat, "photo": photo}[collision]
+    monkeypatch.setattr(sys, "argv", ["predict.py", "--input", str(photo), "--model", str(model),
+                                     "--output", str(output), "--report", str(report), "--heatmap", str(tmp_path)])
+    with pytest.raises(SystemExit, match="--report"):
+        main()
+    assert all(path.read_bytes() == b"original" for path in (photo, model, output, heat))
+
+
+def test_report_separates_errors_and_retains_threshold_context(tmp_path):
+    from report import write_report
+
+    report = tmp_path / "reports" / "status.html"
+    write_report(report, [
+        {"name": "broken.jpg", "verdict": "error", "error": "bad image"},
+        {"name": "other.jpg", "verdict": "unknown"},
+        {"name": "near.jpg", "verdict": "fresh", "species": "감자", "condition": "정상",
+         "held": True, "held_below": 0.9, "probability": 0.8999, "advice": "재촬영"},
+    ], {})
+    page = report.read_text(encoding="utf-8")
+    for label in ("대상 외", "처리 오류", "판단 보류"):
+        assert f'<span class="tile-n">1</span><span class="tile-l">{label}</span>' in page
+    assert "확률 90% 미만" in page
+
+
+def test_console_does_not_round_up_to_certainty():
+    from predict import console_line
+
+    result = {"unknown": False, "held": False, "index": 0, "probability": 0.99999}
+    line = console_line(Path("example.jpg"), result, ["cucumber_fresh"], 0.5, True)
+    assert "99% 이상" in line

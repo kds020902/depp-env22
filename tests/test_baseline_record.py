@@ -50,7 +50,7 @@ def test_tally_counts_each_kind_of_outcome():
 
 
 def test_rotten_called_fresh_counts_other_vegetables_too():
-    """Codex's case: a rotten sweet potato answered "fresh potato" is a rotten photo called fresh, as in results/scorecard."""
+    """A rotten sweet potato answered "fresh potato" is a rotten photo called fresh, as in results/scorecard."""
     labels = ["sweetpotato_rotten", "potato_rotten", "onion_rotten", "tomato_rotten"]
     answers = ["potato_fresh", "potato_fresh", "greenonion_fresh", "carrot_fresh"]   # a green onion answer claims no condition
     t = tally(labels, answers, [False, False, False, True])
@@ -60,7 +60,7 @@ def test_rotten_called_fresh_counts_other_vegetables_too():
 
 
 def test_a_spoiled_green_onion_shown_as_fresh_counts_under_the_tv14_metrics():
-    """Codex's case: under TV-14 a spoiled green onion shown as "fresh green onion" is a rotten-called-fresh error."""
+    """Under TV-14 a spoiled green onion shown as "fresh green onion" is a rotten-called-fresh error."""
     t = tally(["greenonion_rotten"], ["greenonion_fresh"], [False])
     assert (t["rotten_called_fresh"], t["rotten_called_fresh_same_kind"]) == (0, 1)          # TV-13-compatible
     assert (t["rotten_called_fresh_with_greenonion"], t["rotten_called_fresh_shown_with_greenonion"]) == (1, 1)
