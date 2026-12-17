@@ -1,6 +1,6 @@
 features train: 160/480
 features train: 320/480
-/usr/lib/python3.12/site-packages/PIL/Image.py:1136: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py:1136: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
   warnings.warn(
 features train: 480/480
 features val: 120/120

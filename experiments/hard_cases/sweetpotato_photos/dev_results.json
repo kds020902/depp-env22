@@ -6,7 +6,7 @@
  },
  "candidates": {
   "SP1": {
-   "path": "/tmp/scratchpad/SP1.pth",
+   "path": "/tmp/claude-0/-home-user-depp-env22/a974ab14-e897-5da8-89f1-d4ea639bb37e/scratchpad/SP1.pth",
    "sha256": "fdfd18a656467f9bafa6051a734e9f1fe1ba9f430ce05253c45d27d84939b61c"
   }
  },
