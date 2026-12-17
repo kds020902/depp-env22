@@ -1,5 +1,5 @@
 {
- "vegetable_model": "/tmp/claude-0/-home-user-depp-env22/a974ab14-e897-5da8-89f1-d4ea639bb37e/scratchpad/v4/model_v4.pth",
+ "vegetable_model": "/tmp/scratchpad/v4/model_v4.pth",
  "test_300": {
   "now": {
    "accuracy": 288,
