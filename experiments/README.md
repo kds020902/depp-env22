@@ -11,22 +11,11 @@
 | [evaluation_and_data](#evaluation_and_data--평가와-데이터-품질) | 2 | TV-11 |
 | [shared_tools](shared_tools/README.md) | 스크립트 1개 | 여러 실험이 함께 쓰는 특징 추출 스크립트 |
 
-- 2026-11-24에 발표 준비로 폴더를 정리했다. 채택하지 않았고 지금 코드가 읽지 않는 실험 폴더 23개를 지웠다. 무엇을 했고 어떤 결과였는지는 아래 "지운 기록"에 한 줄씩 남겼다.
-- 지운 폴더의 전체 내용은 커밋 `73b30d6`에 있다(`git checkout 73b30d6 -- experiments/폴더이름`으로 꺼낼 수 있다).
-
-**스크립트를 다시 돌리려면:**
-- 사진은 라이선스 때문에 저장소 밖 작업 폴더에 있다.
-- 그 폴더를 환경변수 `DEPP_WORK`로 알려 준다(예: `DEPP_WORK=/data/depp_work python experiments/.../evaluate.py`).
-- 사진 출처와 받는 방법은 [data_sources.md](../data_sources.md)에 있다.
-- 남은 스크립트 중 일부는 지운 폴더의 파일을 읽는다. 그런 스크립트는 위 커밋에서 그 폴더를 꺼내야 돈다.
-
-**저장소 밖 자료가 필요한 스크립트:** 사진과 예전 가중치는 라이선스와 용량 때문에 저장소에 없다. 아래 스크립트는 그 자료가 있어야 돈다. 자료가 없어도 결과 파일(`result.json`, 채점 기록)은 저장소에 있어 수치를 확인할 수 있다.
-
 | 스크립트 | 저장소 밖에서 필요한 것 | 실행 조건 |
 |---|---|---|
 | `DEPP_WORK`를 읽는 스크립트(35개) | 작업 폴더의 사진과 중간 파일 | 환경변수 `DEPP_WORK`에 작업 폴더 경로 |
-| `vegetable_expansion/greenonion_condition/trial1/make_list.py`, `trial3/make_list.py`, `trial3/integrity.py` | 대파 수집 폴더와 직접 모은 대파 사진(`green_onion_dataset/.../final_dataset`) | 두 폴더가 `D:/AI` 아래에 있어야 한다(경로가 스크립트에 적혀 있음) |
-| `vegetable_expansion/greenonion_condition/final_test/make_list.py`, `check.py` | 직접 모은 대파 사진의 최종 시험 묶음, 최종 시험 특징 파일(`final_test/features.npz`), TV-13의 `model.pth`, 3차 후보 `trial3/work/candidate.pth` | 사진은 `D:/AI` 아래. `model.pth`는 TV-13 것이어야 한다(SHA-256을 대조). 지금 `model.pth`(TV-14)로는 "PREREG의 모델이 아니다"로 멈춘다 |
+| `vegetable_expansion/greenonion_condition/trial1/make_list.py`, `trial3/make_list.py`, `trial3/integrity.py` | 대파 수집 폴더와 사용자 대파 사진(`green_onion_dataset/.../final_dataset`) | 두 폴더가 `D:/AI` 아래에 있어야 한다(경로가 스크립트에 적혀 있음) |
+| `vegetable_expansion/greenonion_condition/final_test/make_list.py`, `check.py` | 사용자 대파 사진의 최종 시험 묶음, 최종 시험 특징 파일(`final_test/features.npz`), TV-13의 `model.pth`, 3차 후보 `trial3/work/candidate.pth` | 사진은 `D:/AI` 아래. `model.pth`는 TV-13 것이어야 한다(SHA-256을 대조). 지금 `model.pth`(TV-14)로는 "PREREG의 모델이 아니다"로 멈춘다 |
 | `hard_cases/potato_sweetpotato/trial1/make_split.py`, `trial1/run.py`, `trial2/run.py` | 감자·고구마 수집 폴더 `D:/AI/potato_sweetpotato_collection` | 지금 `model.pth`(TV-14)의 SHA-256을 대조한다 |
 | `evaluation_and_data/eight_by_30/run_v2.py` | 수집 폴더 `D:/AI/eight_by_30_collection`(새 사진의 특징 파일, TV-13 가중치 `tv13_model.pth`) | TV-13 가중치의 SHA-256을 대조한다 |
 
@@ -58,7 +47,7 @@
 | 폴더 | 한 것 | 결과 |
 |---|---|---|
 | [new_vegetables](vegetable_expansion/new_vegetables/README.md) | 양파·고구마·대파 추가(8종), 글 설명 섞기 | 채택 TV-9, TV-10 |
-| [no_greenonion](vegetable_expansion/no_greenonion/README.md) | 대파 없애기(8종 → 7종, 직접 내린 결정) | 반영 안 함 (개발: 대파 94% 거름, T6: 거르기 −4) |
+| [no_greenonion](vegetable_expansion/no_greenonion/README.md) | 대파 없애기(8종 → 7종, 사용자 결정) | 반영 안 함 (개발: 대파 94% 거름, T6: 거르기 −4) |
 | [greenonion_condition](vegetable_expansion/greenonion_condition/README.md) | 대파 정상·비정상 판정 추가 (상한 대파 사진 수집, 1~3차 시도, 최종 시험) | **채택 (TV-14)**: 3차(`trial3`)의 두 번째 분류기 |
 
 ## hard_cases — 자주 틀리는 사진
@@ -87,13 +76,6 @@
 | [watermark](evaluation_and_data/watermark/README.md) | 워터마크 지름길 줄이기(가짜 워터마크로 재학습) | 채택 TV-11 |
 | [eight_by_30](evaluation_and_data/eight_by_30/README.md) | 8종 × 30장 내부 참고 평가 (TV-13, TV-14) | TV-14: 207/240장. 개발 사진이 섞여 있어 독립 시험 성적이 아님 |
 
-## 예전 경로 찾기
-
-2026-12-17에 폴더를 묶었다. 파일 내용은 그대로이고 위치만 바뀌었다.
-- 예전 경로 `experiments/<폴더>`는 `experiments/<묶음>/<폴더>`다. 묶음은 위 표에서 찾는다.
-- `results/t3_test` ~ `t9_test`, `user_photos_2`는 `results/blind_tests/` 아래로, `results/6class`·`10class`·`16class`는 `results/model_versions/` 아래로 옮겼다.
-- `results/baseline/tv12*.json`·`tv13*.json`과 각 실험의 `result.json` 같은 **그때의 기록 파일은 고치지 않았다.** 그 안에 적힌 경로는 기록 당시의 경로다.
-- 이 커밋보다 앞선 커밋을 꺼내면 예전 경로 그대로다.
 
 ## 지운 기록 (폴더 없음, 커밋 `73b30d6`에 있음)
 
