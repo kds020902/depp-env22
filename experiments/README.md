@@ -25,8 +25,8 @@
 | 스크립트 | 저장소 밖에서 필요한 것 | 실행 조건 |
 |---|---|---|
 | `DEPP_WORK`를 읽는 스크립트(35개) | 작업 폴더의 사진과 중간 파일 | 환경변수 `DEPP_WORK`에 작업 폴더 경로 |
-| `vegetable_expansion/greenonion_condition/trial1/make_list.py`, `trial3/make_list.py`, `trial3/integrity.py` | 대파 수집 폴더와 사용자 대파 사진(`green_onion_dataset/.../final_dataset`) | 두 폴더가 `D:/AI` 아래에 있어야 한다(경로가 스크립트에 적혀 있음) |
-| `vegetable_expansion/greenonion_condition/final_test/make_list.py`, `check.py` | 사용자 대파 사진의 최종 시험 묶음, 최종 시험 특징 파일(`final_test/features.npz`), TV-13의 `model.pth`, 3차 후보 `trial3/work/candidate.pth` | 사진은 `D:/AI` 아래. `model.pth`는 TV-13 것이어야 한다(SHA-256을 대조). 지금 `model.pth`(TV-14)로는 "PREREG의 모델이 아니다"로 멈춘다 |
+| `vegetable_expansion/greenonion_condition/trial1/make_list.py`, `trial3/make_list.py`, `trial3/integrity.py` | 대파 수집 폴더와 직접 모은 대파 사진(`green_onion_dataset/.../final_dataset`) | 두 폴더가 `D:/AI` 아래에 있어야 한다(경로가 스크립트에 적혀 있음) |
+| `vegetable_expansion/greenonion_condition/final_test/make_list.py`, `check.py` | 직접 모은 대파 사진의 최종 시험 묶음, 최종 시험 특징 파일(`final_test/features.npz`), TV-13의 `model.pth`, 3차 후보 `trial3/work/candidate.pth` | 사진은 `D:/AI` 아래. `model.pth`는 TV-13 것이어야 한다(SHA-256을 대조). 지금 `model.pth`(TV-14)로는 "PREREG의 모델이 아니다"로 멈춘다 |
 | `hard_cases/potato_sweetpotato/trial1/make_split.py`, `trial1/run.py`, `trial2/run.py` | 감자·고구마 수집 폴더 `D:/AI/potato_sweetpotato_collection` | 지금 `model.pth`(TV-14)의 SHA-256을 대조한다 |
 | `evaluation_and_data/eight_by_30/run_v2.py` | 수집 폴더 `D:/AI/eight_by_30_collection`(새 사진의 특징 파일, TV-13 가중치 `tv13_model.pth`) | TV-13 가중치의 SHA-256을 대조한다 |
 
@@ -58,7 +58,7 @@
 | 폴더 | 한 것 | 결과 |
 |---|---|---|
 | [new_vegetables](vegetable_expansion/new_vegetables/README.md) | 양파·고구마·대파 추가(8종), 글 설명 섞기 | 채택 TV-9, TV-10 |
-| [no_greenonion](vegetable_expansion/no_greenonion/README.md) | 대파 없애기(8종 → 7종, 사용자 결정) | 반영 안 함 (개발: 대파 94% 거름, T6: 거르기 −4) |
+| [no_greenonion](vegetable_expansion/no_greenonion/README.md) | 대파 없애기(8종 → 7종, 직접 내린 결정) | 반영 안 함 (개발: 대파 94% 거름, T6: 거르기 −4) |
 | [greenonion_condition](vegetable_expansion/greenonion_condition/README.md) | 대파 정상·비정상 판정 추가 (상한 대파 사진 수집, 1~3차 시도, 최종 시험) | **채택 (TV-14)**: 3차(`trial3`)의 두 번째 분류기 |
 
 ## hard_cases — 자주 틀리는 사진
