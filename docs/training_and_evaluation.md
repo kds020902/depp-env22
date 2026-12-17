@@ -104,7 +104,7 @@ python tools/compare_on_dev.py OUT.json 후보이름=candidate.pth [다른이름
 
 ## 4. CLIP 글 설명 (판정에 들어가는 문장)
 
-코딩 에이전트에게 주는 지시문([`agent_prompts.md`](process/agent_prompts.md))과 다르다. 이것은 모델이 사진과 비교하는 영어 문장이다.
+모델이 사진과 비교하는 영어 문장이다.
 
 | 쓰임 | 코드 | 문장 | 답에 주는 영향 |
 |---|---|---|---|

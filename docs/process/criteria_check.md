@@ -114,7 +114,7 @@ python -m coverage run --branch --source=src,tools -m pytest -q
 | M7 포용성 검증 | MLTS | R | 0점 · 대표 촬영 환경·사용자군을 정한 배포 수준 검증 0 | **미충족** | `dataset/README.md:123–130`, `data_sources.md:50–55` | 큼 |
 | F1 재학습 재현성 | MLTS | T | 0.5점 · 둘째 헤드 3회 답 0개 차이. 저장 계수 비트 불일치와 첫째 원본 자료 부재 | **일부** | `src/train_new_veg_head.py:33–38`, `docs/training_and_evaluation.md:44–48` | 큼 |
 | F2 모델 명세 단위 테스트 | MLTS | Q4 | 1점 · 클래스·가중치 체크섬·판정 형태를 자동 확인 | **충족** | `tests/test_project.py:53–103`, `src/networks.py:111–125` | 작음 |
-| F3 파이프라인 통합 테스트 | MLTS | Q4,R | 0.5점 · 전체 예측은 실제 테스트, 학습→추론 1 epoch는 이력의 수동 실행 | **일부** | `tests/test_project.py:165–171`, `docs/process/review_handoff.md:9–24` | 중간 |
+| F3 파이프라인 통합 테스트 | MLTS | Q4,R | 0.5점 · 전체 예측은 실제 테스트, 학습→추론 1 epoch는 이력의 수동 실행 | **일부** | `tests/test_project.py:165–171`, `docs/review_evidence.md` 5번 묶음 | 중간 |
 | F4 서비스 전 모델 검증 | MLTS | R | 0.5점 · PC1 T9 사전 게이트와 사용자 채택. 배포 자동 차단 없음 | **일부** | `results/blind_tests/t9_test/RULES.md:78–91`, `docs/training_and_evaluation.md:3–9` | 중간 |
 | F5 디버깅 가능 | MLTS | P,R | 0.5점 · CSV에 후보 확률과 오류, CLI에는 실패 사진의 경로를 남김. 서비스 요청 추적 없음 | **일부** | `src/predict.py:193–210,290–301` | 중간 |
 | F6 카나리 배포 | MLTS | R | 0점 · 단계적 트래픽 배포 검증 0회 | **미충족** | `.github/workflows/tests.yml:8–23` | 큼 |

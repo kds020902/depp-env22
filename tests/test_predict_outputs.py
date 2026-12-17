@@ -1,4 +1,4 @@
-"""predict.py outputs and the CLIP feature cache: the cases of the 2026-11-20 review (docs/process/review_handoff.md)."""
+"""predict.py outputs and the CLIP feature cache: the cases of the 2026-11-20 review (docs/review_evidence.md, part 3)."""
 
 import csv
 import os

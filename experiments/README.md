@@ -20,6 +20,20 @@
 - 사진 출처와 받는 방법은 [data_sources.md](../data_sources.md)에 있다.
 - 남은 스크립트 중 일부는 지운 폴더의 파일을 읽는다. 그런 스크립트는 위 커밋에서 그 폴더를 꺼내야 돈다.
 
+**저장소 밖 자료가 필요한 스크립트:** 사진과 예전 가중치는 라이선스와 용량 때문에 저장소에 없다. 아래 스크립트는 그 자료가 있어야 돈다. 자료가 없어도 결과 파일(`result.json`, 채점 기록)은 저장소에 있어 수치를 확인할 수 있다.
+
+| 스크립트 | 저장소 밖에서 필요한 것 | 실행 조건 |
+|---|---|---|
+| `DEPP_WORK`를 읽는 스크립트(35개) | 작업 폴더의 사진과 중간 파일 | 환경변수 `DEPP_WORK`에 작업 폴더 경로 |
+| `vegetable_expansion/greenonion_condition/trial1/make_list.py`, `trial3/make_list.py`, `trial3/integrity.py` | 대파 수집 폴더와 사용자 대파 사진(`green_onion_dataset/.../final_dataset`) | 두 폴더가 `D:/AI` 아래에 있어야 한다(경로가 스크립트에 적혀 있음) |
+| `vegetable_expansion/greenonion_condition/final_test/make_list.py`, `check.py` | 사용자 대파 사진의 최종 시험 묶음, 최종 시험 특징 파일(`final_test/features.npz`), TV-13의 `model.pth`, 3차 후보 `trial3/work/candidate.pth` | 사진은 `D:/AI` 아래. `model.pth`는 TV-13 것이어야 한다(SHA-256을 대조). 지금 `model.pth`(TV-14)로는 "PREREG의 모델이 아니다"로 멈춘다 |
+| `hard_cases/potato_sweetpotato/trial1/make_split.py`, `trial1/run.py`, `trial2/run.py` | 감자·고구마 수집 폴더 `D:/AI/potato_sweetpotato_collection` | 지금 `model.pth`(TV-14)의 SHA-256을 대조한다 |
+| `evaluation_and_data/eight_by_30/run_v2.py` | 수집 폴더 `D:/AI/eight_by_30_collection`(새 사진의 특징 파일, TV-13 가중치 `tv13_model.pth`) | TV-13 가중치의 SHA-256을 대조한다 |
+
+- 다른 컴퓨터에서 돌리려면 스크립트 위쪽의 `ROOT`, `COL`, `DATASET` 경로를 자료를 둔 곳으로 바꾼다. 기록된 결과를 만든 실행은 위 경로에서 했다.
+- 예전 버전의 `model.pth`는 맨 위 README 버전 표의 커밋에서 꺼낸다.
+- 사진에서 특징을 뽑는 방법은 [shared_tools](shared_tools/README.md)에 있다.
+
 ## clip_judgement — 거르기와 CLIP 판정 구조
 
 "다섯 채소가 아님"을 거르는 기준과, 채소 모델과 CLIP을 합쳐 답을 내는 구조를 다룬 실험이다.
