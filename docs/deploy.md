@@ -36,7 +36,7 @@ python app.py          # http://127.0.0.1:7860
 
 | 사진 | 기대하는 답 |
 |---|---|
-| `dataset/test/P_fresh/cucumber_fresh_0017.jpg` | 오이 정상, 100% |
+| `dataset/test/P_fresh/cucumber_fresh_0017.jpg` | 오이 정상, 99% 이상 |
 | `dataset/test/N_rotten/cucumber_rotten_0142.jpg` | 오이 비정상, 99%, 빨간 지도 있음 |
 | `dataset/test/P_fresh/potato_fresh_0201.jpg` | 감자 정상, 99% |
 | 채소가 아닌 사진 (예: 고양이) | 학습된 데이터가 아닙니다 |

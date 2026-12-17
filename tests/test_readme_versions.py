@@ -16,12 +16,15 @@ def table_versions():
     return dict(rows)
 
 
-def shallow() -> bool:
+def no_full_history() -> bool:
+    """True in a downloaded folder (no .git of its own) and in a shallow clone."""
+    if not (REPO / ".git").exists():
+        return True
     done = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
     return done.stdout.strip() == "true"
 
 
-@pytest.mark.skipif(shallow(), reason="needs the full history (CI checks out one commit)")
+@pytest.mark.skipif(no_full_history(), reason="needs the full git history (absent from a downloaded folder or a shallow clone)")
 def test_every_version_commit_resolves():
     unresolved = [
         f"{version} {ref}" for version, ref in table_versions().items()
