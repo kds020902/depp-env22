@@ -343,7 +343,7 @@ python -m pytest -q                                    # 58 통과, 1 건너뜀
 3. **재학습의 캐시와 출력 경로를 명시한다.** CLIP 특징 캐시는 사진 경로만 기본 키로 쓰고 모델·가중치나 파일 변경을 확인하지 않는다. 같은 차원의 다른 인코더를 넣고도 이전 특징이 그대로 반환되는 것을 재현했다. 또한 README의 EfficientNet 재학습은 `results/.../model.pth`에 쓰지만 다음 CLIP 명령은 루트 `model.pth`를 제자리에서 수정한다. 새 체크포인트 하나를 모든 단계에 넘기고, 실험 출력은 배포 가중치와 분리할 필요가 있다. [캐시](../src/train_clip_head.py#L42) · [저장](../src/train_clip_head.py#L156) · [README 명령](../README.md#L368)
 
 ### 검증과 문서
-- **성적표와 기본 CLI는 다른 정책이다.** T3 채점은 `unknown`만 반영하고, 기본 CLI는 여기에 0.9 미만 판단 보류도 적용한다. 대표 점수에는 보류 적용 전 지표라고 표시하고, 이미 저장된 점수가 있을 때만 실제 응답 비율과 응답한 것의 정확도를 따로 계산하는 편이 좋다. 빠른 CI는 합성 특징으로 판정 함수를 확인하지만, 실제 CLIP이 포함된 기본 CLI 검증은 `FULL_TESTS=1`에서만 실행한다. 적어도 기본 경로의 배포 전 검증을 명시하자. [T3 채점](../results/blind_tests/t3_test/score.py#L87) · [CLI 테스트](../tests/test_project.py#L131) · [CI](../.github/workflows/tests.yml#L17)
+- **성적표와 기본 CLI는 다른 정책이다.** T3 채점은 `unknown`만 반영하고, 기본 CLI는 여기에 0.9 미만 판단 보류도 적용한다. 대표 점수에는 보류 적용 전 지표라고 표시하고, 이미 저장된 점수가 있을 때만 실제 응답 비율과 응답한 것의 정확도를 따로 계산하는 편이 좋다. 빠른 CI는 합성 특징으로 판정 함수를 확인하지만, 실제 CLIP이 포함된 기본 CLI 검증은 `FULL_TESTS=1`에서만 실행한다. 적어도 기본 경로의 배포 전 검증을 명시하자. [T3 채점](../results/blind_tests/t3_test/score.py#L87) · [CLI 테스트](../tests/test_project.py#L131) · CI
 - **README와 노트북이 최신 증거를 놓친다.** README는 T8을 만들 예정이라고 하지만 T8은 이미 11월 15일에 채점했고, 상한 고구마 0/16 및 흙 묻은 정상 감자 2/28 결과가 있다. T8은 약점 시험지이므로 T3의 대표 성적과 구분해 링크하는 편이 좋다. 루트 노트북은 TV-12의 `model.pth`를 열면서 원시 10클래스 예측을 직접 실행하고, 점수 목록에서 `results/model_versions/6class/` 하위를 순회하지 않는다. 구버전 분석용이라고 표시하거나 현재 CLI를 쓰도록 맞추자. [README](../README.md#L19) · [T8](../results/blind_tests/t8_test/README.md) · [노트북](../학습결과_확인.ipynb)
 
 ### 구조·중복·폴더 판단
