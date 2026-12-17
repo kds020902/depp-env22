@@ -3,7 +3,7 @@
     python experiments/greenonion_condition/trial3/integrity.py
 
 1. The user's dataset still matches user_lists.csv (build_user_lists.py --check).
-2. Codex's verify_trial_inputs.py (copied unchanged from D:/AI/greenonion_codex_review): every photo in photos.csv
+2. verify_trial_inputs.py (original verification script): every photo in photos.csv
    exists and has its sha256, no final-test photo is listed, and features.npz was made from exactly this list,
    these photo bytes, this model.pth and this extractor (features_from_folder.py).
 """

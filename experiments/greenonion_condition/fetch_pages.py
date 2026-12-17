@@ -1,4 +1,4 @@
-"""Collect the photos shown on given web pages (e.g. pages agy found), for review by eye. No model picks photos.
+"""Collect the photos shown on given web pages (e.g. suggested pages), for review by eye. No model picks photos.
 
     python experiments/greenonion_condition/fetch_pages.py PAGES.csv OUT_DIR
 

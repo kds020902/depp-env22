@@ -1,4 +1,4 @@
-﻿"""List of the new green onion photos for trial 3 (train+dev of the user's dataset + Codex photos Claude confirmed).
+﻿"""List of the new green onion photos for trial 3 (train+dev of the user's dataset + reviewed supplemental photos).
 
     python experiments/greenonion_condition/trial3/make_list.py
 
@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GC = HERE.parent
 USER = "green_onion_dataset/green_onion_dataset/final_dataset/"
-CODEX = Path("greenonion_codex_collection_20261128")
+COLLECTION = Path("greenonion_codex_collection_20261128")
 
 
 def main():
@@ -24,13 +24,13 @@ def main():
         if r["split"] == "test":
             continue
         rows.append({"path": USER + r["file"], "sha256": r["sha256"], "condition": r["condition"], "group": "u:" + r["source_id"], "origin": "user_" + r["split"]})
-    review = list(csv.DictReader(open(Path("D:/AI") / CODEX / "claude_review.csv", encoding="utf-8")))
+    review = list(csv.DictReader(open(Path("D:/AI") / COLLECTION / "claude_review.csv", encoding="utf-8")))
     for r in review:
         if r["claude_label"] not in ("spoiled", "fresh"):
             continue
         # later batches name their folder; the first two are told apart by candidate_id
         folder = r.get("folder") or ("images_batch2" if r["candidate_id"].startswith("batch2") else "images")
-        rel = f"{CODEX.as_posix()}/{folder}/{r['file']}"
+        rel = f"{COLLECTION.as_posix()}/{folder}/{r['file']}"
         # fetch_pages.py saved page photos re-encoded as JPEG, so their recorded hash is of the downloaded bytes: hash the file itself
         sha = hashlib.sha256((Path("D:/AI") / rel).read_bytes()).hexdigest() if folder != "images" else r["sha256"]
         rows.append({"path": rel, "sha256": sha,

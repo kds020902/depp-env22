@@ -4,11 +4,11 @@
     python experiments/eight_by_30/run_v2.py --score    # score TV-13 and TV-14 on list_v2.csv -> result_v2.json
 
 - cucumber, potato, tomato, bell pepper, carrot, sweet potato: the same development photos as run.py (seed 0).
-- onion: all 5 development rotten + 6 new rotten (Codex's onion_rotten.csv, Claude's review) + 19 development fresh (seed 0).
+- onion: all 5 development rotten + 6 new rotten (onion_rotten.csv, label review) + 19 development fresh (seed 0).
   The fresh/rotten mix differs from run.py, so the onion row is not comparable with the first table.
-- green onion: 14 development fresh (seed 0) + 1 new fresh, 4 new spoiled (field disease, Antigravity's greenonion.csv)
+- green onion: 14 development fresh (seed 0) + 1 new fresh, 4 new spoiled (field disease, greenonion.csv)
   + 11 final-test spoiled (seed 0; the final test was already scored once, so a re-use). TV-14 never trained on any of them.
-New photos: D:/AI/eight_by_30_collection (claude_review_onion.csv, claude_review_greenonion.csv), features made with
+New photos: D:/AI/eight_by_30_collection (onion and green onion reviews), features made with
 features_from_folder.py (onion_features.npz, go_features.npz). Development data: optimistic, not a blind test.
 """
 import csv, hashlib, json, sys

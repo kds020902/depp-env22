@@ -1,6 +1,6 @@
 # TV-13 기준 실측 보고서
 
-- **측정 기준은 `claude/great-planck-vnvyxx`의 `421cbb2`입니다.** 빠른 CI의 부모 프로세스만 측정하면 줄 29.22%이고, 자식 프로세스를 포함하면 `src/`·`tools/` 줄 37.76%, 분기 26.23%입니다.
+- **측정 기준은 당시 작업 브랜치의 `421cbb2`입니다.** 빠른 CI의 부모 프로세스만 측정하면 줄 29.22%이고, 자식 프로세스를 포함하면 `src/`·`tools/` 줄 37.76%, 분기 26.23%입니다.
 - **Train/Test의 촬영 세션 13개와 감자·고구마 개발 사진 9장의 학습 특징 유사도가 재현됐습니다.** 두 경로의 전처리는 Valid 20장에서 일치했고, 첫째 CLIP 분류기의 원본 재학습에 필요한 자료는 확보하지 못했습니다.
 - **TV-13의 개발 세트 보류 기준 0.90에서 80.60%에 답했고, 그중 96.03%가 맞았습니다.** 개발 세트는 모델 선택에 사용됐습니다. T9는 당시 저장된 집계만 읽었습니다.
 
@@ -114,7 +114,7 @@ python -m coverage run --branch --source=src,tools -m pytest -q
 | M7 포용성 검증 | MLTS | R | 0점 · 대표 촬영 환경·사용자군을 정한 배포 수준 검증 0 | **미충족** | `dataset/README.md:123–130`, `data_sources.md:50–55` | 큼 |
 | F1 재학습 재현성 | MLTS | T | 0.5점 · 둘째 헤드 3회 답 0개 차이. 저장 계수 비트 불일치와 첫째 원본 자료 부재 | **일부** | `src/train_new_veg_head.py:33–38`, `docs/training_and_evaluation.md:44–48` | 큼 |
 | F2 모델 명세 단위 테스트 | MLTS | Q4 | 1점 · 클래스·가중치 체크섬·판정 형태를 자동 확인 | **충족** | `tests/test_project.py:53–103`, `src/networks.py:111–125` | 작음 |
-| F3 파이프라인 통합 테스트 | MLTS | Q4,R | 0.5점 · 전체 예측은 실제 테스트, 학습→추론 1 epoch는 이력의 수동 실행 | **일부** | `tests/test_project.py:165–171`, `docs/codex_handoff.md:9–24` | 중간 |
+| F3 파이프라인 통합 테스트 | MLTS | Q4,R | 0.5점 · 전체 예측은 실제 테스트, 학습→추론 1 epoch는 이력의 수동 실행 | **일부** | `tests/test_project.py:165–171`, `docs/review_handoff.md:9–24` | 중간 |
 | F4 서비스 전 모델 검증 | MLTS | R | 0.5점 · PC1 T9 사전 게이트와 사용자 채택. 배포 자동 차단 없음 | **일부** | `results/t9_test/RULES.md:78–91`, `docs/training_and_evaluation.md:3–9` | 중간 |
 | F5 디버깅 가능 | MLTS | P,R | 0.5점 · CSV에 후보 확률과 오류, CLI에는 실패 사진의 경로를 남김. 서비스 요청 추적 없음 | **일부** | `src/predict.py:193–210,290–301` | 중간 |
 | F6 카나리 배포 | MLTS | R | 0점 · 단계적 트래픽 배포 검증 0회 | **미충족** | `.github/workflows/tests.yml:8–23` | 큼 |
@@ -384,7 +384,7 @@ Valid의 10개 클래스에서 두 장씩 뽑아 `CachedImages(train=False)`와 
 
 | 항목 | 위치와 검증 | 작업량 / TV-13 판정 변경 위험 |
 |---|---|---|
-| 평가 재실행 경계 명시 | `results/t4_test/score.py:101–105`, `results/t9_test/score.py:191–214`. 발표에는 TV-13과 TV-12 기록의 출처를 구분하고, 보관용 실행은 대상 체크포인트 식별자 검사 뒤에만 허용하도록 Claude에 요청. `python tools/baseline_card.py --check`, `python -m pytest -q`. 과거 채점은 파일 비교만 | 작음 / 낮음 |
+| 평가 재실행 경계 명시 | `results/t4_test/score.py:101–105`, `results/t9_test/score.py:191–214`. 발표에는 TV-13과 TV-12 기록의 출처를 구분하고, 보관용 실행은 대상 체크포인트 식별자 검사 뒤에만 허용하도록 구현 담당에 요청. `python tools/baseline_card.py --check`, `python -m pytest -q`. 과거 채점은 파일 비교만 | 작음 / 낮음 |
 | 숫자의 분모와 보류 표기 | `docs/training_and_evaluation.md:63–73`, `results/t9_test/README.md:22–33`. 개발 표본과 T9, 추정 클래스와 화면에서 확정된 답을 구분. Test 촬영 세션 17장과 두 CLIP 재현 한계 표기. 문서 숫자를 `python tools/criteria/evaluate.py --out 임시.json`과 저장된 T9 해시로 확인 | 작음 / 없음 |
 | 골든 검사 환경 고정 | `requirements.txt:1–17`, `tests/test_project.py:136–171`, `.github/workflows/tests.yml:8–23`. 발표용 전체 환경의 실제 패키지 버전을 기록하고 고정해 재설치 후 `FULL_TESTS=1`에서 `python -m pytest -q`. 골든 예측과 T9 기록 유지 확인 | 중간 / 고정 환경 낮음, 패키지 변경 시 있음 |
 

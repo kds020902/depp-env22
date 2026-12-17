@@ -1,11 +1,11 @@
-"""Split Codex's recovered sweet potato photos (codex_features.npz) with the SAME rule as split.py, before any use.
+"""Split the recovered sweet potato photos (supplemental_features.npz) with the SAME rule as split.py, before any use.
 
-    python experiments/t10_split/split_codex.py
+    python experiments/t10_split/split_supplemental.py
 
-- T10 stays as it is (120 photos, already scored once). Photos of Codex's list whose source_group hashes to the test side
+- T10 stays as it is (120 photos, already scored once). Photos of the supplemental list whose source_group hashes to the test side
   form a separate new test, T11; they are never added to T10.
 - A training photo with CLIP cosine >= 0.95 to any T10 or T11 photo is dropped (near duplicate of a test photo).
-Writes t11_ids.txt / codex_train_ids.txt and codex_counts.json.
+Writes t11_ids.txt / supplemental_train_ids.txt and supplemental_counts.json.
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ def unit(x):
 
 
 def main():
-    rows = {r["path"]: r for r in csv.DictReader(open(SP / "codex_collected.csv", encoding="utf-8-sig", newline=""))}
-    f = np.load(SP / "codex_features.npz")
+    rows = {r["path"]: r for r in csv.DictReader(open(SP / "supplemental_collected.csv", encoding="utf-8-sig", newline=""))}
+    f = np.load(SP / "supplemental_features.npz")
     ids = [str(i) for i in f["ids"]]
     X = unit(f["X"].astype(np.float32))
     assert all(rows[i]["source_group"].strip() for i in ids)
@@ -47,9 +47,9 @@ def main():
         sub = "sprout" if "싹" in rows[i]["severity"] + rows[i]["note"] else "other"
         count[f"{side}/{rows[i]['class_name']}" + (f"/{sub}" if rows[i]["class_name"].endswith("rotten") else "")] += 1
     (HERE / "t11_ids.txt").write_text("\n".join(t11) + "\n", encoding="utf-8")
-    (HERE / "codex_train_ids.txt").write_text("\n".join(train) + "\n", encoding="utf-8")
+    (HERE / "supplemental_train_ids.txt").write_text("\n".join(train) + "\n", encoding="utf-8")
     out = dict(sorted(count.items()))
-    (HERE / "codex_counts.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    (HERE / "supplemental_counts.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False))
 
 

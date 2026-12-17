@@ -5,8 +5,8 @@
 ## 무엇을 바꾸나
 
 - 학습기·설정은 A2와 같다: `src/train_new_veg_head.py`, C=10, α=0.25, "아님" 95% 규칙, **τ 0.8 고정**(TV-13과 같음).
-- 학습 자료: `v7/head_data.npz` + iNaturalist 학습용 168장(`t10_split/train_ids.txt`) + Codex 복구 학습용 84장(`t10_split/codex_train_ids.txt`) + 2차 복구분 중 학습 쪽 7장(`codex_features_extra.npz`, T10 규칙으로 학습 쪽인 것).
-- 상한 고구마 학습 사진: 기존 44 + iNaturalist 53 + Codex 55 = **152장** (A2는 97장). 정상 고구마: 93 + 115 + 36 = 244장.
+- 학습 자료: `v7/head_data.npz` + iNaturalist 학습용 168장(`t10_split/train_ids.txt`) + 검토 담당 복구 학습용 84장(`t10_split/supplemental_train_ids.txt`) + 2차 복구분 중 학습 쪽 7장(`supplemental_features_extra.npz`, T10 규칙으로 학습 쪽인 것).
+- 상한 고구마 학습 사진: 기존 44 + iNaturalist 53 + 검토 담당 55 = **152장** (A2는 97장). 정상 고구마: 93 + 115 + 36 = 244장.
 - `model.pth`는 바꾸지 않는다. 후보는 `retrain_b/work/candidate_B.pth`.
 
 ## 개발 관문 (모두 통과해야 T11을 연다)
@@ -17,7 +17,7 @@
 - 상한을 정상으로 답한 수(rotten_called_fresh, 어떤 종류든) ≤ TV-13
 - 바뀐 답(맞음→틀림)은 모두 기록한다.
 
-**G2 새 학습 사진 묶음 교차검증** (iNaturalist 168 + Codex 91, `source_group` 단위 5겹, 접힘마다 학습기 전체로 재학습; TV-13은 이 사진을 본 적 없음):
+**G2 새 학습 사진 묶음 교차검증** (iNaturalist 168 + 검토 담당 91, `source_group` 단위 5겹, 접힘마다 학습기 전체로 재학습; TV-13은 이 사진을 본 적 없음):
 - "종류 맞고 안 거름"이 TV-13보다 많고, 상한 고구마의 "종류 맞고 안 거름"도 TV-13보다 많을 것.
 
 ## T11 (한 번만, 관문 통과 뒤)
@@ -31,7 +31,7 @@
 ## 미리 밝혀 둘 점
 
 - A·A2에서 개발 자료를 이미 봤다. B의 관문은 A2에서 드러난 감자 퇴행을 보고 정했다.
-- T11과 학습용 Codex 사진은 같은 수집 방식(Codex 검색)이다. 출처 묶음은 다르다.
+- T11과 학습용 검토 담당 사진은 같은 수집 방식(검토 담당 검색)이다. 출처 묶음은 다르다.
 - 채택되더라도 TV-14 교체는 별도 단계(테스트·문서 갱신)로 한다.
 
 ## 결과 (2026-11-29): G1 실패 → T11 열지 않고 멈춤

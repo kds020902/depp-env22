@@ -1,4 +1,4 @@
-"""Integrity checks for the final test only (final_test/PREREG.md). Codex's verify_trial_inputs.py refuses test photos
+"""Integrity checks for the final test only (final_test/PREREG.md). verify_trial_inputs.py refuses test photos
 by design, so it is not used here. Any problem stops scoring (exit 1).
 
     python experiments/greenonion_condition/final_test/check.py

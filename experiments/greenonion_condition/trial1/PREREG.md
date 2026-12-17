@@ -5,8 +5,8 @@
 ## 자료
 
 - 사용자 데이터셋의 학습+개발(`../user_lists.csv`, split이 train·dev인 것): 상한 61, 정상 60. 사용자가 지운 사진과 제외·재검토 목록은 이미 빠져 있다.
-- Codex 수집분 중 Claude가 확정한 것(`claude_review.csv`의 spoiled 7, fresh 2).
-- 묶음(출처) = 사용자 데이터셋은 `source_id`, Codex 수집분은 `source_group`.
+- 검토 담당 수집분 중 구현 담당이 확정한 것(검토용 CSV의 spoiled 7, fresh 2).
+- 묶음(출처) = 사용자 데이터셋은 `source_id`, 검토 담당 수집분은 `source_group`.
 - 학습 직전에 `build_user_lists.py --check`가 실패하면 멈춘다.
 
 ## 후보 (두 번째 분류기만 다시 학습, 첫 단계·감자 재확인은 그대로)

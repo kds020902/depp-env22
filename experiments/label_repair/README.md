@@ -1,6 +1,6 @@
 ﻿# Constrained head repair C — stopped, no adoption
 
-The user assigned existing-model repair to Codex. Plan commit: 512d701, before training. CPU only, three predetermined candidates, no T10/T11 scoring. The existing TV-13 model.pth was not changed.
+The user assigned existing-model repair to the reviewer. Plan commit: 512d701, before training. CPU only, three predetermined candidates, no T10/T11 scoring. The existing TV-13 model.pth was not changed.
 
 Freeze all second-head classifier rows except sweet-potato fresh/rotten, keep all temperatures/thresholds fixed, and penalize divergence from TV-13 on original training features while fitting the 259 new learning rows. New data was taken only from candidate B's verified training cache; its original training prefix was checked byte-for-value against v7/head_data.npz. No development rows enter the fitting loss.
 
@@ -15,4 +15,4 @@ All three candidates fail the pre-registered gates. Increasing the preservation 
 
 Verification: only the intended classifier rows changed; all other classifier rows and switch/unknown/display thresholds stayed equal; all optimizers stopped before the iteration cap; the baseline file SHA-256 stayed unchanged. Full metrics, per-photo changes, input hashes and losses are in result.json. Candidate checkpoints stay in ignored work/.
 
-Rerun: python experiments/codex_repair/run.py. The script refuses to overwrite an existing result.json. No rerun is needed for the recorded results.
+Rerun: python experiments/label_repair/run.py. The script refuses to overwrite an existing result.json. No rerun is needed for the recorded results.

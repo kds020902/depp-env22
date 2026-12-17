@@ -20,7 +20,7 @@ from decision import decide  # noqa: E402
 from labels import CLASS_NAMES  # noqa: E402
 
 OUT = HERE / "t10_result.json"
-if OUT.exists():  # not an assert: python -O would drop it (Codex review)
+if OUT.exists():  # not an assert: python -O would drop it
     raise SystemExit("T10 was already scored once (t10_result.json); it is not scored again")
 SP = REPO / "experiments/sweetpotato_more"
 CLS = {"sweetpotato_fresh": 12, "sweetpotato_rotten": 13}

@@ -1,9 +1,9 @@
-﻿# Codex repair C: preserve old boundaries while learning the new sweet-potato photos
+﻿# Head repair C: preserve old boundaries while learning the new sweet-potato photos
 
 Registered before fitting or evaluating candidate C. CPU only.
 
 ## Authorization and scope
-The user assigned model repair to Codex after A2/B were stopped. Claude owns green-onion condition work; this experiment changes no production code or model.pth.
+The user assigned model repair to the reviewer after A2/B were stopped. The developer owns green-onion condition work; this experiment changes no production code or model.pth.
 
 ## Hypothesis
 Adding sweet-potato photos and freely refitting all 17 rows displaces potato decisions. Test a smaller update: freeze every second-head row except sweetpotato_fresh/rotten, and penalize deviations from TV-13 predictions on the ORIGINAL training features. This may preserve learned boundaries better. This is a hypothesis, not a demonstrated cause or improvement.

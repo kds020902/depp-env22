@@ -2,7 +2,7 @@
 
     python experiments/potato_field/collect_commons.py OUT_DIR
 
-Sources: files in Category:Potato_harvest and Category:Potato_blight_caused_by_Phytophthora_infestans, plus files agy listed.
+Sources: files in Category:Potato_harvest and Category:Potato_blight_caused_by_Phytophthora_infestans, plus additional files.
 Only freely licensed files (license name from Commons metadata is recorded). Writes OUT_DIR/manifest.csv with
 file, title, source_url, image_url, author (uploader), license, sha256, width, height, source_group (= "commons:" + uploader).
 Images stay outside the repository.

@@ -1,4 +1,4 @@
-"""Download a list of candidate photo URLs (e.g. found by agy) for review by eye. No model picks photos.
+"""Download a list of candidate photo URLs (e.g. from the supplementary search) for review by eye. No model picks photos.
 
     python experiments/greenonion_condition/fetch_list.py LIST.csv OUT_DIR
 

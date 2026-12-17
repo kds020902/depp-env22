@@ -21,7 +21,7 @@ def by_hash(names: list[str]) -> list[str]:
     return sorted(names, key=group_order)
 
 
-def test_codex_case_gives_30_and_20_not_31_and_19():
+def test_regression_gives_30_and_20_not_31_and_19():
     """In hash order: fourteen 2-photo groups, a 1-photo group, a 2-photo group; 19 photos in one training-only group."""
     names = by_hash([f"small-{i}" for i in range(16)])
     rows = [r for i, g in enumerate(names) for r in photos(g, sweetpotato_rotten=1 if i == 14 else 2)]
@@ -52,7 +52,7 @@ def test_counts_after_every_exclusion_decide_hold():
     assert capped["t9"]["potato_rotten"] == 30 and capped["status"] == "ready"      # each potato class is cut to 30
 
 
-def test_codex_case_three_classes_are_chosen_together():
+def test_regression_three_classes_are_chosen_together():
     """Sixteen 2-photo sweet potato groups, 18 training-only photos, fourteen potato-only groups (2 + 2); the last sweet
     potato group in hash order also has 2 + 2 potatoes. Choosing for sweet potatoes alone gave T9 30 / 28 / 28."""
     names = by_hash([f"small-{i}" for i in range(16)])
@@ -81,7 +81,7 @@ def test_only_sprouted_photos_are_at_most_a_third_of_a_class():
     assert result["t9"]["potato_rotten"] == 30 and result["t9_only_sprouted"]["potato_rotten"] == 10
 
 
-def test_codex_case_a_passed_over_sprout_does_not_use_up_the_group():
+def test_regression_a_passed_over_sprout_does_not_use_up_the_group():
     """Rotten potato: 10 sprouted, 19 rotten in other groups, and a later group with 2 sprouted + 1 rotten. The rotten
     one must get in (30 / 30 / 30); counting the passed-over sprouts against the group's 2 gave 30 / 29 / 30."""
     def sprouted(group, **counts):
@@ -107,7 +107,7 @@ def test_a_group_gives_its_rotten_photos_before_its_sprouted_ones():
     assert [result["assignment"][p][:8] for p in ("g/a.jpg", "g/b.jpg", "g/c.jpg", "g/d.jpg")] == ["left out", "left out", "t9", "t9"]
 
 
-def test_codex_case_sweet_potato_count_is_not_understated_when_potatoes_are_short():
+def test_regression_sweet_potato_count_is_not_understated_when_potatoes_are_short():
     """Rotten potato 29 (so hold either way). Sweet potatoes: 11 sprouted in the first groups by hash, then 20 rotten.
     Choosing 11 sprouted + 19 rotten and then dropping a sprout showed 29; 10 + 20 gives the 30 that are possible."""
     order = by_hash([f"sp-{i}" for i in range(31)])

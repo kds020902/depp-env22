@@ -39,11 +39,11 @@ def take(npz, ids, rows):
 
 def new_train():
     inat = {r["id"]: r for r in csv.DictReader(open(SP / "collected.csv", encoding="utf-8", newline=""))}
-    codex = {r["path"]: r for r in csv.DictReader(open(SP / "codex_collected.csv", encoding="utf-8-sig", newline=""))}
+    supplemental = {r["path"]: r for r in csv.DictReader(open(SP / "supplemental_collected.csv", encoding="utf-8-sig", newline=""))}
     parts = [take(SP / "features.npz", (SPLIT / "train_ids.txt").read_text(encoding="utf-8").split(), inat),
-             take(SP / "codex_features.npz", (SPLIT / "codex_train_ids.txt").read_text(encoding="utf-8").split(), codex)]
-    extra = [str(i) for i in np.load(SP / "codex_features_extra.npz")["ids"] if not to_t10(codex[str(i)]["source_group"])]
-    parts.append(take(SP / "codex_features_extra.npz", extra, codex))
+             take(SP / "supplemental_features.npz", (SPLIT / "supplemental_train_ids.txt").read_text(encoding="utf-8").split(), supplemental)]
+    extra = [str(i) for i in np.load(SP / "supplemental_features_extra.npz")["ids"] if not to_t10(supplemental[str(i)]["source_group"])]
+    parts.append(take(SP / "supplemental_features_extra.npz", extra, supplemental))
     X = np.concatenate([p[0] for p in parts]); b = np.concatenate([p[1] for p in parts])
     y = np.concatenate([p[2] for p in parts]); g = sum((p[3] for p in parts), [])
     return X, b, y, g

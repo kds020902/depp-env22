@@ -4,7 +4,7 @@
 2. **발표 전에는 세 가지면 된다.** README의 모델 표기와 발표용 실행 절차를 맞추고, CSV·HTML 출력이 같은 파일일 때 거부하고, CLIP 가중치 없이 실행되는 CLI 회귀 테스트를 빠른 CI에 연결한다.
 3. **Spaces에 올리기 전에는** 전용 실행 환경·업로드 한도·콜드 스타트·전체 테스트를 검증한다. 학습 함수 분리와 옛 실험 정리는 그 뒤에 한다.
 
-평가 기준 커밋은 작업 브랜치 `claude/great-planck-vnvyxx`의 [`799c2f6`](https://github.com/kds020902/depp-env22/commit/799c2f60653604d5a7472c7fe2ec6dc3b2fd6061)이다. 확인 시점의 원격 HEAD와 같았다. [협업 노트 맨 위 세 항목](https://github.com/kds020902/depp-env22/blob/799c2f60653604d5a7472c7fe2ec6dc3b2fd6061/docs/codex_handoff.md#L7), `README.md`, `docs/training_and_evaluation.md`를 읽었다. 검토 범위는 TV-13의 8종 시스템과 학습·평가 도구 및 보관된 실험이다.
+평가 기준 커밋은 당시 작업 브랜치의 [`799c2f6`](https://github.com/kds020902/depp-env22/commit/799c2f60653604d5a7472c7fe2ec6dc3b2fd6061)이다. 확인 시점의 원격 HEAD와 같았다. [협업 노트 맨 위 세 항목](review_handoff.md), `README.md`, `docs/training_and_evaluation.md`를 읽었다. 검토 범위는 TV-13의 8종 시스템과 학습·평가 도구 및 보관된 실험이다.
 
 ## 점수표
 
@@ -166,7 +166,7 @@ ML 기준은 Google의 공통 전처리·훈련/서빙 차이 지침, Breck 등�
 
 ```text
 git rev-parse HEAD
-git ls-remote origin refs/heads/claude/great-planck-vnvyxx
+git ls-remote --heads origin
 git ls-files -z -- src/ tools/ tests/ experiments/ results/ dataset/tools/
 git ls-tree -r --name-only 73b30d6 experiments/
 git ls-tree -d 799c2f6:experiments
@@ -195,7 +195,7 @@ git status --porcelain=v1
 4. **오류 처리·파일 보존 · 3/5.** 좋음 — 입력 덮어쓰기·히트맵 디렉터리를 검사하고, 개별 이미지 오류를 행으로 남겨 계속 진행한다. `src/predict.py:80–105,278–301`. T9는 전용 임시 파일과 원자적 교체를 사용한다. `results/t9_test/score.py:147–173`. 개선 — 대상 출력끼리의 충돌을 걸러내지 않는다. `src/predict.py:89–96,274–299`에서 **출력 덮어쓰기 재현**. 임계값 파싱도 범위를 확인하지 않는다. `src/predict.py:41–63`. 학습기 저장은 중간 실패 시 원본 후보를 보존하도록 설계돼 있지 않다. `src/calibrate.py:48–52`, `src/train_new_veg_head.py:111–114`.
 5. **테스트·CI · 3/5.** 좋음 — 모델 체크섬과 입력 가짜 특징의 판정을 고정하고, T9 봉인·동시 실행·누락 데이터의 실패도 검사한다. `tests/test_project.py:53–103`, `tests/test_t9_score.py:84–132`. 개선 — 정상적인 예측 명령의 끝까지 가는 테스트 5개가 모두 옵션 뒤에 있다. `.github/workflows/tests.yml:8–23`, `tests/test_predict_outputs.py:59–84,152–170`, `tests/test_project.py:136–170`. 빠른 CI에는 출력 충돌과 실제 다중 산출물 회귀가 남는다.
 6. **문서·운영 인계 · 4/5.** 좋음 — README가 채택된 모델과 과거 점수의 버전을 구분하고, 재현 문서가 사진 접근 한계까지 설명한다. `README.md:5–27`, `docs/training_and_evaluation.md:34–48`. 개선 — 같은 README 파일 트리의 현재 버전은 TV-12로 적혀 있다. `README.md:330–336`. PC1이 바꾼 답은 두 감자 클래스 내 CLIP 점수의 비율인데 보고서의 확률 안내는 Valid 보정 일반 설명만 한다. `src/decision.py:182–198`, `src/predict.py:235–247`.
-7. **재현성·실험 이력 · 3/5.** 좋음 — 모델·데이터·결과의 해시, 시드, 설정을 하나로 묶고 테스트한다. `tools/baseline_card.py:32–48,74–92`, `tests/test_baseline_record.py:18–34`. 개선 — 첫 CLIP 분류기의 원본 학습 입력을 완전히 복원할 수 없으며, 새 채소 내보내기는 외부 `explore.py` 전체 환경에 기대고 있다. `docs/training_and_evaluation.md:44–48`, `experiments/new_vegetables/v7/export_head_data.py:5–13`. 사전 계획 일부는 사후에 문장을 지웠으므로 인용 시 원문 커밋 `73b30d6`에 연결해야 한다. `docs/codex_handoff.md:34–40`.
+7. **재현성·실험 이력 · 3/5.** 좋음 — 모델·데이터·결과의 해시, 시드, 설정을 하나로 묶고 테스트한다. `tools/baseline_card.py:32–48,74–92`, `tests/test_baseline_record.py:18–34`. 개선 — 첫 CLIP 분류기의 원본 학습 입력을 완전히 복원할 수 없으며, 새 채소 내보내기는 외부 `explore.py` 전체 환경에 기대고 있다. `docs/training_and_evaluation.md:44–48`, `experiments/new_vegetables/v7/export_head_data.py:5–13`. 사전 계획 일부는 사후에 문장을 지웠으므로 인용 시 원문 커밋 `73b30d6`에 연결해야 한다. `docs/review_handoff.md:34–40`.
 8. **데이터 누수 방지 · 4/5.** 좋음 — 학습 목록은 파일 바이트와 그룹 분리를 확인하고, T9에서는 T8 중복 1장을 주 판정에서 뺐다. `src/train.py:34–73`, `results/t9_test/RULES.md:65–75`. 독립 집계에서도 분할 간 동일 SHA-256·픽셀 해시·`group_id`가 0개였다. 개선 — `session_id`는 유사 장면 기준으로 중복 그룹과 다르고, Train과 Test에 **13개 세션 ID**가 걸쳐 있으며 Test **17/300장(5.7%)**이 해당한다. `dataset/README.md:102–115`, `dataset/tools/build_dataset_v3.py:130–155`, `src/train.py:66–72`. 같은 이미지가 새었다는 뜻은 아니며, 새 평가부터 세션을 분리할 근거로 쓸 수 있다.
 9. **평가 엄밀함 · 4/5.** 좋음 — T9의 89장·90장, 다섯 조건, 봉인, 파일 기록을 사전에 정의하고 일회 실행을 보호한다. `results/t9_test/RULES.md:65–103`, `results/t9_test/score.py:93–99,111–121,147–173`. 개선 — 예전 채점기의 봉인은 최적화 모드에서 빠지는 `assert`이며, T3·T4에는 고정 결과 파일을 직접 쓰는 경로가 있다. `results/t3_test/score.py:46–50,121–139`, `results/t4_test/score.py:42–46,95–122`. T9 집계의 신뢰성을 그보다 오래된 도구에 그대로 적용할 수 없다.
 10. **학습·추론 일치 · 4/5.** 좋음 — 전처리 함수를 공유하고 체크포인트 클래스 순서와 전처리 설정을 검증한다. 새 CLIP 분류기 학습에서도 추론의 첫 단계를 호출한다. `src/images.py:23–36`, `src/networks.py:111–125`, `src/train_new_veg_head.py:41–44`. 개발 평가의 캐시도 가중치·전처리·CLIP 입력이 다르면 거절한다. `tools/compare_on_dev.py:148–158`. 개선 — 아래 옛 평가 경로는 버전 명세와 실제 체크포인트의 일치를 확인하지 않는다. `results/t9_test/score.py:191–214`, `results/user_photos_2/score.py:28–38`.
@@ -208,7 +208,7 @@ git status --porcelain=v1
 
 ## 고칠 것
 
-아래는 **제안**이다. 변경을 맡는 Claude는 사용자가 선택한 항목부터 처리한다. 작업량은 저장소에 익숙한 개발자 기준의 상대 크기다. 예측 경로나 비즈니스 판정 로직을 건드리는 모든 제안은 **기존 골든 예측과 T9 기록의 동일성**을 합격 조건으로 둔다. `FULL_TESTS=1 python -m pytest -q`와 `python tools/baseline_card.py --check`를 돌리고, T9 JSON의 SHA-256이 `a151957f4b6db7f1819d23c4764c46fc91cddf37e19a1b927afba811ac9cee84`인지 비교한다. **T9를 다시 채점하지 않는다.** 실제 판정을 바꾸는 개선은 별도 후보·새 블라인드 시험으로 평가한다. 아래에 추가할 테스트나 앱 파일은 구현 후의 예시다.
+아래는 **제안**이다. 변경을 맡는 구현 담당은 사용자가 선택한 항목부터 처리한다. 작업량은 저장소에 익숙한 개발자 기준의 상대 크기다. 예측 경로나 비즈니스 판정 로직을 건드리는 모든 제안은 **기존 골든 예측과 T9 기록의 동일성**을 합격 조건으로 둔다. `FULL_TESTS=1 python -m pytest -q`와 `python tools/baseline_card.py --check`를 돌리고, T9 JSON의 SHA-256이 `a151957f4b6db7f1819d23c4764c46fc91cddf37e19a1b927afba811ac9cee84`인지 비교한다. **T9를 다시 채점하지 않는다.** 실제 판정을 바꾸는 개선은 별도 후보·새 블라인드 시험으로 평가한다. 아래에 추가할 테스트나 앱 파일은 구현 후의 예시다.
 
 ### 발표 전에 꼭
 

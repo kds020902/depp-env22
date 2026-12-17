@@ -3,7 +3,7 @@
     python experiments/greenonion_condition/eval_takii.py PHOTO_DIR
 
 PHOTO_DIR holds the Takii atlas photos listed in takii_manifest.csv (copyrighted: kept outside the repository).
-Labels are by eye (Claude). Two numbers per group:
+Labels are by eye. Two numbers per group:
 - state score only: share above the threshold (the score alone, whatever the system answers);
 - whole web page: share where the page shows "이상 징후 후보", i.e. the system answers green onion, not held back,
   not turned away, and the score is above the threshold (app.answer's rule).

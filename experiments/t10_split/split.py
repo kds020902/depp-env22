@@ -6,7 +6,7 @@ Rule (fixed before looking at any model output on these photos):
 - unit = source_group (one iNaturalist user = one group), so one person's photos never sit on both sides
 - a group goes to T10 when int(sha256("T10:" + source_group)[:8], 16) % 5 < 2  (about 40 % of groups)
 - only rows with status == kept; the class label is the list's class_name
-Writes t10_ids.txt / train_ids.txt (sorted ids) and counts.json. Codex's list joins later with the same rule.
+Writes t10_ids.txt / train_ids.txt (sorted ids) and counts.json. the supplemental list joins later with the same rule.
 """
 
 from __future__ import annotations

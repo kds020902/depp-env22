@@ -6,7 +6,7 @@
 2. Downloads the "small" size (240 px) for screening and records observation id, observer, license, attribution.
 3. Marks photos with little green (leaf / plant photos are mostly green) as `screen_keep` by a plain colour rule:
    share of pixels with G > R + 10 and G > B + 10 below 0.25. Labels are then given by eye on contact sheets.
-Group for any later split = "inat:obs:<observation id>" (Codex rule); same observer is recorded too.
+Group for any later split = "inat:obs:<observation id>"; same observer is recorded too.
 Images stay outside the repository.
 """
 

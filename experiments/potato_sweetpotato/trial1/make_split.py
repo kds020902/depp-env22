@@ -2,9 +2,9 @@
 
     python experiments/potato_sweetpotato/trial1/make_split.py
 
-Photos were collected on 2026-12-03 (Antigravity: potato.csv, Codex: sweetpotato.csv) and reviewed by eye by Claude
-(claude_review_*.csv in D:/AI/potato_sweetpotato_collection). Purple potatoes and the single spoiled sweet potato are
-left out of training and testing (user's choice of Claude's recommendation). Features were made with
+Photos were collected on 2026-12-03 (potato.csv, sweetpotato.csv) and reviewed visually
+(review CSVs in D:/AI/potato_sweetpotato_collection). Purple potatoes and the single spoiled sweet potato are
+left out of training and testing (user's choice of the recommendation). Features were made with
 experiments/sweetpotato_more/features_from_folder.py (potato_features.npz, sp_features.npz).
 Split by source group (the photographer): sha1("pspt1:" + group) mod 10 < 6 -> train, else test.
 Writes photos.csv (file, label, group, split, sha256).
@@ -20,8 +20,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 COL = Path("D:/AI/potato_sweetpotato_collection")
 PURPLE = set("057 064 072 074 076 081 083 084 085".split())
-DUP_POTATO = {"004", "005", "018"}          # near-duplicates of existing data (claude_review_potato.csv)
-DUP_SP = {"005", "025", "026"}              # near-duplicates of existing data (claude_review_sweetpotato.csv)
+DUP_POTATO = {"004", "005", "018"}          # near-duplicates of existing data (potato review)
+DUP_SP = {"005", "025", "026"}              # near-duplicates of existing data (sweet potato review)
 
 
 def rows():
