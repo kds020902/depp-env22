@@ -64,15 +64,3 @@ CLIP 분류기에 11번째 클래스 "다섯 채소가 아님"(과일, 일상 �
 - Valid에서 거르는 채소 사진이 3장에서 7장으로 늘었다.
 - 사진을 돌리면 거르는 사진이 늘어난다([system_checks](../../results/10class/system_checks/README.md)).
 
-## 다시 돌리기
-
-`evaluate.py`와 `final.py`는 작업 폴더의 경로를 그대로 담고 있어서 기록용이다. 같은 분류기를 만드는 공식 방법은 다음과 같다.
-
-```bash
-# extra_train.csv: added_photos.csv의 사진을 내려받아 열을 path,class_name으로 만든 파일 (class_name: 10개 클래스 또는 not_five)
-python src/train_clip_head.py --model model.pth --extra-photos lvis_vegetables --extra-train extra_train.csv
-```
-
-이 명령으로 다시 만든 분류기를 확인했다. Valid 291장, 거르기 기준 −0.6039(채택본 −0.6042), 온도 1.3667(채택본 1.3670)로 거의 같았다. 새 인터넷 시험지에서도 똑같이 203장을 맞히고 169장을 맞게 남겼다.
-
-`PREREG.md`의 `../weak/PREREG.md`는 이 저장소의 `../weak_spots/PREREG.md`다. 사전등록 파일은 적은 그대로 두었다.
