@@ -23,9 +23,9 @@ import torch
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "results/baseline/tv14.json"       # tv12*.json / tv13*.json stay as the records of TV-12 and TV-13
 DEV = REPO / "results/baseline/tv14_dev.json"
-FILES = ["model.pth", "dataset/manifest.csv", "experiments/new_vegetables/v7/head_data.npz",
-         "experiments/sweetpotato_prompts/dev_features.npz", "requirements.txt"]
-BLIND = ["results/t3_test", "results/t4_test", "results/t5_test", "results/t6_test", "results/t7_test", "results/t8_test", "results/t9_test"]
+FILES = ["model.pth", "dataset/manifest.csv", "experiments/vegetable_expansion/new_vegetables/v7/head_data.npz",
+         "experiments/hard_cases/sweetpotato_prompts/dev_features.npz", "requirements.txt"]
+BLIND = ["results/blind_tests/t3_test", "results/blind_tests/t4_test", "results/blind_tests/t5_test", "results/blind_tests/t6_test", "results/blind_tests/t7_test", "results/blind_tests/t8_test", "results/blind_tests/t9_test"]
 METRICS = ("sample_count", "accuracy", "macro_f1", "species_accuracy", "condition_accuracy", "rotten_recall", "fresh_recall")
 
 
@@ -59,7 +59,7 @@ def build() -> dict:
                       "command": "python src/" + ck["watermark_round"]["clip_head"] + " --model CANDIDATE.pth --extra-photos LVIS --extra-train EXTRA.csv --clip-check-only",
                       "photos": "not in the repository (licences): tools/rebuild_head_photos.py recovers 4,591 of them; "
                                 "experiments/root_and_tomato (B0') shows how close the rebuilt head comes"},
-        "new_vegetable_head": {"command": "python experiments/greenonion_condition/trial3/train15w.py --model TV-13.pth --data experiments/greenonion_condition/trial3/work/all.npz --tau 0.8 (TV-14: v7 head data + 130 green onion photos, spoiled rows weighted; experiments/greenonion_condition/trial3)",
+        "new_vegetable_head": {"command": "python experiments/vegetable_expansion/greenonion_condition/trial3/train15w.py --model TV-13.pth --data experiments/vegetable_expansion/greenonion_condition/trial3/work/all.npz --tau 0.8 (TV-14: v7 head data + 130 green onion photos, spoiled rows weighted; experiments/vegetable_expansion/greenonion_condition/trial3)",
                                "trained_on": new_head["head"], "text_prompts": new_head["prompts"]},
         "decision_settings": {"vegetable_model_temperature": ck["calibration"]["temperature"],
                               "combined_temperature": clip_head["temperature"],

@@ -3,7 +3,7 @@
     python results/scorecard/make_scorecard.py OUT.json
 
 No new scoring of the blind test sets: T3 and T4 use the answers stored when they were scored; Test 300 and the new internet
-241 use the model outputs cached at their last scoring (experiments/watermark/final.py), and the script checks that they give
+241 use the model outputs cached at their last scoring (experiments/evaluation_and_data/watermark/final.py), and the script checks that they give
 the recorded totals (285 and 188). The answers are only split by class and by kind of error.
 
 Errors, for photos of the five vegetables:
@@ -25,7 +25,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-sys.path.insert(0, str(REPO / "experiments/watermark"))
+sys.path.insert(0, str(REPO / "experiments/evaluation_and_data/watermark"))
 from common import W, clip_features, dev_sets, photo_sets, system  # noqa: E402
 from model_utils import CLASS_NAMES  # noqa: E402
 
@@ -80,10 +80,10 @@ def main():
         assert c["right_and_kept"] == recorded, (name, c["right_and_kept"], recorded)
         res[f"blind:{name}"] = c
     # T3 and T4: answers stored when scored
-    t3 = json.load(open(REPO / "results/t3_test/scores_once.json"))["ZS8"]["answers"]
-    res["blind:t3"] = card([r["class_name"] for r in csv.DictReader(open(REPO / "results/t3_test/t3_test.csv", encoding="utf-8"))], t3)
-    t4 = json.load(open(REPO / "results/t4_test/scores_reference.json"))["TV-12"]["answers"]
-    res["blind:t4"] = card([r["class_name"] for r in csv.DictReader(open(REPO / "results/t4_test/t4_test.csv", encoding="utf-8"))], t4)
+    t3 = json.load(open(REPO / "results/blind_tests/t3_test/scores_once.json"))["ZS8"]["answers"]
+    res["blind:t3"] = card([r["class_name"] for r in csv.DictReader(open(REPO / "results/blind_tests/t3_test/t3_test.csv", encoding="utf-8"))], t3)
+    t4 = json.load(open(REPO / "results/blind_tests/t4_test/scores_reference.json"))["TV-12"]["answers"]
+    res["blind:t4"] = card([r["class_name"] for r in csv.DictReader(open(REPO / "results/blind_tests/t4_test/t4_test.csv", encoding="utf-8"))], t4)
     json.dump(res, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
     for k, v in res.items():
         if isinstance(v, dict):

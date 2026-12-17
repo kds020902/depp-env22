@@ -1,4 +1,4 @@
-"""Download the photos of the sealed blind test set T6 again (results/t6_test/t6_test.csv) after the working folder was lost.
+"""Download the photos of the sealed blind test set T6 again (results/blind_tests/t6_test/t6_test.csv) after the working folder was lost.
 
     python tools/fetch_t6_photos.py $DEPP_WORK/t6test/img
 
@@ -41,10 +41,10 @@ def get(url: str, tries: int = 5) -> bytes | None:
 
 def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-    digest = hashlib.sha256((REPO / "results/t6_test/t6_test.csv").read_bytes()).hexdigest()
-    sealed = re.findall(r"SHA-256[^`]*`([0-9a-f]{64})`", (REPO / "results/t6_test/RULES.md").read_text(encoding="utf-8"))
+    digest = hashlib.sha256((REPO / "results/blind_tests/t6_test/t6_test.csv").read_bytes()).hexdigest()
+    sealed = re.findall(r"SHA-256[^`]*`([0-9a-f]{64})`", (REPO / "results/blind_tests/t6_test/RULES.md").read_text(encoding="utf-8"))
     assert sealed and sealed[-1] == digest, "t6_test.csv does not match its seal"
-    rows = [r for r in csv.DictReader(open(REPO / "results/t6_test/t6_test.csv", encoding="utf-8")) if not (out / f"{r['id']}.jpg").exists()]
+    rows = [r for r in csv.DictReader(open(REPO / "results/blind_tests/t6_test/t6_test.csv", encoding="utf-8")) if not (out / f"{r['id']}.jpg").exists()]
     missing = []
     datasets = {}
     for r in rows:
@@ -93,7 +93,7 @@ def main():
                 (out / f"{r['id']}.jpg").write_bytes(z.read(hit[0]))
             else:
                 missing.append(r["id"])
-    have = sum((out / f"{r['id']}.jpg").exists() for r in csv.DictReader(open(REPO / "results/t6_test/t6_test.csv", encoding="utf-8")))
+    have = sum((out / f"{r['id']}.jpg").exists() for r in csv.DictReader(open(REPO / "results/blind_tests/t6_test/t6_test.csv", encoding="utf-8")))
     print("T6 photos on disk:", have, "of 175; could not fetch:", missing)
 
 

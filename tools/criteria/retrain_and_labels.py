@@ -70,7 +70,7 @@ def retrain():
         for seed in SEEDS:
             output=Path(folder)/f"candidate-{seed}.pth"
             cmd=[sys.executable,"-c",argv_seed,str(seed),"src/train_new_veg_head.py","--model","model.pth",
-                 "--data","experiments/new_vegetables/v7/head_data.npz","--tau","0.8","--out",str(output)]
+                 "--data","experiments/vegetable_expansion/new_vegetables/v7/head_data.npz","--tau","0.8","--out",str(output)]
             subprocess.run(cmd,cwd=REPO,env=tools,check=True)
             new=torch.load(output,map_location="cpu",weights_only=True)
             assert state_checksum(new["state_dict"])==state_checksum(checkpoint["state_dict"])

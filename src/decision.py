@@ -23,14 +23,14 @@ def text_scores(features: torch.Tensor, text: torch.Tensor, trained: torch.Tenso
     return (z - z[:, trained].mean(1, keepdim=True)) * trained
 
 
-# ---------- CLIP classifier head combined with the vegetable model (experiments/clip_classifier) ----------
+# ---------- CLIP classifier head combined with the vegetable model (experiments/clip_judgement/clip_classifier) ----------
 def clip_head_logits(features: torch.Tensor, checkpoint: dict) -> torch.Tensor:
     """Logits of the CLIP classifier head (multinomial logistic regression on L2-normalised CLIP image features).
-    With "other_class" the last column is "not one of the five vegetables" (experiments/not_five_class)."""
+    With "other_class" the last column is "not one of the five vegetables" (experiments/clip_judgement/not_five_class)."""
     head = checkpoint["clip_head"]
     logits = features.float() @ head["coef"].T.to(features.device) + head["intercept"].to(features.device)
     if head.get("alpha"):
-        # + alpha x CLIP zero-shot class scores on the class columns (experiments/improve_without_photos, as the V7 head):
+        # + alpha x CLIP zero-shot class scores on the class columns (experiments/clip_judgement/improve_without_photos, as the V7 head):
         # 100 x cosine to each class's text prompts, centred over the classes per photo; "not five" column unchanged
         k = head["text_embeddings"].shape[0]
         scores = text_scores(features, head["text_embeddings"], scale=head.get("logit_scale", 100.0))
@@ -45,7 +45,7 @@ def clip_class_logits(clip_logits: torch.Tensor, checkpoint: dict) -> torch.Tens
 
 def text_evidence(features: torch.Tensor, checkpoint: dict) -> torch.Tensor:
     """CLIP zero-shot evidence that the photo shows something other than the five vegetables (TV-12,
-    experiments/zero_shot_reject): logsumexp(100 cos(photo, other words)) - logsumexp(100 cos(photo, five vegetables))."""
+    experiments/clip_judgement/zero_shot_reject): logsumexp(100 cos(photo, other words)) - logsumexp(100 cos(photo, five vegetables))."""
     words = checkpoint["clip_head"]["text_evidence"]
     f, scale = features.float(), words.get("logit_scale", 100.0)
     other = scale * f @ words["other"].to(f.device).float().T
@@ -82,7 +82,7 @@ def combined_probabilities(combined: torch.Tensor, checkpoint: dict) -> torch.Te
 def is_unknown_combined(logits: torch.Tensor, clip_logits: torch.Tensor, checkpoint: dict,
                         features: torch.Tensor | None = None) -> torch.Tensor:
     """Turned away when the CLIP head's check says the photo is not one of the trained vegetables, and also when the
-    vegetable model's own check does, unless the head turns that off ("vegetable_model_check": False, experiments/clip_only_reject).
+    vegetable model's own check does, unless the head turns that off ("vegetable_model_check": False, experiments/clip_judgement/clip_only_reject).
     `features` (CLIP image features) are needed when the head uses text evidence (TV-12)."""
     clip_says = clip_unknown_score(clip_logits, checkpoint, features) > checkpoint["clip_head"]["unknown_threshold"]
     if not checkpoint["clip_head"].get("vegetable_model_check", True):
@@ -90,7 +90,7 @@ def is_unknown_combined(logits: torch.Tensor, clip_logits: torch.Tensor, checkpo
     return is_unknown(logits, checkpoint) | clip_says
 
 
-# ---------- onion, sweet potato, green onion: a second CLIP head (experiments/new_vegetables, V7 = TV-10) ----------
+# ---------- onion, sweet potato, green onion: a second CLIP head (experiments/vegetable_expansion/new_vegetables, V7 = TV-10) ----------
 def zero_shot_logits(features: torch.Tensor, head: dict) -> torch.Tensor:
     """CLIP zero-shot class scores (100 x cosine to each class's text prompts), centred over the trained classes per photo;
     classes without training photos get 0."""
@@ -178,7 +178,7 @@ def decide(logits: torch.Tensor, checkpoint: dict, features: torch.Tensor) -> An
     return answers
 
 
-# ---------- dirty fresh potatoes answered "rotten potato": ask the CLIP head alone (experiments/potato_check) ----------
+# ---------- dirty fresh potatoes answered "rotten potato": ask the CLIP head alone (experiments/hard_cases/potato_check) ----------
 def apply_potato_check(a: Answers, checkpoint: dict, clip_logits: torch.Tensor) -> Answers:
     """Only when the checkpoint has "potato_check" (TV-12 has not). An answer "rotten potato" given by the first
     stage becomes "fresh potato" when the first-stage CLIP head alone gives "fresh potato" at least `threshold` of the
@@ -199,7 +199,7 @@ def apply_potato_check(a: Answers, checkpoint: dict, clip_logits: torch.Tensor) 
     return Answers(probabilities, index, probability, a.unknown, a.switched, a.five, a.five_unknown)
 
 
-# ---------- holding an answer back (experiments/improve_without_photos, part 4) ----------
+# ---------- holding an answer back (experiments/clip_judgement/improve_without_photos, part 4) ----------
 # The pre-registered rule picked 0.9: on the outside development photos the answers given at 0.9 or more were 96.3% right
 # (91.6% when every answer is given), and confidently wrong answers fell from 34 to 12.
 HOLD_BACK_BELOW = 0.9
@@ -216,7 +216,7 @@ def fresh_or_rotten_doubt(a: Answers) -> torch.Tensor:
     return top2[:, 0] // len(CONDITION_NAMES) == top2[:, 1] // len(CONDITION_NAMES)
 
 
-# ---------- slightly rotten tomatoes: look at five crops (experiments/tomato_crops) ----------
+# ---------- slightly rotten tomatoes: look at five crops (experiments/hard_cases/tomato_crops) ----------
 def needs_crop_check(a: Answers, checkpoint: dict) -> torch.Tensor:
     """Photos whose answer is "fresh tomato" when the checkpoint has the tomato crop check (else none)."""
     from labels import CLASS_NAMES

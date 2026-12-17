@@ -52,7 +52,7 @@ def test_manifest_hashes_match_files():
 # ---------- the adopted checkpoint ----------
 def test_checkpoint_is_tv14(checkpoint):
     """TV-14 = TV-13 (TV-12's weights + the potato re-check) with a second CLIP head that also judges green onion
-    condition (experiments/greenonion_condition/trial3); the vegetable model and the first CLIP head are unchanged."""
+    condition (experiments/vegetable_expansion/greenonion_condition/trial3); the vegetable model and the first CLIP head are unchanged."""
     assert checkpoint["version"] == "TV-14"
     assert checkpoint["new_vegetable_head"]["untrained_classes"] == []
     assert checkpoint["potato_check"]["threshold"] == 0.5

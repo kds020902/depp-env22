@@ -1,4 +1,4 @@
-"""Download again the extra training photos of the CLIP head (experiments/not_five_class/added_photos.csv), after the working
+"""Download again the extra training photos of the CLIP head (experiments/clip_judgement/not_five_class/added_photos.csv), after the working
 folder was lost. Resumable: finished sources are skipped. Writes OUT/added_photos_local.csv (row number, local path or empty).
 
     python tools/rebuild_head_photos.py $DEPP_WORK/head
@@ -60,7 +60,7 @@ def match(names: list[str], ref: str) -> str | None:
 
 def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader(open(REPO / "experiments/not_five_class/added_photos.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(REPO / "experiments/clip_judgement/not_five_class/added_photos.csv", encoding="utf-8")))
     state_path = out / "local.json"
     local = json.load(open(state_path)) if state_path.exists() else {}
     save = lambda: json.dump(local, open(state_path, "w"))

@@ -4,12 +4,12 @@
 
 Without candidates it records the baseline alone. No photo and no CLIP weights are needed: the development sets are stored
 as model inputs (b = the vegetable model's logits, X = CLIP image features):
-- experiments/new_vegetables/v7/head_data.npz: Valid 300, internet 221, field 160, Asian cucumbers 37, new-vegetable Valid 89,
+- experiments/vegetable_expansion/new_vegetables/v7/head_data.npz: Valid 300, internet 221, field 160, Asian cucumbers 37, new-vegetable Valid 89,
   and three sets without a class label (rotten/other fruit 374 and everyday things 400 should be turned away; the 192
   real-scene vegetable crops should not);
-- experiments/sweetpotato_prompts/dev_features.npz: 162 potato / sweet potato web photos.
+- experiments/hard_cases/sweetpotato_prompts/dev_features.npz: 162 potato / sweet potato web photos.
 No blind test set (T3-T9) is read. Because b is stored, a candidate must keep model.pth's vegetable model (checked);
-a candidate with a retrained vegetable model has to be compared on photos (experiments/root_and_tomato/evaluate.py).
+a candidate with a retrained vegetable model has to be compared on photos (experiments/hard_cases/root_and_tomato/evaluate.py).
 
 Per set and class (tally()):
 - right: the answer is the class; for green onions the kind is enough (comparable with TV-9..TV-13, which did not judge it);
@@ -41,8 +41,8 @@ from decision import HOLD_BACK_BELOW, decide, held_back  # noqa: E402
 from labels import CLASS_NAMES  # noqa: E402
 from networks import state_checksum  # noqa: E402
 
-HEAD_DATA = REPO / "experiments/new_vegetables/v7/head_data.npz"
-ROOT_DATA = REPO / "experiments/sweetpotato_prompts/dev_features.npz"
+HEAD_DATA = REPO / "experiments/vegetable_expansion/new_vegetables/v7/head_data.npz"
+ROOT_DATA = REPO / "experiments/hard_cases/sweetpotato_prompts/dev_features.npz"
 LABELLED = {"valid": "Valid 300", "odev": "internet 221", "o160": "field 160", "asian37": "Asian cucumbers 37",
             "newval": "new-vegetable Valid 89"}
 UNLABELLED = {"fruit374": ("fruit 374", True), "coco400": ("everyday things 400", True), "lvis": ("real-scene vegetable crops 192", False)}
@@ -191,7 +191,7 @@ def main():
         candidate = torch.load(path, map_location="cpu", weights_only=True)
         if reasons := cached_inputs_apply(baseline, candidate):
             raise SystemExit(f"{name}: the stored development inputs do not apply ({'; '.join(reasons)}). "
-                             "Compute the answers from the photos instead (experiments/root_and_tomato/evaluate.py).")
+                             "Compute the answers from the photos instead (experiments/hard_cases/root_and_tomato/evaluate.py).")
         results[name] = evaluate(candidate, sets)
     record = {"inputs": {p.relative_to(REPO).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in (REPO / "model.pth", HEAD_DATA, ROOT_DATA)},
               "candidates": {name: {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for name, path in candidates.items()},

@@ -1,10 +1,10 @@
 """Build the onion / sweet potato / green onion head ("new_vegetable_head") and put it into a checkpoint.
 
-    python src/train_new_veg_head.py --model model.pth --data experiments/new_vegetables/v7/head_data.npz
+    python src/train_new_veg_head.py --model model.pth --data experiments/vegetable_expansion/new_vegetables/v7/head_data.npz
 
 The head is a multinomial logistic regression (C=10) on CLIP image features (ViT-B-16, DataComp-XL, L2-normalised) with 16
 vegetable classes and a 17th "not one of the eight vegetables" class. With --alpha > 0, alpha x CLIP zero-shot class scores
-(text prompts stored in the data file) are added to the 16 class logits (experiments/new_vegetables, V7 = TV-10).
+(text prompts stored in the data file) are added to the 16 class logits (experiments/vegetable_expansion/new_vegetables, V7 = TV-10).
 
 head_data.npz holds every training feature and label (so the photos are not needed) and the development sets used to set
 - the "not eight" threshold: 95% of Valid (old + new vegetables) and of 192 real-scene vegetable crops pass;
@@ -53,7 +53,7 @@ def main():
                         help="Scale of the zero-shot scores: the image model's own logit scale (100 for TV-12's ViT-B-16).")
     parser.add_argument("--tau", type=float, help="Use this switch probability instead of the rule (TV-12 = ZS8 uses 0.8).")
     parser.add_argument("--untrained", nargs="*", default=[], choices=CLASS_NAMES,
-                        help="More classes without training photos (experiments/no_greenonion: greenonion_fresh), "
+                        help="More classes without training photos (experiments/vegetable_expansion/no_greenonion: greenonion_fresh), "
                              "besides labels.UNTRAINED_CLASSES; their rows must already be relabelled in --data.")
     args = parser.parse_args()
     data = np.load(args.data)

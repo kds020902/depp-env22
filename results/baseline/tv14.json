@@ -3,8 +3,8 @@
  "files_sha256": {
   "model.pth": "4ec7567bb319c5458401a4cf5a63cf19ac6696e6697cb98afc5992dfac56b0b7",
   "dataset/manifest.csv": "3d5950247671e5e9051391983c291bb6e60f92034011597fcf644c9000aecf13",
-  "experiments/new_vegetables/v7/head_data.npz": "144b697a8d9f1d4f2defe6743dd5d4178ba718d91add7ad735b8a64f15e590b5",
-  "experiments/sweetpotato_prompts/dev_features.npz": "8e1959b5ded02b61f466f53152f32b7df1a1010bf0967c1132b7e88223cd40ed",
+  "experiments/vegetable_expansion/new_vegetables/v7/head_data.npz": "144b697a8d9f1d4f2defe6743dd5d4178ba718d91add7ad735b8a64f15e590b5",
+  "experiments/hard_cases/sweetpotato_prompts/dev_features.npz": "8e1959b5ded02b61f466f53152f32b7df1a1010bf0967c1132b7e88223cd40ed",
   "requirements.txt": "9901c3d9e3de91d759fdade6ac93815358e8e1a36ecc7b43141323c459e24362"
  },
  "data": {
@@ -78,7 +78,7 @@
   "photos": "not in the repository (licences): tools/rebuild_head_photos.py recovers 4,591 of them; experiments/root_and_tomato (B0') shows how close the rebuilt head comes"
  },
  "new_vegetable_head": {
-  "command": "python experiments/greenonion_condition/trial3/train15w.py --model TV-13.pth --data experiments/greenonion_condition/trial3/work/all.npz --tau 0.8 (TV-14: v7 head data + 130 green onion photos, spoiled rows weighted; experiments/greenonion_condition/trial3)",
+  "command": "python experiments/vegetable_expansion/greenonion_condition/trial3/train15w.py --model TV-13.pth --data experiments/vegetable_expansion/greenonion_condition/trial3/work/all.npz --tau 0.8 (TV-14: v7 head data + 130 green onion photos, spoiled rows weighted; experiments/vegetable_expansion/greenonion_condition/trial3)",
   "trained_on": "multinomial logistic regression, C=10, 17 outputs, 6401 training rows; new-vegetable Train {'onion_fresh': 106, 'onion_rotten': 61, 'sweetpotato_fresh': 93, 'sweetpotato_rotten': 44, 'greenonion_fresh': 159, 'greenonion_rotten': 68}; + 0.25 x CLIP zero-shot class scores",
   "text_prompts": [
    "a photo of a fresh cucumber.|a photo of cucumbers.|a close-up photo of a fresh cucumber.",
@@ -147,25 +147,25 @@
   }
  },
  "blind_tests_scored_once": {
-  "results/t3_test": {
+  "results/blind_tests/t3_test": {
    "scores_once.json": "adf72ed2b680e2b2c21a82590eab731e1c6ab35c6cb8ef739afe8f4f577725e2"
   },
-  "results/t4_test": {
+  "results/blind_tests/t4_test": {
    "scores_reference.json": "4d3de648a9a601f9e256bfe7d5139d85f19d33a3d0c21d78cf4bf8655b64544b"
   },
-  "results/t5_test": {
+  "results/blind_tests/t5_test": {
    "scores_once.json": "7b22187c0218d50c29721e8ae9ffd61a5ad7ba1f96900cf1028f3c12943e4930"
   },
-  "results/t6_test": {
+  "results/blind_tests/t6_test": {
    "scores_once.json": "c10349995ad6995a05d1c1b543118af11553be31694b2caa49ca8c43e79b3bec"
   },
-  "results/t7_test": {
+  "results/blind_tests/t7_test": {
    "scores_once.json": "740484accdfebc0e6b07d5066e2630467f2651769cb30940cee3a2b080c6657d"
   },
-  "results/t8_test": {
+  "results/blind_tests/t8_test": {
    "scores_once.json": "eb65d7cec58bda670c350f83cb34acc6401e5919239449502c7617ac7541ca90"
   },
-  "results/t9_test": {
+  "results/blind_tests/t9_test": {
    "scores_once.json": "a151957f4b6db7f1819d23c4764c46fc91cddf37e19a1b927afba811ac9cee84"
   }
  },

@@ -2,9 +2,9 @@
 
 Two uses:
 - image features for the CLIP classifier head stored in model.pth (`clip_head`, made by train_clip_head.py), which is
-  combined with the vegetable model (experiments/clip_classifier);
+  combined with the vegetable model (experiments/clip_judgement/clip_classifier);
 - a closest-thing hint for photos turned away as "학습된 데이터가 아닙니다": the photo is compared with 91 words (the five
-  vegetables, 40 fruits, 27 other vegetables, 19 other things; the word list of experiments/clip_gate plus "green onion").
+  vegetables, 40 fruits, 27 other vegetables, 19 other things; the word list of experiments/clip_judgement/clip_gate plus "green onion").
 """
 
 from __future__ import annotations

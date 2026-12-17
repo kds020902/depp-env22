@@ -1,11 +1,11 @@
-"""The training / T9 assignment of experiments/sweetpotato_photos (PREREG addendum 2). No photos, no model."""
+"""The training / T9 assignment of experiments/hard_cases/sweetpotato_photos (PREREG addendum 2). No photos, no model."""
 
 import sys
 from collections import Counter
 
 from conftest import REPO
 
-sys.path.insert(0, str(REPO / "experiments/sweetpotato_photos"))
+sys.path.insert(0, str(REPO / "experiments/hard_cases/sweetpotato_photos"))
 from split import HERE, group_order, record, split  # noqa: E402
 
 

@@ -38,9 +38,9 @@
 사진 목록(CSV)은 저장소에 있고, 아래 도구로 다시 받을 수 있다.
 
 ```
-python tools/fetch_listed_photos.py results/t3_test/t3_test.csv  $DEPP_WORK/t3/img
-python tools/fetch_listed_photos.py results/t4_test/t4_test.csv  $DEPP_WORK/t4/img
-python tools/fetch_listed_photos.py results/10class/outside_test2/outside_test2.csv  $DEPP_WORK/weak/t2img
+python tools/fetch_listed_photos.py results/blind_tests/t3_test/t3_test.csv  $DEPP_WORK/t3/img
+python tools/fetch_listed_photos.py results/blind_tests/t4_test/t4_test.csv  $DEPP_WORK/t4/img
+python tools/fetch_listed_photos.py results/model_versions/10class/outside_test2/outside_test2.csv  $DEPP_WORK/weak/t2img
 ```
 
 - iNaturalist 사진은 원본 그대로 받아진다. 확인해 보니 작업 폴더 사진과 바이트까지 같았다.

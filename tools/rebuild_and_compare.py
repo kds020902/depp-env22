@@ -1,6 +1,6 @@
 """Rebuild the dataset with dataset/tools (v2, then v3) and compare the result with the committed dataset/.
 
-Used to check that a change to dataset/tools keeps every photo assignment (docs/review_handoff.md).
+Used to check that a change to dataset/tools keeps every photo assignment (docs/process/review_handoff.md).
 
     # with the original Kaggle sources
     python tools/rebuild_and_compare.py --work WORK --src1 KAGGLE_MUHRIDDIN --src2 KAGGLE_SWOYAM

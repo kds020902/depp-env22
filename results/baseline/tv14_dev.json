@@ -1,8 +1,8 @@
 {
  "inputs": {
   "model.pth": "4ec7567bb319c5458401a4cf5a63cf19ac6696e6697cb98afc5992dfac56b0b7",
-  "experiments/new_vegetables/v7/head_data.npz": "144b697a8d9f1d4f2defe6743dd5d4178ba718d91add7ad735b8a64f15e590b5",
-  "experiments/sweetpotato_prompts/dev_features.npz": "8e1959b5ded02b61f466f53152f32b7df1a1010bf0967c1132b7e88223cd40ed"
+  "experiments/vegetable_expansion/new_vegetables/v7/head_data.npz": "144b697a8d9f1d4f2defe6743dd5d4178ba718d91add7ad735b8a64f15e590b5",
+  "experiments/hard_cases/sweetpotato_prompts/dev_features.npz": "8e1959b5ded02b61f466f53152f32b7df1a1010bf0967c1132b7e88223cd40ed"
  },
  "candidates": {},
  "hold_back_below": 0.9,

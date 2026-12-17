@@ -1,10 +1,10 @@
-"""The counting of results/t9_test/score.py on made-up answers (no photo, no model)."""
+"""The counting of results/blind_tests/t9_test/score.py on made-up answers (no photo, no model)."""
 
 import sys
 
 from conftest import REPO
 
-sys.path.insert(0, str(REPO / "results/t9_test"))
+sys.path.insert(0, str(REPO / "results/blind_tests/t9_test"))
 import pytest  # noqa: E402
 import score  # noqa: E402
 from score import claim_the_one_run, conditions, paired, parse_command, report, right, write_result  # noqa: E402
@@ -148,7 +148,7 @@ def test_only_the_two_command_forms_are_accepted(tmp_path):
 
 
 def test_wrong_arguments_stop_before_models_photos_or_the_marker():
-    """The command itself: no DEPP_WORK, no model is loaded, nothing is created in results/t9_test."""
+    """The command itself: no DEPP_WORK, no model is loaded, nothing is created in results/blind_tests/t9_test."""
     import os
     import subprocess
     before = sorted(p.name for p in score.HERE.iterdir() if p.name != "__pycache__")

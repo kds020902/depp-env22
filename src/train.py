@@ -204,7 +204,7 @@ def parse_args():
                         help="Augmentation: chance of first shrinking a training photo to thumbnail size (48-112 px).")
     parser.add_argument("--watermark-fresh", type=float, default=0.0,
                         help="Augmentation: chance of stamping a synthetic stock-photo watermark on a fresh training photo "
-                             "(experiments/watermark).")
+                             "(experiments/evaluation_and_data/watermark).")
     parser.add_argument("--watermark-rotten", type=float, default=0.0,
                         help="The same for rotten photos. Use a lower value than for fresh photos, because many rotten "
                              "photos already carry real watermarks.")

@@ -1,15 +1,15 @@
-"""Synthetic stock-photo watermarks, used to break the "watermark -> rotten" shortcut (experiments/watermark).
+"""Synthetic stock-photo watermarks, used to break the "watermark -> rotten" shortcut (experiments/evaluation_and_data/watermark).
 
 About half of the rotten photos in this dataset carry a stock-agency or archive watermark, but only about 8% of the fresh
 photos do (Valid + Test, checked by eye). A model can then learn "text over the photo -> rotten". Training with synthetic
 watermarks stamped more often on fresh photos than on rotten ones makes a watermark equally common in both, so it stops
 being evidence for either.
 
-Two strengths: "standard" (experiments/watermark round 1) and "light" (round 2: about half the size, fainter, banners and
+Two strengths: "standard" (experiments/evaluation_and_data/watermark round 1) and "light" (round 2: about half the size, fainter, banners and
 number boxes see-through), so the stamp hides less of the vegetable.
 
 Training stamps use the brand words and layouts below. "shutterstock" and "alamy" and the tiled layout are kept out of
-training on purpose: experiments/watermark/stamps.py uses them to test on watermarks the model has never seen.
+training on purpose: experiments/evaluation_and_data/watermark/stamps.py uses them to test on watermarks the model has never seen.
 """
 
 from __future__ import annotations

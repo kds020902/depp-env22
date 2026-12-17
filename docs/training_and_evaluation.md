@@ -19,8 +19,8 @@
 | 고르기 | `train.py` 안에서 | Valid 교차 엔트로피가 가장 낮은 에폭 | 체크포인트의 `best_epoch` (TV-12: 12) |
 | 확률 보정·거르기 | `train.py` 안에서, 필요하면 `src/calibrate.py` | Valid | 체크포인트의 `calibration`, `unknown_check` |
 | CLIP 분류기 | `src/train_clip_head.py --model 후보.pth ...` | Train + 추가 사진 CSV | 같은 파일의 `clip_head` |
-| 새 채소 분류기 | `src/train_new_veg_head.py --model 후보.pth --data experiments/new_vegetables/v7/head_data.npz --tau 0.8` | 저장된 CLIP 특징 6,271행 | 같은 파일의 `new_vegetable_head` |
-| 거르기에 글 점수 | `experiments/root_and_tomato/build.py`의 `refit_text_evidence` | TV-12의 글 임베딩 | `clip_head["text_evidence"]`, 거르기 기준 |
+| 새 채소 분류기 | `src/train_new_veg_head.py --model 후보.pth --data experiments/vegetable_expansion/new_vegetables/v7/head_data.npz --tau 0.8` | 저장된 CLIP 특징 6,271행 | 같은 파일의 `new_vegetable_head` |
+| 거르기에 글 점수 | `experiments/hard_cases/root_and_tomato/build.py`의 `refit_text_evidence` | TV-12의 글 임베딩 | `clip_head["text_evidence"]`, 거르기 기준 |
 | 감자 재확인 (TV-13) | 학습 없음. 체크포인트에 `potato_check: {threshold: 0.5}`를 넣는다 | – | `decide()`가 "상한 감자" 답을 CLIP 분류기에 다시 묻는다 |
 | 판정 | `src/decision.py`의 `decide()` 한 곳 | 체크포인트 | 답, 확률, 거름, 판단 보류 |
 | 평가 (개발) | `tools/compare_on_dev.py` | 저장된 개발 세트 | 클래스별 표와 JSON |
@@ -43,7 +43,7 @@
 | 지표 | Valid·Test: `tv13.json`의 `vegetable_model.metrics`. 개발: `tv13_dev.json`. 블라인드: `results/t*_test/scores*.json`(해시는 `tv13.json`) |
 
 ### 그대로 다시 만들 수 없는 것 (알려진 한계)
-- **CLIP 분류기의 학습 사진**은 라이선스 때문에 저장소에 없다. `tools/rebuild_head_photos.py`로 4,591장을 되찾아 다시 만든 것이 B0′이고, TV-12와 답이 조금 다르다(`experiments/root_and_tomato`).
+- **CLIP 분류기의 학습 사진**은 라이선스 때문에 저장소에 없다. `tools/rebuild_head_photos.py`로 4,591장을 되찾아 다시 만든 것이 B0′이고, TV-12와 답이 조금 다르다(`experiments/hard_cases/root_and_tomato`).
 - **채소 모델**은 같은 시드로 다시 학습해도 CPU 스레드 수와 라이브러리 버전에 따라 가중치가 달라질 수 있다. 이번에 다시 학습해 보지는 않았다.
 - 그래서 **기준선은 "다시 학습한 결과"가 아니라 `model.pth` 파일 자체**로 잡는다. 후보는 이 파일에서 한 부분만 바꿔 만든다.
 
@@ -53,7 +53,7 @@
 python tools/compare_on_dev.py OUT.json 후보이름=candidate.pth [다른이름=다른.pth]
 ```
 
-- **변수 하나만 바꾼다.** 후보의 채소 모델이 `model.pth`와 다르면 이 도구는 멈춘다. 개발 세트가 채소 모델의 출력으로 저장되어 있기 때문이다. 채소 모델을 다시 학습한 후보는 사진으로 비교한다(`experiments/root_and_tomato/evaluate.py`).
+- **변수 하나만 바꾼다.** 후보의 채소 모델이 `model.pth`와 다르면 이 도구는 멈춘다. 개발 세트가 채소 모델의 출력으로 저장되어 있기 때문이다. 채소 모델을 다시 학습한 후보는 사진으로 비교한다(`experiments/hard_cases/root_and_tomato/evaluate.py`).
 - **개발 세트(블라인드 시험지 아님):**
 
 | 세트 | 장 수 | 라벨 |
@@ -63,7 +63,7 @@ python tools/compare_on_dev.py OUT.json 후보이름=candidate.pth [다른이름
 | 밭·휴대폰 160장 시험지(개발용이 된 것) | 160 | 있음 |
 | 아시아 오이 | 37 | 있음 |
 | 새 채소 Valid | 89 | 있음 |
-| 감자·고구마 웹 사진 (고구마 9장은 학습 사진과 닮음: `experiments/sweetpotato_prompts/PREREG.md` 덧붙임 2) | 162 | 있음 |
+| 감자·고구마 웹 사진 (고구마 9장은 학습 사진과 닮음: `experiments/hard_cases/sweetpotato_prompts/PREREG.md` 덧붙임 2) | 162 | 있음 |
 | 과일 / 일상 사진 | 374 / 400 | 없음 (걸러야 맞음) |
 | 실제 장면 채소 조각 | 192 | 없음 (거르면 안 됨) |
 
@@ -104,7 +104,7 @@ python tools/compare_on_dev.py OUT.json 후보이름=candidate.pth [다른이름
 
 ## 4. CLIP 글 설명 (판정에 들어가는 문장)
 
-코딩 에이전트에게 주는 지시문([`agent_prompts.md`](agent_prompts.md))과 다르다. 이것은 모델이 사진과 비교하는 영어 문장이다.
+코딩 에이전트에게 주는 지시문([`agent_prompts.md`](process/agent_prompts.md))과 다르다. 이것은 모델이 사진과 비교하는 영어 문장이다.
 
 | 쓰임 | 코드 | 문장 | 답에 주는 영향 |
 |---|---|---|---|
@@ -113,4 +113,4 @@ python tools/compare_on_dev.py OUT.json 후보이름=candidate.pth [다른이름
 | 가까운 항목 안내 | `clip_model.ClipModel.message`, `TEMPLATES` | 91개 단어 × 5문장 | 거른 사진에 "…로 보입니다"만 보여 준다. 답은 바꾸지 않는다 |
 
 - 다섯 채소용 CLIP 분류기(`clip_head`)의 클래스 점수에는 글이 들어가지 않는다.
-- 첫 사례(상한 고구마를 상한 감자로 답함)의 문구 비교는 [`experiments/sweetpotato_prompts`](../experiments/sweetpotato_prompts/README.md)에 있다. 결과: 문구만으로는 달라지지 않았다.
+- 첫 사례(상한 고구마를 상한 감자로 답함)의 문구 비교는 [`experiments/hard_cases/sweetpotato_prompts`](../experiments/hard_cases/sweetpotato_prompts/README.md)에 있다. 결과: 문구만으로는 달라지지 않았다.

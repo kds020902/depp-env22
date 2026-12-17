@@ -165,7 +165,7 @@ def run(bootstrap=1000):
     for _ in range(bootstrap):
         ix = rng.integers(0,len(p2),size=len(p2))
         draw.append(aurc(p2[ix],y2[ix]))
-    t9 = json.loads((REPO/"results/t9_test/scores_once.json").read_text(encoding="utf-8"))
+    t9 = json.loads((REPO/"results/blind_tests/t9_test/scores_once.json").read_text(encoding="utf-8"))
     t9_pair = t9["right_and_wrong_against_TV-12"]
     first = sum(x["right_to_wrong"] for x in t9_pair.values())
     second = sum(x["wrong_to_right"] for x in t9_pair.values())

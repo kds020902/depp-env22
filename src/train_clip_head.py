@@ -1,11 +1,11 @@
-"""Fit the CLIP classifier head and store it in a checkpoint (experiments/clip_classifier).
+"""Fit the CLIP classifier head and store it in a checkpoint (experiments/clip_judgement/clip_classifier).
 
     python src/train_clip_head.py --model model.pth --extra-photos lvis_vegetables
     python src/train_clip_head.py --model model.pth --extra-photos lvis_vegetables --extra-train extra_train.csv --clip-check-only
 
 --extra-train adds photos to the head's training set (CSV with columns path, class_name). class_name "not_five" photos
 (fruit, everyday photos, other vegetables) become an 11th class, and the head's "not a trained vegetable" score becomes
-that class's log-odds against all vegetable classes (experiments/not_five_class).
+that class's log-odds against all vegetable classes (experiments/clip_judgement/not_five_class).
 
 1. CLIP image features (open_clip ViT-B-16, DataComp-XL weights) for the Train and Valid photos of the manifest.
 2. Multinomial logistic regression (C=10) on the Train photos only.
@@ -74,15 +74,15 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("dataset/manifest.csv"))
     parser.add_argument("--extra-photos", type=Path, required=True,
                         help="Folder of real-world vegetable photos pooled with Valid for the CLIP head's threshold "
-                             "(experiments/real_scene_threshold/crop_lvis.py makes the 192 used for model.pth).")
+                             "(experiments/clip_judgement/real_scene_threshold/crop_lvis.py makes the 192 used for model.pth).")
     parser.add_argument("--extra-train", type=Path, help="CSV (path, class_name) of extra training photos for the head; "
                         "class_name may be a vegetable class or not_five.")
     parser.add_argument("--clip-check-only", action="store_true",
                         help="Turn photos away by the head's own check only, not also by the vegetable model's energy check "
-                             "(experiments/clip_only_reject; meant for a head with the not_five class).")
+                             "(experiments/clip_judgement/clip_only_reject; meant for a head with the not_five class).")
     parser.add_argument("--watermark-fresh", type=float, default=0.0,
                         help="Add one copy of every training photo; the copy of a fresh photo gets a synthetic stock-photo "
-                             "watermark with this chance (experiments/watermark). 0 for all three = no copies.")
+                             "watermark with this chance (experiments/evaluation_and_data/watermark). 0 for all three = no copies.")
     parser.add_argument("--watermark-rotten", type=float, default=0.0, help="The same for rotten photos.")
     parser.add_argument("--watermark-other", type=float, default=0.0, help="The same for not_five photos.")
     parser.add_argument("--watermark-style", choices=["standard", "light"], default="standard",
@@ -93,7 +93,7 @@ def main():
     parser.add_argument("--c", type=float, default=10.0, help="Inverse regularisation strength of the head.")
     parser.add_argument("--accept-rate", type=float, default=0.95)
     parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--clip-arch", default=ARCH, help="open_clip image model (experiments/bigger_eye); default: TV-12's.")
+    parser.add_argument("--clip-arch", default=ARCH, help="open_clip image model (experiments/clip_judgement/bigger_eye); default: TV-12's.")
     parser.add_argument("--clip-pretrained", default=PRETRAINED)
     args = parser.parse_args()
 
@@ -167,7 +167,7 @@ def main():
                       "unknown_threshold": threshold, "accept_rate": args.accept_rate,
                       "unknown_fitted_on": f"val + {len(extra)} extra real-world vegetable photos",
                       "vegetable_model_check": not args.clip_check_only,
-                      "notes": "experiments/not_five_class" if other_class else "experiments/clip_classifier"})
+                      "notes": "experiments/clip_judgement/not_five_class" if other_class else "experiments/clip_judgement/clip_classifier"})
     raw = torch.load(args.model, map_location="cpu", weights_only=True)
     raw["clip_head"] = clip_head
     torch.save(raw, args.model)

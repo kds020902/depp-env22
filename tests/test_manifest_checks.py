@@ -95,7 +95,7 @@ def test_tracked_files_are_checked_out_byte_for_byte():
     """.gitattributes: no line-ending conversion for any file, so the recorded SHA-256 values hold under core.autocrlf=true."""
     lines = [line.strip() for line in (REPO / ".gitattributes").read_text(encoding="utf-8").splitlines()]
     assert "* -text" in lines
-    done = subprocess.run(["git", "check-attr", "text", "--", "requirements.txt", "results/t3_test/scores_once.json",
-                           "dataset/manifest.csv", "results/t9_test/t9_main.csv"], cwd=REPO, capture_output=True, text=True)
+    done = subprocess.run(["git", "check-attr", "text", "--", "requirements.txt", "results/blind_tests/t3_test/scores_once.json",
+                           "dataset/manifest.csv", "results/blind_tests/t9_test/t9_main.csv"], cwd=REPO, capture_output=True, text=True)
     if done.returncode == 0 and done.stdout:
         assert all(line.endswith("text: unset") for line in done.stdout.splitlines()), done.stdout

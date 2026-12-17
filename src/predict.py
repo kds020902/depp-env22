@@ -50,7 +50,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--hold-back-below", "--retake-below", dest="hold_back_below", type=float, default=HOLD_BACK_BELOW,
                         help="Answer '판단 보류' (with the closest answer and advice) when the answer's probability is below "
                              "this value; 0 always answers. Default 0.9, chosen on the development photos "
-                             "(experiments/improve_without_photos).")
+                             "(experiments/clip_judgement/improve_without_photos).")
     parser.add_argument("--report", type=Path,
                         help="Also write one HTML report (photos embedded, opens offline): counts, a table by vegetable, "
                              "filters and one card per photo with its heatmap.")

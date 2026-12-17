@@ -1,8 +1,8 @@
 """Download the internet photos of a photo list (the blind / outside test sets keep photos out of git for licence reasons).
 
-    python tools/fetch_listed_photos.py results/t3_test/t3_test.csv  $DEPP_WORK/t3/img
-    python tools/fetch_listed_photos.py results/t4_test/t4_test.csv  $DEPP_WORK/t4/img
-    python tools/fetch_listed_photos.py results/10class/outside_test2/outside_test2.csv  $DEPP_WORK/weak/t2img
+    python tools/fetch_listed_photos.py results/blind_tests/t3_test/t3_test.csv  $DEPP_WORK/t3/img
+    python tools/fetch_listed_photos.py results/blind_tests/t4_test/t4_test.csv  $DEPP_WORK/t4/img
+    python tools/fetch_listed_photos.py results/model_versions/10class/outside_test2/outside_test2.csv  $DEPP_WORK/weak/t2img
 
 Saves <id>.jpg per row. Uses the row's image_url when there is one; iNaturalist photos ("inat-<photo id>") from the public
 open-data bucket; Wikimedia Commons photos from their file page. Photos that were deleted upstream are reported, not guessed.

@@ -9,7 +9,7 @@ CLASS_NAMES = [
 ]
 SPECIES_NAMES = ["cucumber", "potato", "tomato", "bellpepper", "carrot", "onion", "sweetpotato", "greenonion"]
 # TV-14 (2026-11-29): green onion condition is judged, trained on 68 spoiled + 62 fresh green onion photos collected
-# by the user (experiments/greenonion_condition). Preliminary: checked on 35 unseen photos only (final_test/REPORT.md).
+# by the user (experiments/vegetable_expansion/greenonion_condition). Preliminary: checked on 35 unseen photos only (final_test/REPORT.md).
 # Until TV-13 greenonion_rotten had no training photos and green onions were recognised by kind only.
 UNTRAINED_CLASSES: set[str] = set()
 NO_CONDITION_SPECIES: set[str] = set()

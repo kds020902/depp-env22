@@ -91,7 +91,7 @@ def main(embedding_file):
         main_compare[a+"/"+b]["perceptual"] = near_hash(by[a],by[b])
     scores={}
     train_ses={r["session_id"] for r in by["train"]}
-    base=REPO/"results/10class/efficientnet_b0_finetune"
+    base=REPO/"results/model_versions/10class/efficientnet_b0_finetune"
     for split in ("val","test"):
         pred=rows(base/(split+"_predictions.csv"))
         assert {r["image_id"] for r in pred}=={r["image_id"] for r in by[split]}
@@ -145,8 +145,8 @@ def main(embedding_file):
     pairwise={}
     for (name,x),(other,y) in combinations(inputs.items(),2):
         pairwise[name+" / "+other]=overlaps(x,y)[0]
-    first_manifest=rows(REPO/"experiments/not_five_class/added_photos.csv")
-    new_manifest=rows(REPO/"experiments/new_vegetables/photos.csv")
+    first_manifest=rows(REPO/"experiments/clip_judgement/not_five_class/added_photos.csv")
+    new_manifest=rows(REPO/"experiments/vegetable_expansion/new_vegetables/photos.csv")
     new_train=[r for r in new_manifest if r["split"]=="train"]
     new_val=[r for r in new_manifest if r["split"]=="val"]
     provenance={
